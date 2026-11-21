@@ -41,16 +41,21 @@ const TERMS = [
   { key: "1-2027", label: "T1 2027" },
   { key: "2-2027", label: "T2 2027" },
   { key: "3-2027", label: "T3 2027" },
-  { key: "1-2028", label: "T1 2028" },
-  { key: "2-2028", label: "T2 2028" },
-  { key: "3-2028", label: "T3 2028" },
+  // unsw moves to two 12-week semesters in 2028 (4 courses each). the keys
+  // keep the old term numbering so stored courses in "1-2028" and "2-2028"
+  // stay put; "3-2028" no longer exists, so nothing may be stored under it.
+  { key: "1-2028", label: "S1 2028" },
+  { key: "2-2028", label: "S2 2028" },
 ];
 
 const YEARS = [
   { label: "year 1", index: "01", id: "year-1", terms: ["1-2026", "2-2026", "3-2026"] },
   { label: "year 2", index: "02", id: "year-2", terms: ["1-2027", "2-2027", "3-2027"] },
-  { label: "year 3", index: "03", id: "year-3", terms: ["1-2028", "2-2028", "3-2028"] },
+  { label: "year 3", index: "03", id: "year-3", terms: ["1-2028", "2-2028"] },
 ];
+
+// static class names so tailwind can see them
+const GRID_COLS: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-3" };
 
 const DEFAULT_COURSES = backup.courses as Course[];
 
@@ -282,7 +287,7 @@ export function ProgramPlanner() {
           <h3 className="text-[13px] lowercase tracking-[0.15em]" style={{ color: "var(--ink)" }}>
             <span style={{ color: "var(--faint)" }}>{year.index}</span> {year.label}
           </h3>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className={`mt-3 grid grid-cols-1 ${GRID_COLS[year.terms.length]} gap-3`}>
             {year.terms.map((termKey) => {
               const termCourses = courses.filter((c) => c.term === termKey);
               const termLabel = TERMS.find((t) => t.key === termKey)!.label;

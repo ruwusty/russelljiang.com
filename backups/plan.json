@@ -57,13 +57,6 @@
       "type": "core"
     },
     {
-      "id": 9,
-      "term": "1-2027",
-      "code": "ARTS2115",
-      "name": "Philosophy of Artificial Intelligence",
-      "type": "gened"
-    },
-    {
       "id": 10,
       "term": "1-2027",
       "code": "ARTS1690",
@@ -79,7 +72,7 @@
     },
     {
       "id": 12,
-      "term": "2-2027",
+      "term": "1-2027",
       "code": "COMP2041",
       "name": "Software Construction",
       "type": "core"
@@ -107,14 +100,14 @@
     },
     {
       "id": 16,
-      "term": "2-2028",
+      "term": "1-2028",
       "code": "COMP9444",
       "name": "Neural Networks & Deep Learning",
       "type": "free"
     },
     {
       "id": 17,
-      "term": "1-2028",
+      "term": "2-2027",
       "code": "COMP3311",
       "name": "Database Systems",
       "type": "core"
@@ -135,7 +128,7 @@
     },
     {
       "id": 20,
-      "term": "2-2028",
+      "term": "1-2028",
       "code": "COMP9313",
       "name": "Big Data Management",
       "type": "core"
@@ -149,24 +142,31 @@
     },
     {
       "id": 22,
-      "term": "3-2028",
+      "term": "2-2028",
       "code": "DATA3001",
       "name": "Data Science in Practice",
       "type": "core"
     },
     {
       "id": 23,
-      "term": "3-2028",
+      "term": "2-2028",
       "code": "ECON3203",
       "name": "Econometric Theory & ML",
       "type": "core"
     },
     {
       "id": 24,
-      "term": "3-2028",
+      "term": "2-2028",
       "code": "COMP4418",
       "name": "Knowledge Representation & Reasoning",
       "type": "prescribed"
+    },
+    {
+      "id": 25,
+      "term": "3-2027",
+      "code": "???",
+      "name": "Gen ed, to be chosen",
+      "type": "gened"
     }
   ]
 }
