@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 const toc = [
   { label: "One number", href: "#disguises" },
   { label: "Isomorphism", href: "#isomorphism" },
+  { label: "Curry-Howard", href: "#curry-howard" },
   { label: "Compression", href: "#compression" },
   { label: "Least action", href: "#least-action" },
   { label: "Not laziness", href: "#not-laziness" },
@@ -121,7 +122,7 @@ export default function SameShapePost() {
       </P>
       <P>
         so the demand elasticity in an economics course, the regression slope in a statistics
-        course, and the correlation coefficient in a probability course are not three facts but <Em>one</Em>
+        course, and the correlation coefficient in a probability course are not three facts but <Em>one</Em>{" "}
         fact, projected onto three different walls. the covariance is the object. everything else is
         a choice of lighting.
       </P>
@@ -159,7 +160,47 @@ export default function SameShapePost() {
         solutions to certain differential equations. all the same skeleton, different skin.
       </P>
 
-      <Section id="compression" index="03">
+      <Section id="curry-howard" index="03">
+        two subjects, one skeleton
+      </Section>
+      <P>
+        that is isomorphism between objects. the version that rearranged how i think about all of
+        this is isomorphism between entire subjects.
+      </P>
+      <P>
+        it is called the Curry-Howard correspondence. take a statement like “if p and q, then q
+        and p.” now take a function that accepts a pair of values and hands them back in the
+        opposite order. these line up exactly. a proposition is a type. a proof is a program of that
+        type. to prove a statement is to write code whose output has the right type, and if you can
+        build the value, the statement is true.
+      </P>
+      <P>
+        the dictionary runs all the way down. “a implies b” is a function that turns an a into a
+        b. “a and b” is a pair. “a or b” is a value tagged with which side it came from.
+        “false” is a type with no values at all, which is exactly why you can never prove it.
+        even modus ponens, the oldest rule in logic, turns out to be calling a function on its
+        argument.
+      </P>
+      <P>
+        strictly, the match is with constructive proofs, the kind that build their answer directly
+        instead of arguing by contradiction. that restriction ends up being the interesting part: a
+        proof that builds its answer is a program that computes it.
+      </P>
+      <P>
+        and like the polynomials, this one does actual work. there is a programming language called
+        Lean where the compiler is a proof checker, because checking that a proof is valid and
+        checking that a program has the right type are the same job. mathematicians use it to verify
+        research. ai labs use it to train models on maths, because a proof that compiles cannot be
+        faked.
+      </P>
+      <P>
+        what gets me is how much this compresses. learn to program and you have quietly learned a
+        great deal of logic. learn to prove things and you have learned to program. the two get
+        taught in different faculties, with different notation and different textbooks, and they
+        were one skeleton the whole time.
+      </P>
+
+      <Section id="compression" index="04">
         learning as compression
       </Section>
       <P>here is what i think is actually going on when something “clicks.”</P>
@@ -190,7 +231,7 @@ export default function SameShapePost() {
         identical to that old familiar thing, and inheriting the whole apparatus in one move.
       </P>
 
-      <Section id="least-action" index="04">
+      <Section id="least-action" index="05">
         the shape that kept reappearing
       </Section>
       <P>
@@ -237,7 +278,7 @@ export default function SameShapePost() {
         blurb="where that same habit of looking, pushed past the edge of the maths, turns out to have something to say about how to live."
       />
 
-      <Section id="not-laziness" index="05">
+      <Section id="not-laziness" index="06">
         the word that gets it wrong
       </Section>
       <P>
@@ -263,7 +304,7 @@ export default function SameShapePost() {
         forces. it is their <Em>balance</Em>.
       </P>
 
-      <Section id="equilibrium" index="06">
+      <Section id="equilibrium" index="07">
         find your equilibrium
       </Section>
       <P>
@@ -316,7 +357,7 @@ export default function SameShapePost() {
         anymore. they look identical from the outside. they are opposites from the inside.
       </P>
 
-      <Section id="why" index="07">
+      <Section id="why" index="08">
         the point
       </Section>
       <P>
@@ -331,8 +372,8 @@ export default function SameShapePost() {
       <P>
         what surprised me is that this turned out to be true past the edge of the maths. the same
         habit of looking for the shape underneath, the one that let me see covariance and elasticity
-        as one object, polynomials and vectors as one space, is the habit that let me see least
-        action and free energy and a settled life as one object too. i went looking for whether a
+        as one object, polynomials and vectors as one space, proofs and programs as one subject, is
+        the habit that let me see least action and free energy and a settled life as one object too. i went looking for whether a
         regression coefficient means anything, and found a thread running from covariance through
         isomorphism through the calculus of variations all the way out to the principle that nature
         settles wherever its forces come into balance. it is all connected, not in a vague
