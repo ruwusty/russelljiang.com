@@ -1,7 +1,58 @@
 {
   "boards": {
-    "easy": [],
+    "easy": [
+      {
+        "id": "mwobbxbszh0oa",
+        "name": "1234567",
+        "time": 6.9,
+        "keys": 44,
+        "ts": "2026-11-20T01:41:05.272Z"
+      },
+      {
+        "id": "mwmkthoccqgah",
+        "name": "1234567",
+        "time": 7.6,
+        "keys": 64,
+        "ts": "2026-11-18T20:31:08.988Z"
+      },
+      {
+        "id": "mwmks0fs51xck",
+        "name": "1234567",
+        "time": 9.9,
+        "keys": 56,
+        "ts": "2026-11-18T20:29:59.992Z"
+      },
+      {
+        "id": "mwlm2kue2qnac",
+        "name": "Simon Hill",
+        "time": 18.3,
+        "keys": 55,
+        "ts": "2026-11-18T04:18:26.438Z"
+      },
+      {
+        "id": "mwo4ye4eopeb4",
+        "name": "jj",
+        "time": 61.9,
+        "keys": 20,
+        "ts": "2026-11-19T22:42:36.158Z"
+      }
+    ],
     "normal": [],
-    "hard": []
+    "hard": [
+      {
+        "id": "mwmkq4vdxkmnu",
+        "name": "1234567",
+        "time": 50.6,
+        "keys": 501,
+        "ts": "2026-11-18T20:28:32.425Z"
+      },
+      {
+        "id": "mwlsc2ybdvx4c",
+        "name": "1234567",
+        "time": 69.6,
+        "keys": 613,
+        "ts": "2026-11-18T07:13:47.507Z"
+      }
+    ]
   }
 }
