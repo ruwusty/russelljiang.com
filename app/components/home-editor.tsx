@@ -5,8 +5,7 @@ import Link from "next/link";
 import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import type { HomeContent } from "../lib/home-content";
-import { type LogoName } from "../lib/fetch-logos";
-import { FetchArt } from "./fetch-art";
+import { Gif } from "./gif";
 import { SWATCHES } from "./fetch-output";
 
 type Section = "bio" | "background" | "interests";
@@ -30,12 +29,9 @@ const SECTION_HINT: Record<Section, string> = {
 export function HomeEditor({
   initial,
   heading,
-  logo,
 }: {
   initial: HomeContent;
   heading: React.ReactNode;
-  /** picked per request by the page, so ssr and hydration agree */
-  logo: LogoName;
 }) {
   const { password } = useSiteAuth();
   const [content, setContent] = useState(initial);
@@ -149,12 +145,12 @@ export function HomeEditor({
 
   return (
     <>
-      {/* neofetch: logo left, who-am-i right */}
+      {/* the cat left, who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
         id="introduction"
         className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10"
       >
-        <FetchArt name={logo} className="m-0 pt-1" />
+        <Gif name="cat" width={176} height={88} alt="a small black pixel cat, walking" animated />
         <div className="min-w-0 flex-1">
           {heading}
           <div
@@ -209,8 +205,12 @@ export function HomeEditor({
         <Link href="/guestbook">sign the guestbook</Link>.
       </p>
 
+      <p className="mt-8 mb-0">
+        <Gif name="under-construction" width={176} height={34} alt="under construction" animated />
+      </p>
+
       <aside
-        className="comment mt-8 pl-4 text-[14px] leading-[1.9] lowercase"
+        className="comment mt-3 pl-4 text-[14px] leading-[1.9] lowercase"
         style={{ borderLeft: "2px solid var(--rose)", color: "var(--soft)" }}
       >
         <span style={{ color: "var(--rose)" }}>note</span> — this site is a work
@@ -236,6 +236,16 @@ export function HomeEditor({
           ))}
         </ul>
       )}
+
+      {/* the badges every 1998 homepage collected. 88x31, as the law required */}
+      <p className="mt-12 mb-0 flex flex-wrap gap-2">
+        <Link href="/guestbook" className="tui-item">
+          <Gif name="sign-guestbook" width={88} height={31} alt="sign my guestbook" animated />
+        </Link>
+        <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
+        <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
+        <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
+      </p>
     </>
   );
 }

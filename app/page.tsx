@@ -1,7 +1,6 @@
 import { DocsShell } from "./components/docs-shell";
 import { HomeEditor } from "./components/home-editor";
 import { readHomeContent } from "./lib/home-store";
-import { pickLogo } from "./lib/fetch-logos";
 
 export const dynamic = "force-dynamic";
 
@@ -13,14 +12,11 @@ const toc = [
 
 export default async function Home() {
   const content = await readHomeContent();
-  // force-dynamic already, so a fresh logo per visit costs nothing
-  const logo = pickLogo();
 
   return (
     <DocsShell crumb="overview" toc={toc}>
       <HomeEditor
         initial={content}
-        logo={logo}
         heading={
           <>
             <h1

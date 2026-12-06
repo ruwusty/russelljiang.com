@@ -69,7 +69,11 @@ changing anything visual or touching content.
 - animations, the complete list: the blinking cursors (`.cursor-block` in
   currently, `.caret-cell` in the prompt), the currently typewriter, the
   library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
-  is FIVE. the petals went with the redesign. always respect
+  is FIVE, plus the gifs: the walking cat, the under-construction banner
+  and the blinking guestbook badge on the home page (`public/gifs/`, drawn
+  by `python scripts/draw-gifs.py`, original art only, never fetched from
+  the web). each animated gif has a `-still.png` that `<Gif animated>`
+  serves under reduced motion. the petals went with the redesign. always respect
   `prefers-reduced-motion`. adding one means adding it HERE. a first-visit
   boot intro was tried in oct 2026 and removed because russell found it
   wack; don't bring it back without asking.
