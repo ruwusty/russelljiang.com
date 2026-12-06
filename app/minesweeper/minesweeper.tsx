@@ -2,12 +2,17 @@
 
 import { useEffect, useState } from "react";
 
-// minesweeper, beginner board: 9x9, 10 mines. the first click is always
-// safe (the mines are laid after it). left click opens, right click flags;
-// on a touch screen the "flag" checkbox turns a tap into a flag.
+// minesweeper, in the three sizes it always came in. the first click is
+// always safe (the mines are laid after it). left click opens, right click
+// flags; on a touch screen the "flag" checkbox turns a tap into a flag.
 
-const N = 9;
-const MINES = 10;
+const LEVELS = {
+  beginner: { w: 9, h: 9, mines: 10 },
+  intermediate: { w: 16, h: 16, mines: 40 },
+  expert: { w: 30, h: 16, mines: 99 },
+} as const;
+type LevelName = keyof typeof LEVELS;
+type Level = (typeof LEVELS)[LevelName];
 
 interface Cell {
   mine: boolean;
@@ -18,41 +23,42 @@ interface Cell {
 
 type State = "ready" | "playing" | "won" | "lost";
 
-const blank = (): Cell[] => Array.from({ length: N * N }, () => ({ mine: false, open: false, flag: false, near: 0 }));
+const blank = (lv: Level): Cell[] =>
+  Array.from({ length: lv.w * lv.h }, () => ({ mine: false, open: false, flag: false, near: 0 }));
 
-function neighbours(i: number): number[] {
-  const x = i % N;
-  const y = Math.floor(i / N);
+function neighbours(lv: Level, i: number): number[] {
+  const x = i % lv.w;
+  const y = Math.floor(i / lv.w);
   const out: number[] = [];
   for (let dy = -1; dy <= 1; dy++) {
     for (let dx = -1; dx <= 1; dx++) {
       const nx = x + dx;
       const ny = y + dy;
-      if ((dx || dy) && nx >= 0 && ny >= 0 && nx < N && ny < N) out.push(ny * N + nx);
+      if ((dx || dy) && nx >= 0 && ny >= 0 && nx < lv.w && ny < lv.h) out.push(ny * lv.w + nx);
     }
   }
   return out;
 }
 
 // lay the mines anywhere but the first cell clicked and the cells around it
-function lay(first: number): Cell[] {
-  const cells = blank();
-  const safe = new Set([first, ...neighbours(first)]);
+function lay(lv: Level, first: number): Cell[] {
+  const cells = blank(lv);
+  const safe = new Set([first, ...neighbours(lv, first)]);
   let placed = 0;
-  while (placed < MINES) {
-    const i = Math.floor(Math.random() * N * N);
+  while (placed < lv.mines) {
+    const i = Math.floor(Math.random() * cells.length);
     if (cells[i].mine || safe.has(i)) continue;
     cells[i].mine = true;
     placed++;
   }
   cells.forEach((c, i) => {
-    c.near = neighbours(i).filter((n) => cells[n].mine).length;
+    c.near = neighbours(lv, i).filter((n) => cells[n].mine).length;
   });
   return cells;
 }
 
 // open a cell; an empty one opens everything around it, and so on outward
-function open(cells: Cell[], start: number): Cell[] {
+function open(lv: Level, cells: Cell[], start: number): Cell[] {
   const next = cells.map((c) => ({ ...c }));
   const queue = [start];
   while (queue.length) {
@@ -60,13 +66,15 @@ function open(cells: Cell[], start: number): Cell[] {
     const c = next[i];
     if (c.open || c.flag) continue;
     c.open = true;
-    if (!c.mine && c.near === 0) queue.push(...neighbours(i));
+    if (!c.mine && c.near === 0) queue.push(...neighbours(lv, i));
   }
   return next;
 }
 
 export function Minesweeper() {
-  const [cells, setCells] = useState<Cell[]>(blank);
+  const [name, setName] = useState<LevelName>("beginner");
+  const lv = LEVELS[name];
+  const [cells, setCells] = useState<Cell[]>(() => blank(lv));
   const [state, setState] = useState<State>("ready");
   const [flagMode, setFlagMode] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -78,8 +86,9 @@ export function Minesweeper() {
     return () => clearInterval(id);
   }, [state]);
 
-  const reset = () => {
-    setCells(blank());
+  const reset = (to: LevelName = name) => {
+    setName(to);
+    setCells(blank(LEVELS[to]));
     setState("ready");
     setSeconds(0);
     setHit(-1);
@@ -92,8 +101,8 @@ export function Minesweeper() {
 
   const dig = (i: number) => {
     if (state === "won" || state === "lost" || cells[i].flag || cells[i].open) return;
-    const board = state === "ready" ? lay(i) : cells;
-    const next = open(board, i);
+    const board = state === "ready" ? lay(lv, i) : cells;
+    const next = open(lv, board, i);
     if (next[i].mine) {
       // show every mine; only the one that was hit goes red
       setHit(i);
@@ -106,58 +115,82 @@ export function Minesweeper() {
     setState(won ? "won" : "playing");
   };
 
-  const left = MINES - cells.filter((c) => c.flag).length;
+  const left = lv.mines - cells.filter((c) => c.flag).length;
   const face = state === "won" ? "B)" : state === "lost" ? ":(" : ":)";
   const pad = (n: number) => String(Math.max(0, n)).padStart(3, "0");
 
   return (
-    <div className="window mines">
-      <div className="title-bar">
-        <div className="title-bar-text">minesweeper</div>
-      </div>
-      <div className="window-body">
-        <div className="mines-head">
-          <span className="mines-lcd" aria-label={`${left} mines left`}>
-            {pad(left)}
-          </span>
-          <button type="button" className="mines-face" onClick={reset} aria-label="new game">
-            {face}
-          </button>
-          <span className="mines-lcd" aria-label={`${seconds} seconds`}>
-            {pad(seconds)}
-          </span>
+    // the expert board is wider than the page: it scrolls inside this box
+    <div className="mines-scroll">
+      <div className="window mines">
+        <div className="title-bar">
+          <div className="title-bar-text">minesweeper</div>
         </div>
+        <div className="window-body">
+          <div className="field-row" style={{ marginBottom: 8 }}>
+            <label htmlFor="mines-level">game:</label>
+            <select id="mines-level" value={name} onChange={(e) => reset(e.target.value as LevelName)}>
+              {(Object.keys(LEVELS) as LevelName[]).map((n) => (
+                <option key={n} value={n}>
+                  {n} ({LEVELS[n].w}x{LEVELS[n].h}, {LEVELS[n].mines} mines)
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="mines-grid" role="grid" aria-label="minefield" onContextMenu={(e) => e.preventDefault()}>
-          {cells.map((c, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`mines-cell ${c.open ? "open" : ""} ${i === hit ? "boom" : ""}`}
-              data-near={c.open && !c.mine ? c.near : undefined}
-              aria-label={`row ${Math.floor(i / N) + 1} column ${(i % N) + 1}: ${
-                c.open ? (c.mine ? "mine" : c.near || "empty") : c.flag ? "flagged" : "closed"
-              }`}
-              onClick={() => (flagMode ? flag(i) : dig(i))}
-              onContextMenu={(e) => {
-                e.preventDefault();
-                flag(i);
-              }}
-            >
-              {c.open ? (c.mine ? "*" : c.near || "") : c.flag ? "!" : ""}
+          <div className="mines-head">
+            <span className="mines-lcd" aria-label={`${left} mines left`}>
+              {pad(left)}
+            </span>
+            <button type="button" className="mines-face" onClick={() => reset()} aria-label="new game">
+              {face}
             </button>
-          ))}
-        </div>
+            <span className="mines-lcd" aria-label={`${seconds} seconds`}>
+              {pad(seconds)}
+            </span>
+          </div>
 
-        <div className="field-row" style={{ marginTop: 8 }}>
-          <input id="mines-flag" type="checkbox" checked={flagMode} onChange={(e) => setFlagMode(e.target.checked)} />
-          <label htmlFor="mines-flag">flag (or right click)</label>
+          <div
+            className="mines-grid"
+            role="grid"
+            aria-label="minefield"
+            style={{ gridTemplateColumns: `repeat(${lv.w}, 26px)` }}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            {cells.map((c, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`mines-cell ${c.open ? "open" : ""} ${i === hit ? "boom" : ""}`}
+                data-near={c.open && !c.mine ? c.near : undefined}
+                aria-label={`row ${Math.floor(i / lv.w) + 1} column ${(i % lv.w) + 1}: ${
+                  c.open ? (c.mine ? "mine" : c.near || "empty") : c.flag ? "flagged" : "closed"
+                }`}
+                onClick={() => (flagMode ? flag(i) : dig(i))}
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  flag(i);
+                }}
+              >
+                {c.open ? (c.mine ? "*" : c.near || "") : c.flag ? "!" : ""}
+              </button>
+            ))}
+          </div>
+
+          <div className="field-row" style={{ marginTop: 8 }}>
+            <input id="mines-flag" type="checkbox" checked={flagMode} onChange={(e) => setFlagMode(e.target.checked)} />
+            <label htmlFor="mines-flag">flag (or right click)</label>
+          </div>
         </div>
-      </div>
-      <div className="status-bar">
-        <p className="status-bar-field" aria-live="polite">
-          {state === "won" ? `cleared in ${seconds}s` : state === "lost" ? "boom. try again" : "9x9 · 10 mines"}
-        </p>
+        <div className="status-bar">
+          <p className="status-bar-field" aria-live="polite">
+            {state === "won"
+              ? `cleared in ${seconds}s`
+              : state === "lost"
+                ? "boom. try again"
+                : `${lv.w}x${lv.h} · ${lv.mines} mines`}
+          </p>
+        </div>
       </div>
     </div>
   );

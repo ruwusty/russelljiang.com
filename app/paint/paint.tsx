@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// a small paint program in a 98 window. one canvas, seven tools, the old
-// 28-colour palette. nothing is uploaded: the drawing lives in the page and
+// a small paint program in a 98 window. one canvas, seven tools, a brush
+// you can size and shape, the old 28-colour palette. nothing is uploaded: the drawing lives in the page and
 // leaves only if the visitor saves it.
 
 const W = 480;
@@ -21,7 +21,35 @@ const PALETTE = [
   "#ff00ff", "#ffff80", "#00ff80", "#80ffff", "#8080ff", "#ff0080", "#ff8040",
 ];
 
-const WIDTH: Record<Tool, number> = { pencil: 1, brush: 5, eraser: 10, fill: 1, line: 2, rect: 2, oval: 2 };
+// the brush is the one tool you get to shape: four sizes, round or square.
+// the eraser follows it; everything else keeps a fixed width.
+const SIZES = [2, 5, 10, 18];
+const FIXED: Partial<Record<Tool, number>> = { pencil: 1, fill: 1, line: 2, rect: 2, oval: 2 };
+
+// each tool brings its own cursor, drawn here as a tiny svg. the brush and
+// the bucket carry the colour in hand, so you can see what you are about to
+// put down. the numbers after the url are the hotspot: the pixel that paints.
+function cursor(tool: Tool, colour: string): string {
+  const art: Partial<Record<Tool, [string, number, number]>> = {
+    pencil: [
+      `<path d="M5 19 7 21 20 8 18 6Z" fill="#ffd800" stroke="#000"/><path d="M3 22 5 19 7 21Z" fill="#000"/><path d="M18 6 20 8 22 6 20 4Z" fill="#ff8fb0" stroke="#000"/>`,
+      3, 22,
+    ],
+    brush: [
+      `<path d="M9 15 11 17 22 6 20 4Z" fill="#a0522d" stroke="#000"/><path d="M3 22C3 19 6 16 9 15L11 17C10 20 7 22 3 22Z" fill="${colour}" stroke="#000"/>`,
+      3, 22,
+    ],
+    fill: [
+      `<path d="M7 10 14 4 21 12 13 18Z" fill="#c0c0c0" stroke="#000"/><path d="M4 13C2 16 2 20 4 21 6 20 6 16 4 13Z" fill="${colour}" stroke="#000"/>`,
+      4, 21,
+    ],
+    eraser: [`<path d="M4 4H16V16H4Z" fill="#fff" stroke="#000"/>`, 10, 10],
+  };
+  const hit = art[tool];
+  if (!hit) return "crosshair";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" shape-rendering="crispEdges">${hit[0]}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hit[1]} ${hit[2]}, crosshair`;
+}
 
 function rgb(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -56,6 +84,8 @@ export function Paint() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [tool, setTool] = useState<Tool>("pencil");
   const [colour, setColour] = useState("#000000");
+  const [size, setSize] = useState(5);
+  const [square, setSquare] = useState(false);
   const undoRef = useRef<ImageData[]>([]);
   // a drag in progress: where it began, and the picture before it (shapes
   // are redrawn from that picture on every move)
@@ -95,9 +125,10 @@ export function Paint() {
 
   const style = (c: CanvasRenderingContext2D) => {
     c.strokeStyle = tool === "eraser" ? "#ffffff" : colour;
-    c.lineWidth = WIDTH[tool];
-    c.lineCap = tool === "pencil" ? "butt" : "round";
-    c.lineJoin = "round";
+    const shaped = tool === "brush" || tool === "eraser";
+    c.lineWidth = FIXED[tool] ?? size;
+    c.lineCap = tool === "pencil" ? "butt" : shaped && square ? "square" : "round";
+    c.lineJoin = shaped && square ? "miter" : "round";
   };
 
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -184,12 +215,45 @@ export function Paint() {
                 {t}
               </button>
             ))}
+            {/* the options box under the tools: what the brush looks like */}
+            <fieldset className="paint-brush">
+              <legend>brush</legend>
+              <div className="paint-sizes" role="group" aria-label="brush size">
+                {SIZES.map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-pressed={size === n}
+                    aria-label={`size ${n}`}
+                    onClick={() => {
+                      setSize(n);
+                      if (tool !== "eraser") setTool("brush");
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: Math.min(n, 14),
+                        height: Math.min(n, 14),
+                        borderRadius: square ? 0 : "50%",
+                        background: "#000",
+                        display: "block",
+                      }}
+                    />
+                  </button>
+                ))}
+              </div>
+              <div className="field-row">
+                <input id="paint-square" type="checkbox" checked={square} onChange={(e) => setSquare(e.target.checked)} />
+                <label htmlFor="paint-square">square</label>
+              </div>
+            </fieldset>
           </div>
           <canvas
             ref={canvasRef}
             width={W}
             height={H}
             className="paint-canvas"
+            style={{ cursor: cursor(tool, colour) }}
             aria-label="drawing canvas"
             onPointerDown={down}
             onPointerMove={move}
@@ -218,7 +282,8 @@ export function Paint() {
       <div className="status-bar">
         <p className="status-bar-field">for help, there is no help</p>
         <p className="status-bar-field">
-          {tool} · {W}x{H}
+          {tool}
+          {(tool === "brush" || tool === "eraser") && ` · ${size}px ${square ? "square" : "round"}`} · {W}x{H}
         </p>
       </div>
     </div>

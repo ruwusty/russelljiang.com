@@ -163,3 +163,71 @@ def globe(turn, size=120, tilt=math.radians(18)):
 
 FRAMES = 24
 save("globe", [globe(360 * i / FRAMES) for i in range(FRAMES)], 110)
+
+
+# ── cursors ─────────────────────────────────────────────────────────────
+# the site's own pointer and hand, drawn pixel by pixel. png, not svg: safari
+# will not take an svg cursor. X is the black outline, o the white inside.
+CURSORS = Path(__file__).resolve().parent.parent / "public" / "cursors"
+CURSORS.mkdir(parents=True, exist_ok=True)
+
+ARROW = [
+    "X...........",
+    "XX..........",
+    "XoX.........",
+    "XooX........",
+    "XoooX.......",
+    "XooooX......",
+    "XoooooX.....",
+    "XooooooX....",
+    "XoooooooX...",
+    "XooooooooX..",
+    "XoooooXXXXX.",
+    "XooXooX.....",
+    "XoX.XooX....",
+    "XX..XooX....",
+    "X....XooX...",
+    ".....XooX...",
+    "......XooX..",
+    "......XooX..",
+    ".......XX...",
+]
+
+HAND = [
+    ".....XX..........",
+    "....XooX.........",
+    "....XooX.........",
+    "....XooX.........",
+    "....XooX.........",
+    "....XooXXX.......",
+    "....XooXooXXX....",
+    "....XooXooXooXX..",
+    "XXX.XooXooXooXoX.",
+    "XooXXooooooooXooX",
+    "XoooXoooooooooooX",
+    ".XooXoooooooooooX",
+    "..XoooooooooooooX",
+    "..XoooooooooooooX",
+    "...XooooooooooooX",
+    "...XoooooooooooX.",
+    "....XooooooooooX.",
+    "....XooooooooooX.",
+    ".....XooooooooX..",
+    ".....XooooooooX..",
+    ".....XXXXXXXXXX..",
+]
+
+
+def cursor(name, rows):
+    img = Image.new("RGBA", (max(len(r) for r in rows), len(rows)), (0, 0, 0, 0))
+    px = img.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                px[x, y] = (0, 0, 0, 255) if ch == "X" else (255, 255, 255, 255)
+    img.save(CURSORS / f"{name}.png")
+    print("cursor", name, img.size)
+
+
+cursor("arrow", ARROW)
+cursor("hand", HAND)

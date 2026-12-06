@@ -80,6 +80,10 @@ changing anything visual or touching content.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
+- the cursor is the site's own: a pixel arrow, and a hand over anything
+  clickable (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, wired
+  at the end of `win98.css`). png on purpose: safari ignores svg cursors.
+  russell asked for it sitewide.
 - kaomoji appear only through the `<Kaomoji>` slot component
   (`app/components/kaomoji.tsx`) — never hardcode new ones into pages.
 

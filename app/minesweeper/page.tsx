@@ -4,7 +4,7 @@ import { Minesweeper } from "./minesweeper";
 
 export const metadata: Metadata = {
   title: "minesweeper — russell jiang",
-  description: "Minesweeper. Nine by nine, ten mines.",
+  description: "Minesweeper, in beginner, intermediate and expert sizes.",
 };
 
 export default function MinesweeperPage() {
@@ -14,7 +14,7 @@ export default function MinesweeperPage() {
         minesweeper
       </h1>
       <p className="mt-2 text-[16px] lowercase" style={{ color: "var(--soft)" }}>
-        nine by nine, ten mines. the first click is free.
+        three sizes, from nine by nine up to expert. the first click is free.
       </p>
 
       <div className="hrule my-8" />

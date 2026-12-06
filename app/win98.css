@@ -168,7 +168,7 @@
 .w98-menu > summary {
   list-style: none;
   padding: 2px 6px;
-  cursor: default;
+  cursor: var(--cur-arrow);
   white-space: nowrap;
 }
 
@@ -209,7 +209,7 @@
   color: #000 !important;
   text-decoration: none !important;
   white-space: nowrap;
-  cursor: default;
+  cursor: var(--cur-arrow);
 }
 
 .w98-address {
@@ -462,6 +462,12 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 
 /* ── /minesweeper ───────────────────────────────────────────────────── */
 
+.mines-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
 .mines {
   display: inline-block;
 }
@@ -494,7 +500,6 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 
 .mines-grid {
   display: grid;
-  grid-template-columns: repeat(9, 26px);
   box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
   padding: 3px;
   width: max-content;
@@ -508,7 +513,7 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
   text-align: center;
   font: 700 15px/26px var(--font-mono);
   background: silver;
-  cursor: default;
+  cursor: var(--cur-arrow);
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
   color: #000;
 }
@@ -535,3 +540,67 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 .mines-cell[data-near="6"] { color: #008080; }
 .mines-cell[data-near="7"] { color: #000000; }
 .mines-cell[data-near="8"] { color: #808080; }
+
+/* the brush options under the tools: four sizes and a shape */
+.paint-brush {
+  margin: 6px 0 0;
+  padding: 6px 4px 4px;
+  width: 58px;
+  box-sizing: border-box;
+}
+
+.paint-sizes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.paint-sizes button {
+  min-width: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .paint-brush {
+    width: auto;
+    margin-top: 0;
+  }
+}
+
+/* ── the cursor ─────────────────────────────────────────────────────── */
+
+/* the site's own arrow and hand (public/cursors/, drawn by
+   scripts/draw-gifs.py). the hand rule is !important because some links set
+   `cursor: pointer` inline. text fields keep the system i-beam, and the
+   paint canvas sets its own per tool. */
+:root {
+  --cur-arrow: url("/cursors/arrow.png") 0 0, default;
+  --cur-hand: url("/cursors/hand.png") 5 0, pointer;
+}
+
+html {
+  cursor: var(--cur-arrow);
+}
+
+a,
+button:not(:disabled),
+summary,
+select,
+label[for],
+input[type="checkbox"],
+.tui-btn,
+.list-row,
+.w98-menu-item {
+  cursor: var(--cur-hand) !important;
+}
+
+/* minesweeper cells are buttons, but you sweep with the arrow */
+.mines-cell {
+  cursor: var(--cur-arrow) !important;
+}
