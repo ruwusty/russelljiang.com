@@ -194,10 +194,14 @@ export function Guestbook() {
         ) : entries.length === 0 ? (
           <p className="mt-4 text-[16px] lowercase">nobody has signed yet. be the first.</p>
         ) : (
-          entries.map((entry) => (
+          // newest first, so the oldest entry is no. 1. the number is the
+          // entry's place in the list, not stored: removing one renumbers
+          // the ones after it.
+          entries.map((entry, i) => (
             <div key={entry.id} className="mt-4">
               <div className="hrule" />
               <p className="mt-4 text-[16px] leading-[1.5]">
+                <span style={{ color: "var(--soft)" }}>no. {entries.length - i}</span>{" "}
                 <b style={{ color: nameColor(entry.name) }}>{entry.name}</b>{" "}
                 <span style={{ color: "var(--soft)" }}>wrote on {signedOn(entry.ts)}:</span>
                 {password && (
