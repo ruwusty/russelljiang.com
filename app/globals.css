@@ -1,3 +1,18 @@
+/* ORDER MATTERS. tailwind's reset (preflight) must come BEFORE 98.css, or it
+   resets 98's buttons, fields and group boxes. when 98.css was a separate
+   import in layout.tsx, `next dev` kept that order but the production build
+   split 98.css into its own file loaded FIRST, the reset won, and the
+   guestbook form shipped unstyled (6 dec 2026). here both are @imports in one
+   chain, which the build keeps together and in order (checked in the built
+   css: preflight, then 98.css, in one file). preflight is switched off in
+   tailwind.config.ts and imported by hand so it can sit in this chain. the
+   `layer()` is belt and braces: next's build currently drops it, so do not
+   rely on it. check any styling change against `next build && next start`,
+   not only the dev server. */
+@import "tailwindcss/src/css/preflight.css" layer(preflight);
+@import "98.css";
+@import "./win98.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -14,10 +14,13 @@ changing anything visual or touching content.
   headings, window titles, paths. the WINDOWS on it are windows 98, drawn by
   `98.css` (npm, mit): silver, bevelled, navy gradient title bars, pixel
   font. barebones is the point. russell: "i like the barebones look".
-- three stylesheets, imported in this order in `app/layout.tsx`, and the
-  order matters: `globals.css` (tailwind + palette + behaviours), `98.css`
-  (must come after tailwind's preflight or its buttons and fields are reset),
+- stylesheets: `app/layout.tsx` imports only `globals.css`, whose first
+  lines @import, in this order, tailwind's preflight, `98.css`, then
   `win98.css` (layout of the windows, and which font each part speaks in).
+  preflight is off in `tailwind.config.ts` and imported by hand so it sits in
+  that chain BEFORE 98.css. this is load-bearing: as separate imports the dev
+  server looked right and production shipped an unstyled guestbook form.
+  verify styling against `next build && next start`, never only `next dev`.
 - palette via css vars in `app/globals.css` only: `--bg #ffffff`, `--ink
   #000000`, `--soft #222222`, `--faint #404040`, `--line #808080`, `--accent
   #000080` (the title-bar navy: selection bars, headings, the caret),

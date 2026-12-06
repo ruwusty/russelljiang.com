@@ -343,3 +343,26 @@ h1.display {
 .w98-doc legend {
   background: #fff;
 }
+
+/* ── visited links go purple, like they used to ─────────────────────── */
+
+.w98-doc main a:not(.list-row):not(.tui-item):not([class*="spine"]):visited {
+  color: #551a8b;
+}
+
+/* a list row (an essay, a digest item) is one big link; its title is the
+   part that reads as the link, so the title carries the blue and the purple */
+a.list-row .list-head :is(h2, h3) {
+  color: #0000ee !important;
+  text-decoration: underline;
+}
+
+a.list-row:visited .list-head :is(h2, h3) {
+  color: #551a8b !important;
+}
+
+/* on the navy hover bar the title goes white with everything else */
+a.list-row:hover .list-head :is(h2, h3),
+a.list-row:focus-visible .list-head :is(h2, h3) {
+  color: #fff !important;
+}

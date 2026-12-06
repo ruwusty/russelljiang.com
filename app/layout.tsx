@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { HitBeacon } from "./components/hit-beacon";
 import "./globals.css";
-import "98.css";
-import "./win98.css";
 
 const jsonLd = {
   "@context": "https://schema.org",
