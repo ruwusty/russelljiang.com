@@ -3,11 +3,17 @@ import { head, put } from "@vercel/blob";
 // every editable feature is one json blob. these two are the whole storage
 // layer: callers validate what comes back, and treat null as "nothing stored
 // yet, or blob not configured" and fall back to their defaults.
-export async function readJson(path: string): Promise<unknown> {
+//
+// `revalidate` (seconds) is for pages that should be cached: a no-store fetch
+// forces the whole page to render on every request, whatever the page's own
+// `revalidate` says. that is what made /digest slow on a first click.
+export async function readJson(path: string, revalidate?: number): Promise<unknown> {
   try {
     const meta = await head(path);
     // blob urls are cdn-cached; the query param + no-store gets the latest write
-    const res = await fetch(`${meta.url}?v=${Date.now()}`, { cache: "no-store" });
+    const res = revalidate
+      ? await fetch(meta.url, { next: { revalidate } })
+      : await fetch(`${meta.url}?v=${Date.now()}`, { cache: "no-store" });
     return res.ok ? await res.json() : null;
   } catch {
     return null;

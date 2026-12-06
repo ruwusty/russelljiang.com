@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import type { HomeContent } from "../lib/home-content";
 import { type LogoName } from "../lib/fetch-logos";
 import { FetchArt } from "./fetch-art";
+import { SWATCHES } from "./fetch-output";
 
 type Section = "bio" | "background" | "interests";
 type SaveState = "idle" | "saving" | "error";
@@ -24,7 +26,6 @@ const SECTION_HINT: Record<Section, string> = {
 };
 
 // neofetch ends on the terminal's colour row; this one ends on the palette
-const SWATCHES = ["--ink", "--soft", "--faint", "--line", "--accent", "--rose"];
 
 export function HomeEditor({
   initial,
@@ -182,7 +183,7 @@ export function HomeEditor({
             )}
             <div className="mt-4 flex items-center gap-0" aria-hidden="true">
               {SWATCHES.map((v) => (
-                <span key={v} className="swatch" style={{ background: `var(${v})` }} />
+                <span key={v} className="swatch" style={{ background: v }} />
               ))}
               {editButton("background")}
             </div>
@@ -200,6 +201,13 @@ export function HomeEditor({
           </p>
         )}
       </div>
+
+      {/* the welcome every 1998 homepage had. fixed copy, not part of the blob */}
+      <p className="mt-6 text-[16px] leading-[1.85] lowercase" style={{ color: "var(--ink)" }}>
+        welcome to my homepage. have a look around: the menus open, the address bar takes commands
+        (try typing <code>help</code>), and there is a cat in here somewhere. before you go, please{" "}
+        <Link href="/guestbook">sign the guestbook</Link>.
+      </p>
 
       <aside
         className="comment mt-8 pl-4 text-[14px] leading-[1.9] lowercase"
@@ -221,18 +229,10 @@ export function HomeEditor({
       {editing === "interests" ? (
         editor("interests", 13)
       ) : (
-        <ul className="mt-4 text-[16px] leading-[1.55] list-none p-0" style={{ color: "var(--ink)" }}>
-          {/* `tree`, not bullets */}
-          {content.interests.map((line, i) => (
-            <li
-              key={line}
-              className={`flex items-baseline gap-2 ${i === content.interests.length - 1 ? "" : "tree-trunk"}`}
-            >
-              <span className="shrink-0" style={{ color: "var(--faint)" }} aria-hidden="true">
-                {i === content.interests.length - 1 ? "└──" : "├──"}
-              </span>
-              <span>{line}</span>
-            </li>
+        <ul className="mt-4 text-[16px] leading-[1.55] list-disc pl-10" style={{ color: "var(--ink)" }}>
+          {/* a plain html list: the browser's own bullets, the 1998 way */}
+          {content.interests.map((line) => (
+            <li key={line}>{line}</li>
           ))}
         </ul>
       )}

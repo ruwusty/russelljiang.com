@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CatCameo } from "./cat-cameo";
-import { CommandProvider, Prompt, StatusBar } from "./command-bar";
+import { CommandProvider, MenuBar, Prompt, StatusBar } from "./command-bar";
+import { Kaomoji } from "./kaomoji";
 import { RmTheater } from "./rm-theater";
 import { Sidebar } from "./sidebar";
 import { StatusStrip } from "./status-strip";
@@ -20,12 +21,8 @@ interface DocsShellProps {
 // locally it is simply absent.
 const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 
-// the japanese edition's menu bar. set dressing: the letters are the alt-key
-// accelerators the real one had.
-const MENU = ["ファイル(F)", "編集(E)", "表示(V)", "お気に入り(A)", "ヘルプ(H)"];
-
-// a windows 98 window (98.css). the three title-bar buttons are set dressing
-// too: hidden from assistive tech and out of the tab order, so nobody is
+// a windows 98 window (98.css). the three title-bar buttons are set dressing:
+// hidden from assistive tech and out of the tab order, so nobody is
 // offered a close button that closes nothing. `label` is the english name a
 // screen reader gets when the visible title is japanese.
 function Win({
@@ -77,6 +74,8 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             <span className="w98-welcome" lang="ja" aria-hidden="true">
               ようこそ
             </span>
+            <Kaomoji slot="title" fallback="(´。• ᵕ •。`)" className="w98-kaomoji" />
+
           </span>
           <span className="w98-elsewhere">
             <a href="https://linkedin.com/in/russelljiang" target="_blank" rel="noopener noreferrer">
@@ -97,11 +96,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
           </div>
 
           <Win title={`${path} - russell explorer`} className="w98-main">
-            <div className="w98-menubar" lang="ja" aria-hidden="true">
-              {MENU.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
+            <MenuBar />
             {/* the command line, dressed as the address bar */}
             <div className="w98-address">
               <span className="w98-address-label" lang="ja" aria-hidden="true">

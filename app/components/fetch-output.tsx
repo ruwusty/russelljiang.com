@@ -33,7 +33,10 @@ function uptime(): string {
   return m > 0 ? `${m}m ${s % 60}s` : `${s}s`;
 }
 
-const SWATCHES = ["--ink", "--soft", "--faint", "--line", "--accent", "--rose"];
+// the strip under a fetch: the colours this site is actually made of, the way
+// neofetch shows a terminal's. black, the two bevel greys, silver, white, the
+// title-bar navy and its lighter end, link blue, and the bonsai's pink.
+export const SWATCHES = ["#000000", "#808080", "#c0c0c0", "#ffffff", "#000080", "#1084d0", "#0000ee", "#e0789a"];
 
 export function FetchOutput({
   logo,
@@ -94,7 +97,7 @@ export function FetchOutput({
         </dl>
         <div className="mt-2 flex" aria-hidden="true">
           {SWATCHES.map((v) => (
-            <span key={v} className="swatch" style={{ background: `var(${v})` }} />
+            <span key={v} className="swatch" style={{ background: v }} />
           ))}
         </div>
       </div>

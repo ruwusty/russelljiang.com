@@ -21,6 +21,9 @@ const STAGES: [number, string][] = [
   [336, "in bloom"],
 ];
 const BLOOM_H = 336;
+// the tree's own colours: not palette vars, on purpose (see the canopy)
+const SAKURA = "#e0789a";
+const SAKURA_PALE = "#f6c1d0";
 const DRAIN_PER_H = 100 / 48; // a full pot lasts two days
 const SAUCER_DRAIN_PER_H = 100 / 72; // three, with the deeper saucer
 const PETAL_EVERY_H = 3;
@@ -272,8 +275,8 @@ function TreeSvg({ state, season }: { state: BonsaiState; season: Season }) {
     const g = state.growthH;
     if (g < 2) {
       // a seed's worth of optimism
-      put(21, H - 7, "var(--rose)");
-      if (g > 0.5) put(21, H - 8, "var(--rose)");
+      put(21, H - 7, SAKURA);
+      if (g > 0.5) put(21, H - 8, SAKURA);
       frog();
       return map;
     }
@@ -300,18 +303,12 @@ function TreeSvg({ state, season }: { state: BonsaiState; season: Season }) {
           const roll = rng();
           const blossom = g >= BLOOM_H && roll < bloomFrac * 0.45;
           const turned = season === "autumn" && roll < 0.5;
-          // blossoms are a paper-tint of the foliage green, never accent —
-          // clay flecks on green read as dead leaves. turned autumn leaves
-          // fade to soft rather than browning.
-          put(
-            tip.x + dx,
-            tip.y + dy,
-            blossom
-              ? "color-mix(in srgb, var(--rose) 40%, var(--bg))"
-              : turned
-                ? "var(--soft)"
-                : "var(--rose)"
-          );
+          // a cherry tree: the canopy is sakura pink and the blossoms a
+          // paler pink (russell, dec 2026: "can u make the tree pink"). the
+          // palette's --rose is navy now, so these are written out; they are
+          // a curated exception in CLAUDE.md. turned autumn leaves fade to
+          // soft rather than browning.
+          put(tip.x + dx, tip.y + dy, blossom ? SAKURA_PALE : turned ? "var(--soft)" : SAKURA);
         }
       }
     }

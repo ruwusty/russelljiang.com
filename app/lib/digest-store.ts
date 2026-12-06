@@ -3,8 +3,10 @@ import { isDigest, type Digest } from "./digest-types";
 
 const LATEST_PATH = "digest/latest.json";
 
-export async function readLatestDigest(): Promise<Digest | null> {
-  const data = await readJson(LATEST_PATH);
+// `revalidate` is for the page (see readJson); the generator leaves it off
+// and always gets the latest write.
+export async function readLatestDigest(revalidate?: number): Promise<Digest | null> {
+  const data = await readJson(LATEST_PATH, revalidate);
   return isDigest(data) ? data : null;
 }
 
@@ -14,7 +16,7 @@ export async function readLatestDigest(): Promise<Digest | null> {
 // keeps calling readLatestDigest() directly, so it never sees the fixture, and
 // next inlines NODE_ENV at build, so production can't reach this branch.
 export async function readDigestForPage(): Promise<Digest | null> {
-  const digest = await readLatestDigest();
+  const digest = await readLatestDigest(1800);
   if (digest) return digest;
   if (process.env.NODE_ENV === "development" && process.env.DIGEST_FIXTURE !== "off") {
     const { digestFixture } = await import("./digest-fixture");

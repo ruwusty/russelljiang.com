@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { digestErrorMessage, runDigest, sydneyDateString } from "../../../lib/digest";
 import { writeDigest } from "../../../lib/digest-store";
@@ -19,6 +20,8 @@ export async function GET(req: Request) {
   try {
     const digest = await runDigest();
     await writeDigest(digest, sydneyDateString());
+    // the page is cached for half an hour; a new digest should show at once
+    revalidatePath("/digest");
     return NextResponse.json({ ok: true, items: digest.itemCount, sources: digest.sourceCount });
   } catch (error: unknown) {
     const detail = digestErrorMessage(error);

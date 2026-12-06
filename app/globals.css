@@ -5,10 +5,10 @@
 /* symbols for the ascii art (flowers, stars, notes, moons) and the box and
    block characters, at one cell wide. a renamed subset of dejavu sans mono
    (public/fonts/LICENSE-dejavu.txt), whose advance is 0.602em against
-   maple mono's 0.6em, so drawings stay in their columns. unicode-range
-   means it only ever answers for these characters, and maple answers first
-   for the ones it has (box drawing, blocks, ❯ ▸); this fills the rest
-   (✿ ★ ♪ ☾ ☕ ♨ …). */
+   courier new's 0.6em, so drawings stay in their columns. unicode-range
+   means it only ever answers for these characters. it goes FIRST in
+   --font-mono: courier new has its own box and block characters, and they do
+   not tile (rows of █ leave seams), so it must not get to answer for them. */
 @font-face {
   font-family: "RJ Glyphs";
   src: url("/fonts/rj-glyphs.woff2") format("woff2");
@@ -37,7 +37,7 @@
   --font-serif: "Times New Roman", Times, serif;
   --font-ui: "Pixelated MS Sans Serif", "MS UI Gothic", "MS PGothic", "Hiragino Kaku Gothic ProN",
     "Noto Sans JP", Arial, sans-serif;
-  --font-mono: "Courier New", Courier, "RJ Glyphs", monospace;
+  --font-mono: "RJ Glyphs", "Courier New", Courier, monospace;
 }
 
 html {
@@ -127,13 +127,10 @@ textarea {
      15px → 9px. at 11px a cell is 6.6px, browsers snap glyph advances to
      whole pixels, and the generated circles come out 9% too narrow */
   font-size: 10px;
-  /* maple draws its block characters (█ ▀ ▄ ▟ ▁…▇) 1.32em tall, built for
-     a 1.32 line. at line-height 1 every row of blocks overlapped the one
-     above by a third and fuji, the bell curve and the circle all smeared.
-     1.3 sits a hair under, so neighbouring rows overlap by a sliver instead
-     of leaving a seam. generated logos (the circle) assume this cell:
-     0.6em wide, 1.3em tall. */
-  line-height: 1.3;
+  /* dejavu's block characters (█ ▀ ▄ ▁…▇) are 1.164em tall. 1.16 sits a
+     hair under, so neighbouring rows overlap by a sliver instead of leaving
+     a seam. */
+  line-height: 1.16;
   letter-spacing: 0;
   white-space: pre;
   background: linear-gradient(180deg, var(--accent) 15%, var(--rose) 90%);
@@ -160,6 +157,8 @@ textarea {
   display: inline-block;
   width: 22px;
   height: 12px;
+  /* a hairline so the white one shows on a white page */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
 }
 
 /* section command rows: a hairline trailing off to the right margin.
@@ -340,12 +339,6 @@ button:focus-visible,
   line-height: 1.9;
   /* a readable measure: mono at the full 720px runs ~85 characters */
   max-width: 70ch;
-}
-
-/* `tree` draws a trunk past a wrapped row; the glyph alone stops after one
-   line. a 1px line through the middle of the first character cell */
-.tree-trunk {
-  background: linear-gradient(var(--faint), var(--faint)) no-repeat calc(0.5ch - 0.5px) 0 / 1px 100%;
 }
 
 .essay .essay-h2 {

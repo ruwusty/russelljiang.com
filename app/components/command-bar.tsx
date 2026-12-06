@@ -137,6 +137,8 @@ interface CommandState {
   focusPrompt: (prefill?: string) => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
   historyStep: (dir: -1 | 1) => void;
+  /** run a command line from somewhere other than the prompt (the menu bar) */
+  exec: (line: string) => void;
 }
 
 const Ctx = createContext<CommandState | null>(null);
@@ -549,6 +551,14 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
     inputRef.current?.blur();
   };
 
+  const exec = (line: string) => {
+    if (run(line) === "password") {
+      setMode("pw");
+      setValue("");
+      inputRef.current?.focus();
+    }
+  };
+
   const cancel = () => {
     setMode("cmd");
     setValue("");
@@ -564,7 +574,7 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
       value={{
         value, setValue, mode, focused, setFocused, message, fetchLogo,
         helpOpen, setHelpOpen, results, setResults, teaUntil, ruler,
-        submit, cancel, focusPrompt, inputRef, historyStep,
+        submit, cancel, focusPrompt, inputRef, historyStep, exec,
       }}
     >
       {children}
@@ -770,6 +780,90 @@ export function Prompt() {
         </div>
       )}
     </div>
+  );
+}
+
+/* ----------------------------------------------------------- menu bar */
+
+// the main window's menu bar. the titles are the japanese edition's; every
+// item is a command the prompt already understands, shown as the command, so
+// the menus double as a way to learn the command line. native <details> does
+// the opening; `name` makes them exclusive, like a real menu bar.
+// unlisted pages still open by name from the prompt; a menu would list them
+const UNLISTED = ["plan", "presets", "stats"];
+
+const MENUS: { title: string; label: string; items: string[] }[] = [
+  { title: "ファイル(F)", label: "file", items: PAGES.filter((p) => !UNLISTED.includes(p)).map((p) => `cat ${p}`) },
+  { title: "編集(E)", label: "edit", items: ["login", "logout"] },
+  { title: "表示(V)", label: "view", items: ["ls", "fastfetch", "clear"] },
+  { title: "お気に入り(A)", label: "favourites", items: [] },
+  { title: "ヘルプ(H)", label: "help", items: ["help", "whoami"] },
+];
+
+export function MenuBar() {
+  const c = useCommand();
+  const barRef = useRef<HTMLElement>(null);
+
+  // a menu closes when you click away from it or press escape
+  useEffect(() => {
+    const closeAll = (except?: Node | null) =>
+      barRef.current?.querySelectorAll("details[open]").forEach((d) => {
+        if (!except || !d.contains(except)) (d as HTMLDetailsElement).open = false;
+      });
+    const onClick = (e: MouseEvent) => closeAll(e.target as Node);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAll();
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const close = (el: HTMLElement) => {
+    const d = el.closest("details");
+    if (d) d.open = false;
+  };
+
+  return (
+    <nav ref={barRef} className="w98-menubar" aria-label="menu bar">
+      {MENUS.map((menu) => (
+        <details key={menu.label} name="w98-menu" className="w98-menu">
+          <summary aria-label={`${menu.label} menu`}>
+            <span lang="ja" aria-hidden="true">
+              {menu.title}
+            </span>
+          </summary>
+          <ul>
+            {menu.items.map((item) => (
+              <li key={item}>
+                <button
+                  type="button"
+                  className="w98-menu-item"
+                  onClick={(e) => {
+                    close(e.currentTarget);
+                    c.exec(item);
+                  }}
+                >
+                  {item}
+                </button>
+              </li>
+            ))}
+            {/* favourites: the essays, newest first */}
+            {menu.label === "favourites" &&
+              posts
+                .filter((p) => p.href)
+                .map((p) => (
+                  <li key={p.href}>
+                    <Link href={p.href!} className="w98-menu-item lowercase" onClick={(e) => close(e.currentTarget)}>
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+          </ul>
+        </details>
+      ))}
+    </nav>
   );
 }
 

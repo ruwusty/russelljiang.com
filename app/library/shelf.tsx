@@ -134,11 +134,8 @@ function Pulled({
         <span style={{ color: "var(--ink)" }}>{book.title}</span>
       </div>
       <ul className="m-0 p-0 list-none">
-        {branches.map(([k, v], i) => (
-          <li key={k} className="grid grid-cols-[4ch_7ch_minmax(0,1fr)] gap-x-[1ch]">
-            <span style={{ color: "var(--faint)" }} aria-hidden="true">
-              {i === branches.length - 1 ? "└──" : "├──"}
-            </span>
+        {branches.map(([k, v]) => (
+          <li key={k} className="grid grid-cols-[7ch_minmax(0,1fr)] gap-x-[1ch]">
             <span style={{ color: "var(--faint)" }}>{k}</span>
             <span className="min-w-0 lowercase" style={{ color: "var(--ink)" }}>
               {v}
@@ -146,7 +143,7 @@ function Pulled({
           </li>
         ))}
       </ul>
-      <div className="mt-2 flex gap-3 text-[14px]" style={{ paddingLeft: "5ch" }}>
+      <div className="mt-2 flex gap-3 text-[14px]" >
         <button onClick={() => onMove(-1)} className="tui-btn" aria-label={`move ${book.title} left`}>
           [←]
         </button>

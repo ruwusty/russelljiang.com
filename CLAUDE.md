@@ -27,7 +27,8 @@ changing anything visual or touching content.
   on white AND on silver `#c0c0c0`: check contrast against both before
   changing any of them (faint on silver is 5.6:1). curated exceptions as
   before: guestbook name palette, library spines, discord song colours, the
-  amp's slot leds.
+  amp's slot leds, and the bonsai's sakura pinks (`SAKURA` in
+  `app/bonsai/bonsai.tsx`; russell asked for a pink tree).
 - there is NO dark mode. windows 98 did not have one. `next-themes`, the
   toggle and the `theme` command's behaviour are gone (the command stays as
   a one-line joke). do not add a dark theme without asking.

@@ -13,13 +13,6 @@ interface Entry {
   ts: string;
 }
 
-const inputStyle = {
-  background: "transparent",
-  border: "1px solid var(--line)",
-  color: "var(--ink)",
-  fontFamily: "inherit",
-} as const;
-
 // muted, paper-friendly tones; same name always hashes to the same colour
 const NAME_COLORS = [
   "#6f8f6a", // moss
@@ -38,11 +31,13 @@ function nameColor(name: string): string {
   return NAME_COLORS[hash % NAME_COLORS.length];
 }
 
-// entries fade with age like an old log — slowly, and never below legible
-function ageOpacity(ts: string): number {
-  const days = (Date.now() - new Date(ts).getTime()) / 86_400_000;
-  if (!Number.isFinite(days) || days < 0) return 1;
-  return Math.max(0.65, 1 - days / 240);
+// "12 nov 2026", the way a guestbook dates an entry
+function signedOn(ts: string): string {
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return ts.slice(0, 10);
+  return d
+    .toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney" })
+    .toLowerCase();
 }
 
 export function Guestbook() {
@@ -117,110 +112,113 @@ export function Guestbook() {
 
   return (
     <>
-      {/* sign */}
-      <div id="sign" className="flex flex-col gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
-        <div className="flex items-baseline gap-2 flex-wrap">
-          <span style={{ color: "var(--rose)" }}>❯</span>
-          <span className="shrink-0">name</span>
+      {/* sign: a real form in a group box, the way a 1998 guestbook asked */}
+      <form
+        id="sign"
+        onSubmit={(e) => {
+          e.preventDefault();
+          sign();
+        }}
+      >
+        <fieldset>
+          <legend>sign my guestbook</legend>
+          <div className="field-row-stacked" style={{ maxWidth: 240 }}>
+            <label htmlFor="gb-name">your name:</label>
+            <input
+              id="gb-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              maxLength={NAME_MAX}
+              placeholder="anon"
+            />
+          </div>
+          <div className="field-row-stacked">
+            <label htmlFor="gb-message">your message:</label>
+            <textarea
+              id="gb-message"
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              maxLength={MESSAGE_MAX}
+              placeholder="say something"
+            />
+          </div>
+          {/* honeypot: humans never see this */}
           <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            maxLength={NAME_MAX}
-            placeholder="anon"
-            className="px-2 py-0.5 text-[14px] outline-none w-[140px]"
-            style={inputStyle}
-            aria-label="your name"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: "none" }}
           />
-        </div>
-        <div className="flex items-baseline gap-2 flex-wrap">
-          <span style={{ color: "var(--rose)" }}>❯</span>
-          <span className="shrink-0">message</span>
-          <input
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") sign();
-            }}
-            maxLength={MESSAGE_MAX}
-            placeholder="say something"
-            className="px-2 py-0.5 text-[14px] outline-none flex-1 min-w-[200px]"
-            style={inputStyle}
-            aria-label="your message"
-          />
-          <button
-            onClick={sign}
-            disabled={submitting || !message.trim()}
-            className="tui-btn text-[14px]"
-            style={{ color: message.trim() ? "var(--rose)" : "var(--faint)" }}
-          >
-            {submitting ? "[signing…]" : "[sign]"}
-          </button>
-        </div>
-        {/* honeypot — humans never see this */}
-        <input
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          style={{ display: "none" }}
-        />
-        <div className="flex items-baseline justify-between text-[13px]" style={{ color: "var(--soft)" }}>
-          <span aria-live="polite">
-            {error ? <span style={{ color: "var(--accent)" }}>{error}</span> : "be nice. 140 chars."}
-          </span>
-          <span>
-            {message.length}/{MESSAGE_MAX}
-          </span>
-        </div>
-      </div>
+          <div className="field-row" style={{ marginTop: 10 }}>
+            <button type="submit" disabled={submitting || !message.trim()}>
+              {submitting ? "signing…" : "sign guestbook"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setName("");
+                setMessage("");
+              }}
+            >
+              clear
+            </button>
+            <span style={{ marginLeft: "auto" }}>
+              {message.length}/{MESSAGE_MAX}
+            </span>
+          </div>
+          <p aria-live="polite" style={{ margin: "8px 0 0" }}>
+            {error ? <span style={{ color: "#b00000" }}>{error}</span> : "be nice. 140 characters."}
+          </p>
+        </fieldset>
+      </form>
 
-      {/* entries */}
+      {/* entries: name, date, message, a rule between each */}
       <div id="entries" className="mt-12">
-        <div className="trail flex items-center gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
-          <span style={{ color: "var(--rose)" }}>❯</span>
-          <span>cat guestbook.log</span>
-        </div>
-
-        <div className="mt-4 flex flex-col gap-2 text-[15px]">
-          {entries === null ? (
-            <span className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
-              loading…
+        <h2 className="text-[19px] lowercase" style={{ color: "var(--ink)" }}>
+          what people wrote
+          {entries && entries.length > 0 && (
+            <span className="text-[15px] font-normal" style={{ color: "var(--soft)" }}>
+              {" "}
+              ({entries.length} {entries.length === 1 ? "entry" : "entries"})
             </span>
-          ) : entries.length === 0 ? (
-            <span className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
-              the log is empty. be the first.
-            </span>
-          ) : (
-            entries.map((entry) => (
-              <div
-                key={entry.id}
-                className="group flex items-baseline gap-2 leading-[1.7]"
-                style={{ opacity: ageOpacity(entry.ts) }}
-              >
-                <span className="shrink-0 text-[13px]" style={{ color: "var(--soft)" }}>
-                  [{entry.ts.slice(0, 10)}]
-                </span>
-                <span className="min-w-0">
-                  <span style={{ color: nameColor(entry.name) }}>{entry.name}</span>
-                  <span style={{ color: "var(--faint)" }}>: </span>
-                  <span style={{ color: "var(--ink)" }}>{entry.message}</span>
-                </span>
-                {password && (
-                  <button
-                    onClick={() => remove(entry.id)}
-                    className="tui-btn text-[13px] ml-auto opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-                    style={{ color: "var(--accent)" }}
-                    aria-label={`remove entry by ${entry.name}`}
-                  >
-                    [rm]
-                  </button>
-                )}
-              </div>
-            ))
           )}
-        </div>
+        </h2>
+
+        {entries === null ? (
+          <p className="mt-4 text-[16px] lowercase">loading…</p>
+        ) : entries.length === 0 ? (
+          <p className="mt-4 text-[16px] lowercase">nobody has signed yet. be the first.</p>
+        ) : (
+          entries.map((entry) => (
+            <div key={entry.id} className="mt-4">
+              <div className="hrule" />
+              <p className="mt-4 text-[16px] leading-[1.5]">
+                <b style={{ color: nameColor(entry.name) }}>{entry.name}</b>{" "}
+                <span style={{ color: "var(--soft)" }}>wrote on {signedOn(entry.ts)}:</span>
+                {password && (
+                  <>
+                    {" "}
+                    <button
+                      onClick={() => remove(entry.id)}
+                      className="tui-btn text-[14px]"
+                      aria-label={`remove entry by ${entry.name}`}
+                    >
+                      [remove]
+                    </button>
+                  </>
+                )}
+              </p>
+              <blockquote className="mt-1 ml-8 text-[16px] leading-[1.6]" style={{ color: "var(--ink)" }}>
+                {entry.message}
+              </blockquote>
+            </div>
+          ))
+        )}
       </div>
     </>
   );

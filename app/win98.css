@@ -37,6 +37,14 @@
   color: var(--faint);
 }
 
+/* the kaomoji by the name: the editable `title` slot, as before the redesign */
+.w98-kaomoji {
+  margin-left: 12px;
+  font: 400 14px/1 var(--font-ui);
+  color: var(--faint);
+  white-space: nowrap;
+}
+
 .w98-elsewhere {
   display: flex;
   gap: 16px;
@@ -145,14 +153,63 @@
 
 .w98-menubar {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
   margin: -4px 0 6px;
-  padding: 0 2px 3px;
+  padding: 0 0 2px;
   border-bottom: 1px solid #808080;
   box-shadow: 0 1px #fff;
-  white-space: nowrap;
-  overflow: hidden;
   user-select: none;
+}
+
+.w98-menu {
+  position: relative;
+}
+
+.w98-menu > summary {
+  list-style: none;
+  padding: 2px 6px;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.w98-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* an open or hovered menu title is the navy selection bar */
+.w98-menu[open] > summary,
+.w98-menu > summary:hover,
+.w98-menu-item:hover,
+.w98-menu-item:focus-visible {
+  background: #000080;
+  color: #fff !important;
+  outline: none;
+}
+
+.w98-menu > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 30;
+  min-width: 150px;
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: silver;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+}
+
+/* all: unset takes back 98.css's 75px grey button */
+.w98-menu-item {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 3px 18px;
+  color: #000 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: default;
 }
 
 .w98-address {
@@ -280,4 +337,9 @@ h1.display {
 .seg.seg-mode {
   font-weight: 700;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
+
+/* a group box's legend sits on the white document here, not on silver */
+.w98-doc legend {
+  background: #fff;
 }
