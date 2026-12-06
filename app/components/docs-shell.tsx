@@ -59,7 +59,7 @@ function Win({
 export function DocsShell({ crumb, toc, children }: DocsShellProps) {
   // a one-entry outline is a label, not a map; give main the room instead
   const outline = toc.length > 1;
-  const path = `C:\\personal\\${crumb.replace(/\//g, "\\")}`;
+  const path = `c:\\personal\\${crumb.replace(/\//g, "\\")}`;
 
   return (
     <CommandProvider>
@@ -72,7 +72,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
         <header className="w98-masthead">
           <span>
             <Link href="/" className="w98-name">
-              RUSSELL JIANG
+              russell jiang
             </Link>
             <span className="w98-welcome" lang="ja" aria-hidden="true">
               ようこそ
@@ -88,7 +88,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
         <div className={`w98-desk ${outline ? "w98-desk-outline" : ""}`}>
           <div className="w98-side">
-            <Win title="エクスプローラ - C:\site" label="site navigation" className="w98-nav">
+            <Win title="エクスプローラ - c:\site" label="site navigation" className="w98-nav">
               <Sidebar />
             </Win>
             <Win title="ステータス" label="status" className="w98-status">
@@ -96,7 +96,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             </Win>
           </div>
 
-          <Win title={`${path} - Russell Explorer`} className="w98-main">
+          <Win title={`${path} - russell explorer`} className="w98-main">
             <div className="w98-menubar" lang="ja" aria-hidden="true">
               {MENU.map((item) => (
                 <span key={item}>{item}</span>

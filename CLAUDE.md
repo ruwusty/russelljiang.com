@@ -9,7 +9,9 @@ changing anything visual or touching content.
 
 - the idea: two layers. the PAGE is unstyled html from 1998: white, times
   new roman, default blue underlined links that go purple once visited, a
-  bold italic name at the top. the WINDOWS on it are windows 98, drawn by
+  bold italic name at the top. everything stays lowercase, as it always has
+  (russell: "can u still have the all lowercase vibes"): the name, page
+  headings, window titles, paths. the WINDOWS on it are windows 98, drawn by
   `98.css` (npm, mit): silver, bevelled, navy gradient title bars, pixel
   font. barebones is the point. russell: "i like the barebones look".
 - three stylesheets, imported in this order in `app/layout.tsx`, and the

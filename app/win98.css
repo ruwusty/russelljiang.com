@@ -199,7 +199,7 @@ h1.display {
   font: 700 28px/1.2 var(--font-serif) !important;
   color: #000 !important;
   letter-spacing: 0;
-  text-transform: capitalize;
+  text-transform: lowercase;
 }
 
 .w98-doc main h2 {

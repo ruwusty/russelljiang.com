@@ -86,7 +86,7 @@ export default async function OpengraphImage() {
               fontWeight: 700,
             }}
           >
-            <div style={{ display: "flex" }}>C:\personal\overview - Russell Explorer</div>
+            <div style={{ display: "flex" }}>c:\personal\overview - russell explorer</div>
             <div style={{ display: "flex" }}>
               <Control glyph="_" />
               <Control glyph="□" />
@@ -105,7 +105,7 @@ export default async function OpengraphImage() {
               color: "#000000",
             }}
           >
-            <div style={{ display: "flex", fontSize: 96, fontWeight: 700 }}>Russell Jiang</div>
+            <div style={{ display: "flex", fontSize: 96, fontWeight: 700 }}>russell jiang</div>
             <div style={{ display: "flex", marginTop: 8, height: 4, background: "#808080" }} />
             <div style={{ display: "flex", flexDirection: "column", marginTop: 28 }}>
               {rows.map(([k, v]) => (
