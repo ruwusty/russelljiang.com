@@ -366,3 +366,172 @@ a.list-row:hover .list-head :is(h2, h3),
 a.list-row:focus-visible .list-head :is(h2, h3) {
   color: #fff !important;
 }
+
+/* ── /paint ─────────────────────────────────────────────────────────── */
+
+.paint-top {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.paint-work {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.paint-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+}
+
+.paint-tools button {
+  min-width: 56px;
+  padding: 0 6px;
+}
+
+/* the tool or colour in hand stays pushed in */
+.paint button[aria-pressed="true"] {
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+}
+
+.paint-canvas {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  padding: 2px;
+  cursor: crosshair;
+  image-rendering: pixelated;
+  /* a finger draws; it does not scroll the page from here */
+  touch-action: none;
+}
+
+.paint-palette {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.paint-current {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+.paint-swatches {
+  display: grid;
+  grid-template-columns: repeat(14, 16px);
+  gap: 1px;
+}
+
+.paint-swatch {
+  all: unset;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  cursor: pointer;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+.paint-swatch:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+/* below sm the tools run along the top instead of down the side */
+@media (max-width: 520px) {
+  .paint-work {
+    flex-direction: column;
+  }
+  .paint-tools {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .paint-swatches {
+    grid-template-columns: repeat(14, minmax(0, 16px));
+  }
+}
+
+/* ── /minesweeper ───────────────────────────────────────────────────── */
+
+.mines {
+  display: inline-block;
+}
+
+.mines-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey;
+}
+
+/* the red seven-segment counters, near enough */
+.mines-lcd {
+  background: #000;
+  color: #ff0000;
+  font: 700 20px/1 var(--font-mono);
+  padding: 3px 4px;
+  letter-spacing: 1px;
+}
+
+.mines-face {
+  min-width: 32px;
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  font: 700 13px/1 var(--font-mono);
+}
+
+.mines-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 26px);
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  padding: 3px;
+  width: max-content;
+}
+
+.mines-cell {
+  all: unset;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  text-align: center;
+  font: 700 15px/26px var(--font-mono);
+  background: silver;
+  cursor: default;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+  color: #000;
+}
+
+.mines-cell:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.mines-cell.open {
+  box-shadow: inset 1px 1px grey;
+}
+
+.mines-cell.boom {
+  background: #ff0000;
+}
+
+/* the colours every number has always had */
+.mines-cell[data-near="1"] { color: #0000ff; }
+.mines-cell[data-near="2"] { color: #008000; }
+.mines-cell[data-near="3"] { color: #ff0000; }
+.mines-cell[data-near="4"] { color: #000080; }
+.mines-cell[data-near="5"] { color: #800000; }
+.mines-cell[data-near="6"] { color: #008080; }
+.mines-cell[data-near="7"] { color: #000000; }
+.mines-cell[data-near="8"] { color: #808080; }

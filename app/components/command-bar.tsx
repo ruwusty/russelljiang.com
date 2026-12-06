@@ -51,6 +51,8 @@ const ROUTES: Record<string, string> = {
   bonsai: "/bonsai",
   projects: "/projects",
   games: "/games",
+  paint: "/paint",
+  minesweeper: "/minesweeper",
   stats: "/stats",
 };
 

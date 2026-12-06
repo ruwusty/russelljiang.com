@@ -73,6 +73,9 @@ cooldowns, length caps and validation.
 - **`/bonsai`**: a tree that grows in real time whether you water it or not.
 - **`/guestbook`**: like the old web.
 - **`/projects`**: a short list, on purpose.
+- **`/paint`**: a small paint program in a 98 window. seven tools, the old
+  28-colour palette, save as png.
+- **`/minesweeper`**: nine by nine, ten mines, the first click is free.
 - **`/games`**: two small daily games, linked out.
 
 ## stack

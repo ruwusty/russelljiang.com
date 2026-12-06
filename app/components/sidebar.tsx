@@ -23,6 +23,8 @@ const items: NavItem[] = [
   { label: "vim", href: "/vim" },
   { label: "bonsai", href: "/bonsai" },
   { label: "games", href: "/games" },
+  { label: "paint", href: "/paint" },
+  { label: "minesweeper", href: "/minesweeper" },
   { label: "linkedin", href: "https://linkedin.com/in/russelljiang", external: true, group: true },
   { label: "email", href: "mailto:russelljiang@pm.me", external: true },
 ];
