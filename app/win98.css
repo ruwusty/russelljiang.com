@@ -1,0 +1,300 @@
+/* PROTOTYPE (redesign/win98): a plain web 1.0 page with windows 98 windows on
+   it, after saus.gratis. imported after globals.css and 98.css, so this file
+   only overrides. if the redesign is kept, the tui rules it overrides in
+   globals.css should be deleted, not left underneath. */
+
+:root,
+.dark {
+  --bg: #ffffff;
+  --ink: #000000;
+  --soft: #222222;
+  --faint: #6b6b6b;
+  --line: #808080;
+  --accent: #000080; /* the title-bar navy: selection, headings */
+  --rose: #000080;
+  --ok: #008000;
+  --font-mono: "Courier New", Courier, "RJ Glyphs", monospace;
+  --w98-ui: "Pixelated MS Sans Serif", Arial, sans-serif;
+  --w98-serif: "Times New Roman", Times, serif;
+}
+
+html,
+body {
+  background: #fff;
+  color: #000;
+  font-family: var(--w98-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  font-feature-settings: normal;
+}
+
+/* 98.css draws its own scrollbars; globals' thin ones would switch them off */
+html {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* the lamps and the dot grid */
+body::before,
+body::after {
+  display: none;
+}
+
+.w98-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 0;
+}
+
+/* ── the page: default-html masthead ─────────────────────────────────── */
+
+.w98-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 8px 0 24px;
+}
+
+.w98-name {
+  font: italic 700 32px/1.1 var(--w98-serif);
+  color: #000;
+  text-decoration: none;
+}
+
+.w98-elsewhere {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+}
+
+.w98-masthead a:not(.w98-name),
+.site-link,
+.w98-doc a:not(.list-row):not(.tui-item) {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.w98-masthead a:not(.w98-name):visited,
+.site-link:visited {
+  color: #551a8b;
+}
+
+/* ── the desk: windows laid out where the panes used to be ───────────── */
+
+.w98-desk {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-bottom: 24px;
+}
+
+.w98-side {
+  display: contents;
+}
+
+.w98-status {
+  order: 3;
+}
+
+@media (min-width: 1024px) {
+  .w98-desk {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .w98-desk-outline {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .w98-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 16px;
+  }
+  .w98-status {
+    order: 0;
+  }
+}
+
+.w98-outline {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .w98-desk-outline {
+    grid-template-columns: 210px minmax(0, 1fr) 190px;
+  }
+  .w98-outline {
+    display: block;
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* globals.css still has the glass .window; take back what 98.css does not set */
+.window {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  min-width: 0;
+  font-family: var(--w98-ui);
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+}
+
+.title-bar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* nav and status are window chrome: the pixel font, at the one size it is
+   drawn for */
+.w98-nav nav,
+.w98-nav nav *,
+.w98-status .window-body *,
+.w98-outline .window-body * {
+  font-size: 11px !important;
+}
+
+.w98-nav .tui-label,
+.w98-status .window-body * {
+  color: #000 !important;
+}
+
+.nav-row[aria-current="page"] .tui-label {
+  color: #fff !important;
+}
+
+/* ── the main window: address bar + a white document ────────────────── */
+
+.w98-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.w98-address-label {
+  flex: none;
+}
+
+.w98-address-field {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  padding: 2px 6px 3px;
+  font-family: var(--font-mono);
+}
+
+.w98-address-field > div {
+  margin-top: 0;
+}
+
+.w98-doc {
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  padding: 24px 20px 40px;
+  min-height: 60vh;
+  font-family: var(--w98-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: auto;
+}
+
+/* ponytail: pages still size their text in px for a 14px mono. zoom scales
+   the whole document up for times instead of touching every page. replace
+   with real sizes per page if the redesign is kept. */
+.w98-doc > main {
+  zoom: 1.12;
+}
+
+.w98-doc h1.display {
+  font: 700 26px/1.2 var(--w98-serif) !important;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+h1.display::before {
+  content: none;
+}
+
+.w98-doc h2 {
+  font-family: var(--w98-serif);
+  font-weight: 700;
+  font-size: 17px !important;
+  letter-spacing: 0 !important;
+}
+
+.display {
+  font-family: var(--w98-serif);
+}
+
+/* an etched rule, the 98 kind */
+.hrule {
+  height: 2px;
+  background: none;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+}
+
+/* text buttons like [login] and [export] read as hyperlinks, not as 75px
+   grey buttons */
+.tui-btn {
+  all: unset;
+  cursor: pointer;
+  color: #0000ee;
+  text-decoration: underline;
+  font: inherit;
+}
+
+.tui-btn:hover {
+  color: #0000ee;
+}
+
+.tui-btn:focus-visible {
+  outline: 1px dotted #000;
+}
+
+/* ── the taskbar ─────────────────────────────────────────────────────── */
+
+.statusbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin: 0 -16px;
+  padding: 3px 4px !important;
+  background: silver;
+  border-top: 1px solid #fff !important;
+  border-radius: 0;
+  box-shadow: 0 -1px #dfdfdf;
+  color: #000 !important;
+  font-family: var(--w98-ui);
+  font-size: 11px;
+  -webkit-font-smoothing: none;
+}
+
+.statusbar .seg,
+.statusbar .seg-r {
+  clip-path: none;
+  margin: 0 2px;
+  padding: 0 8px;
+  height: 20px;
+  background: silver !important;
+  color: #000 !important;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey;
+}
+
+/* the mode segment is the start button */
+.statusbar .seg:first-child {
+  font-weight: 700;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
