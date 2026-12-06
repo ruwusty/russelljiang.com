@@ -47,18 +47,18 @@ export function DigestRefresh() {
   };
 
   return (
-    <div className="mt-6 flex items-baseline gap-3 flex-wrap text-[12px]">
+    <div className="mt-6 flex items-baseline gap-3 flex-wrap text-[14px]">
       <button
         onClick={run}
         disabled={state === "running"}
-        className="tui-btn shrink-0 text-[12px]"
+        className="tui-btn shrink-0 text-[14px]"
         style={{ color: "var(--rose)" }}
       >
         {state === "running" ? "[refreshing… ~30s]" : "[refresh digest]"}
       </button>
       {note && (
         <span
-          className="text-[11px] lowercase break-words"
+          className="text-[13px] lowercase break-words"
           style={{ color: state === "error" ? "var(--accent)" : "var(--soft)", maxWidth: "100%" }}
         >
           {note}

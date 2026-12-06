@@ -20,7 +20,7 @@ const toc = [
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-5 text-[14px] leading-[1.9]" style={{ color: "var(--soft)" }}>
+    <p className="mt-5 text-[16px] leading-[1.9]" style={{ color: "var(--soft)" }}>
       {children}
     </p>
   );
@@ -38,7 +38,7 @@ function Section({ id, index, children }: { id: string; index: string; children:
   return (
     <h2
       id={id}
-      className="mt-14 text-[13px] lowercase tracking-[0.15em]"
+      className="mt-14 text-[15px] lowercase tracking-[0.15em]"
       style={{ color: "var(--ink)" }}
     >
       <span style={{ color: "var(--faint)" }}>{index}</span> {children}
@@ -50,10 +50,10 @@ function Part({ id, label, blurb }: { id: string; label: string; blurb: string }
   return (
     <div className="mt-20">
       <div className="hrule" />
-      <h2 id={id} className="display mt-6 text-[18px]" style={{ color: "var(--ink)" }}>
+      <h2 id={id} className="display mt-6 text-[20px]" style={{ color: "var(--ink)" }}>
         {label}
       </h2>
-      <p className="mt-2 text-[12px] italic leading-[1.7]" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] italic leading-[1.7]" style={{ color: "var(--soft)" }}>
         {blurb}
       </p>
     </div>
@@ -63,7 +63,7 @@ function Part({ id, label, blurb }: { id: string; label: string; blurb: string }
 function Equation({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="my-8 text-center text-[18px]"
+      className="my-8 text-center text-[20px]"
       style={{ color: "var(--ink)", letterSpacing: "0.06em" }}
     >
       {children}
@@ -77,10 +77,10 @@ export default function SameShapePost() {
       <h1 className="display text-[24px] leading-[1.5]" style={{ color: "var(--ink)" }}>
         the same shape everywhere
       </h1>
-      <p className="mt-2 text-[12px] lowercase italic" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase italic" style={{ color: "var(--soft)" }}>
         a meditation on pattern recognition, and what physics might have to say about how to live
       </p>
-      <p className="mt-1 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-1 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         2026-06-25 · russell jiang
       </p>
 
@@ -392,7 +392,7 @@ export default function SameShapePost() {
       </P>
 
       <p
-        className="mt-14 pt-4 text-[11px] lowercase italic leading-[1.7]"
+        className="mt-14 pt-4 text-[13px] lowercase italic leading-[1.7]"
         style={{ borderTop: "1px solid var(--line)", color: "var(--soft)" }}
       >
         a dialogue distillate: my thoughts, drafted with claude.

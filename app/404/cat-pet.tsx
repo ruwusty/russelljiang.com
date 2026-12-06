@@ -152,7 +152,7 @@ export function CatPet() {
 
   if (!pet) {
     return (
-      <p className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         looking for the cat…
       </p>
     );
@@ -206,7 +206,7 @@ export function CatPet() {
   return (
     <div>
       {/* stats */}
-      <div className="flex items-baseline gap-6 flex-wrap text-[12px]">
+      <div className="flex items-baseline gap-6 flex-wrap text-[14px]">
         <Bar label="fed" value={100 - pet.hunger} />
         <Bar label="mood" value={pet.mood} />
         <span className="flex items-baseline gap-2">
@@ -243,22 +243,22 @@ export function CatPet() {
       </div>
 
       {/* actions */}
-      <div className="mt-4 flex items-baseline gap-4 text-[12px]">
-        <button onClick={doPet} className="tui-btn text-[12px]" style={{ color: "var(--rose)" }}>
+      <div className="mt-4 flex items-baseline gap-4 text-[14px]">
+        <button onClick={doPet} className="tui-btn text-[14px]" style={{ color: "var(--rose)" }}>
           [pet]
         </button>
-        <button onClick={doFeed} className="tui-btn text-[12px]" style={{ color: "var(--rose)" }}>
+        <button onClick={doFeed} className="tui-btn text-[14px]" style={{ color: "var(--rose)" }}>
           [feed]
         </button>
-        <button onClick={doPlay} className="tui-btn text-[12px]" style={{ color: "var(--rose)" }}>
+        <button onClick={doPlay} className="tui-btn text-[14px]" style={{ color: "var(--rose)" }}>
           [play]
         </button>
-        <span className="text-[12px] lowercase min-h-[1em]" style={{ color: "var(--soft)" }} aria-live="polite">
+        <span className="text-[14px] lowercase min-h-[1em]" style={{ color: "var(--soft)" }} aria-live="polite">
           {message ?? ""}
         </span>
       </div>
 
-      <p className="mt-6 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-6 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         it lives in your browser. it remembers whether you visit.
       </p>
     </div>

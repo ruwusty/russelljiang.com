@@ -132,7 +132,7 @@ export function Stats() {
 
   const row = (label: string, value: string | null) => (
     <div className="contents" key={label}>
-      <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+      <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
         {label}
       </dt>
       <dd style={{ color: value ? "var(--soft)" : "var(--faint)" }}>{value ?? "…"}</dd>
@@ -141,13 +141,13 @@ export function Stats() {
 
   return (
     <div id="numbers">
-      <div className="trail flex items-center gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+      <div className="trail flex items-center gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
         <span style={{ color: "var(--rose)" }}>❯</span>
         <span>cat /proc/site</span>
       </div>
 
       <dl
-        className="mt-4 text-[13px] grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] gap-y-1 lowercase break-words"
+        className="mt-4 text-[15px] grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] gap-y-1 lowercase break-words"
         style={{ color: "var(--soft)" }}
       >
         {row(
@@ -184,12 +184,12 @@ export function Stats() {
 
       {password && hits && (
         <div className="mt-10">
-          <div className="trail flex items-center gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+          <div className="trail flex items-center gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
             <span style={{ color: "var(--rose)" }}>❯</span>
             <span>tail -n 7 access.log</span>
           </div>
           <dl
-            className="mt-4 text-[13px] grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] gap-y-1 lowercase break-words"
+            className="mt-4 text-[15px] grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] gap-y-1 lowercase break-words"
             style={{ color: "var(--soft)" }}
           >
             {row("7 days", `${hits.total} views`)}
@@ -204,7 +204,7 @@ export function Stats() {
         </div>
       )}
 
-      <p className="mt-8 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-8 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         the bonsai is not listed. your tree lives in your browser, not my database.
       </p>
     </div>

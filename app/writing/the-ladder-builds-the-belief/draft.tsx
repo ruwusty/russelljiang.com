@@ -13,20 +13,20 @@ function Gate() {
       <h1 className="display text-[24px] leading-[1.5]" style={{ color: "var(--ink)" }}>
         the ladder builds the belief
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         ❯ cat ./this-essay
       </p>
 
       <div className="hrule my-8" />
 
-      <p className="text-[13px] leading-[1.9] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="text-[15px] leading-[1.9] lowercase" style={{ color: "var(--soft)" }}>
         permission denied. this one&apos;s still a draft.
       </p>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         if you&apos;re russell,{" "}
         <button
           onClick={() => setShowLogin((v) => !v)}
-          className="tui-btn text-[12px]"
+          className="tui-btn text-[14px]"
           style={{ color: "var(--rose)" }}
         >
           [login]
@@ -44,7 +44,7 @@ export function LadderDraft() {
   // first paint (and ssr) renders the gate, never the essay
   if (!ready) {
     return (
-      <p className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         …
       </p>
     );
@@ -54,7 +54,7 @@ export function LadderDraft() {
   return (
     <>
       <div
-        className="mb-8 px-3 py-2 text-[11px] lowercase"
+        className="mb-8 px-3 py-2 text-[13px] lowercase"
         style={{ border: "1px solid var(--line)", color: "var(--soft)" }}
       >
         <span style={{ color: "var(--accent)" }}>draft</span> — unpublished. only you can see this
@@ -64,10 +64,10 @@ export function LadderDraft() {
       <h1 className="display text-[24px] leading-[1.5]" style={{ color: "var(--ink)" }}>
         the ladder builds the belief
       </h1>
-      <p className="mt-2 text-[12px] lowercase italic" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase italic" style={{ color: "var(--soft)" }}>
         on self-efficacy, starting problems, and two kinds of ladders
       </p>
-      <p className="mt-1 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-1 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         2026-08-24 · russell jiang
       </p>
 
@@ -78,7 +78,7 @@ export function LadderDraft() {
       </article>
 
       <p
-        className="mt-14 pt-4 text-[11px] lowercase italic leading-[1.7]"
+        className="mt-14 pt-4 text-[13px] lowercase italic leading-[1.7]"
         style={{ borderTop: "1px solid var(--line)", color: "var(--soft)" }}
       >
         a dialogue distillate: my thoughts, drafted with fable.

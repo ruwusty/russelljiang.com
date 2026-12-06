@@ -80,7 +80,7 @@ function Readout({ books, next }: { books: Book[]; next: Book | null }) {
     ],
   ];
   return (
-    <dl className="m-0 grid grid-cols-[8ch_minmax(0,1fr)] gap-x-[1ch] text-[13px] leading-[1.75]">
+    <dl className="m-0 grid grid-cols-[8ch_minmax(0,1fr)] gap-x-[1ch] text-[15px] leading-[1.75]">
       {rows.map(([key, value]) => (
         <div key={key} className="contents">
           <dt style={{ color: "var(--accent)" }}>{key}</dt>
@@ -99,12 +99,12 @@ function SectionHead({ id, name, count }: { id?: string; name: string; count: Re
   return (
     <h2
       id={id}
-      className="m-0 mb-1 px-[1ch] flex items-baseline gap-[1ch] text-[13px] font-normal lowercase tracking-[0.15em]"
+      className="m-0 mb-1 px-[1ch] flex items-baseline gap-[1ch] text-[15px] font-normal lowercase tracking-[0.15em]"
       style={{ color: "var(--ink)" }}
     >
       <span style={{ color: "var(--accent)" }}>##</span>
       <span>{name}</span>
-      <span className="text-[11px] tracking-normal" style={{ color: "var(--faint)" }}>
+      <span className="text-[13px] tracking-normal" style={{ color: "var(--faint)" }}>
         {count}
       </span>
     </h2>
@@ -114,7 +114,7 @@ function SectionHead({ id, name, count }: { id?: string; name: string; count: Re
 function ColumnHeads() {
   return (
     <div
-      className={`${COLS} px-[1ch] pb-1 [&>span]:text-[11px] uppercase tracking-[0.08em]`}
+      className={`${COLS} px-[1ch] pb-1 [&>span]:text-[13px] uppercase tracking-[0.08em]`}
       style={{ color: "var(--faint)", borderBottom: "1px solid var(--line)" }}
       aria-hidden="true"
     >
@@ -160,14 +160,14 @@ function Row({
         </span>
       </span>
       <span
-        className={`sm:hidden block ${UNDER_TITLE} pr-[1ch] text-[12px] leading-[1.75] lowercase`}
+        className={`sm:hidden block ${UNDER_TITLE} pr-[1ch] text-[14px] leading-[1.75] lowercase`}
         style={{ color: "var(--soft)" }}
       >
         {book.author}
       </span>
       {book.note && (
         <span
-          className={`comment block mt-0.5 ${UNDER_TITLE} pr-[1ch] text-[12px] leading-[1.75]`}
+          className={`comment block mt-0.5 ${UNDER_TITLE} pr-[1ch] text-[14px] leading-[1.75]`}
           style={{ color: "var(--soft)" }}
         >
           {book.note}
@@ -390,7 +390,7 @@ export function Library() {
       <Readout books={books} next={queue[0] ?? null} />
 
       {password && (
-        <div className="mt-6 px-[1ch] flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[12px] lowercase">
+        <div className="mt-6 px-[1ch] flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[14px] lowercase">
           <span style={{ color: "var(--soft)" }}>
             <span style={{ color: "var(--rose)" }}>❯</span> {loaded ? "owner" : "owner · loading the shelf…"}
           </span>
@@ -403,7 +403,7 @@ export function Library() {
             <span style={{ color: "var(--faint)" }}>click a row to edit it</span>
           )}
           <span
-            className="text-[11px]"
+            className="text-[13px]"
             style={{ color: saveState === "error" ? "var(--accent)" : "var(--soft)" }}
             aria-live="polite"
           >
@@ -415,7 +415,7 @@ export function Library() {
 
       {/* the shelf first: it is the page's picture, and a row below pulls
           its book here */}
-      <section id="shelf" className="mt-10 text-[13px]">
+      <section id="shelf" className="mt-10 text-[15px]">
         <SectionHead name="shelf" count={books.length} />
         <Shelf
           books={books}
@@ -432,13 +432,13 @@ export function Library() {
 
 
       {/* reading now: its own pane, the one thing on the shelf that's open */}
-      <fieldset id="reading" className="pane mt-10 mx-0 mb-0 px-0 pt-1 pb-2 min-w-0 text-[13px]">
+      <fieldset id="reading" className="pane mt-10 mx-0 mb-0 px-0 pt-1 pb-2 min-w-0 text-[15px]">
         <legend>
           <span className="key">◉ </span>reading now
           <span className="key"> · {reading.length}</span>
         </legend>
         {reading.length === 0 ? (
-          <p className="comment m-0 px-[2ch] py-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+          <p className="comment m-0 px-[2ch] py-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
             between books.
           </p>
         ) : (
@@ -446,13 +446,13 @@ export function Library() {
         )}
       </fieldset>
 
-      <section id="queue" className="mt-10 text-[13px]">
+      <section id="queue" className="mt-10 text-[15px]">
         <SectionHead
           name="queue"
           count={queue.length}
         />
         {queue.length === 0 ? (
-          <p className="comment m-0 px-[1ch] text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+          <p className="comment m-0 px-[1ch] text-[14px] lowercase" style={{ color: "var(--soft)" }}>
             nothing queued. suggestions go in the guestbook.
           </p>
         ) : (
@@ -463,11 +463,11 @@ export function Library() {
         )}
       </section>
 
-      <section id="read" className="mt-10 text-[13px]">
+      <section id="read" className="mt-10 text-[15px]">
         <SectionHead name="read" count={done.length} />
         {done.length === 0 ? (
           <p
-            className="comment m-0 px-[1ch] pt-1 text-[12px] lowercase"
+            className="comment m-0 px-[1ch] pt-1 text-[14px] lowercase"
             style={{ color: "var(--soft)", borderTop: "1px solid var(--line)" }}
           >
             nothing finished yet.
@@ -482,7 +482,7 @@ export function Library() {
 
 
       <div
-        className="mt-10 pt-2 px-[1ch] flex items-baseline justify-between gap-4 text-[11px] lowercase"
+        className="mt-10 pt-2 px-[1ch] flex items-baseline justify-between gap-4 text-[13px] lowercase"
         style={{ color: "var(--faint)", borderTop: "1px solid var(--line)" }}
       >
         <span>

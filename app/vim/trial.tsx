@@ -436,42 +436,42 @@ export function VimTrial() {
 
   return (
     <div id="trial">
-      <div className="flex items-baseline gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+      <div className="flex items-baseline gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
         <span style={{ color: "var(--rose)" }}>❯</span>
         <span>
           reach <span style={{ color: "var(--ink)" }}>{config.targets}</span> targets — fast, in few keystrokes
         </span>
       </div>
 
-      <div className="mt-3 flex items-baseline gap-3 flex-wrap text-[12px]">
+      <div className="mt-3 flex items-baseline gap-3 flex-wrap text-[14px]">
         {(Object.keys(DIFFICULTIES) as Difficulty[]).map((d) => (
           <button
             key={d}
             onClick={() => pickDifficulty(d)}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: d === difficulty ? "var(--rose)" : "var(--soft)" }}
           >
             [{d}]
           </button>
         ))}
-        <span className="text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+        <span className="text-[13px] lowercase" style={{ color: "var(--soft)" }}>
           {config.blurb}
         </span>
       </div>
 
-      <div className="mt-2 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <div className="mt-2 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         the highlighted block is the target — see the guide below if you&apos;re new
       </div>
 
       <div
-        className="mt-2 text-[11px] lowercase hidden [@media(pointer:coarse)]:block"
+        className="mt-2 text-[13px] lowercase hidden [@media(pointer:coarse)]:block"
         style={{ color: "var(--accent)" }}
       >
         this one needs a real keyboard. hjkl don&apos;t live on touchscreens.
       </div>
 
       <pre
-        className="mt-5 p-4 overflow-x-auto text-[12px] leading-[1.85]"
+        className="mt-5 p-4 overflow-x-auto text-[14px] leading-[1.85]"
         style={{ border: "1px solid var(--line)", color: "var(--soft)" }}
         aria-label="vim practice buffer"
       >
@@ -501,13 +501,13 @@ export function VimTrial() {
       </pre>
 
       {hint && (
-        <div className="mt-2 text-[11px] lowercase" style={{ color: "var(--rose)" }}>
+        <div className="mt-2 text-[13px] lowercase" style={{ color: "var(--rose)" }}>
           hint: {hint}
         </div>
       )}
 
       <div
-        className="mt-3 flex items-baseline justify-between gap-4 flex-wrap text-[11px] lowercase"
+        className="mt-3 flex items-baseline justify-between gap-4 flex-wrap text-[13px] lowercase"
         style={{ color: "var(--soft)" }}
       >
         <span className="flex items-baseline gap-3">
@@ -527,7 +527,7 @@ export function VimTrial() {
               {startedAt ? `${elapsed.toFixed(1)}s` : "timer starts on first key"} · {keys} keys
             </span>
           )}
-          <button onClick={() => restart()} className="tui-btn text-[11px]">
+          <button onClick={() => restart()} className="tui-btn text-[13px]">
             [restart]
           </button>
         </span>
@@ -535,7 +535,7 @@ export function VimTrial() {
 
       {/* submit finished run */}
       {done && submitState !== "done" && (
-        <div className="mt-4 flex items-baseline gap-2 flex-wrap text-[12px]" style={{ color: "var(--soft)" }}>
+        <div className="mt-4 flex items-baseline gap-2 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
           <span style={{ color: "var(--rose)" }}>❯</span>
           <span className="shrink-0">post to global as</span>
           <input
@@ -547,7 +547,7 @@ export function VimTrial() {
             }}
             maxLength={24}
             placeholder="anon"
-            className="px-2 py-0.5 text-[12px] outline-none w-[140px]"
+            className="px-2 py-0.5 text-[14px] outline-none w-[140px]"
             style={{
               background: "transparent",
               border: "1px solid var(--line)",
@@ -558,13 +558,13 @@ export function VimTrial() {
           />
           <button
             onClick={submitScore}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: "var(--rose)" }}
           >
             {submitState === "sending" ? "[posting…]" : "[submit]"}
           </button>
           {submitState === "error" && (
-            <span className="text-[11px]" style={{ color: "var(--accent)" }}>
+            <span className="text-[13px]" style={{ color: "var(--accent)" }}>
               failed — try again
             </span>
           )}
@@ -573,33 +573,33 @@ export function VimTrial() {
 
       {/* leaderboards */}
       <div className="mt-10">
-        <div className="trail flex items-baseline gap-3 flex-wrap text-[12px]" style={{ color: "var(--soft)" }}>
+        <div className="trail flex items-baseline gap-3 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
           <span style={{ color: "var(--rose)" }}>❯</span>
           <span>leaderboard · {difficulty}</span>
           <button
             onClick={() => setBoardView("global")}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: boardView === "global" ? "var(--rose)" : "var(--soft)" }}
           >
             [global]
           </button>
           <button
             onClick={() => setBoardView("personal")}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: boardView === "personal" ? "var(--rose)" : "var(--soft)" }}
           >
             [personal]
           </button>
         </div>
 
-        <div className="mt-3 flex flex-col gap-1 text-[12px]">
+        <div className="mt-3 flex flex-col gap-1 text-[14px]">
           {boardView === "global" ? (
             boards === null ? (
-              <span className="text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+              <span className="text-[13px] lowercase" style={{ color: "var(--soft)" }}>
                 loading…
               </span>
             ) : globalRows.length === 0 ? (
-              <span className="text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+              <span className="text-[13px] lowercase" style={{ color: "var(--soft)" }}>
                 nobody has posted a {difficulty} run yet. be the first.
               </span>
             ) : (
@@ -623,7 +623,7 @@ export function VimTrial() {
                   {password && (
                     <button
                       onClick={() => removeEntry(entry.id)}
-                      className="tui-btn text-[11px] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                      className="tui-btn text-[13px] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                       style={{ color: "var(--accent)" }}
                       aria-label={`remove ${entry.name}'s run`}
                     >
@@ -634,7 +634,7 @@ export function VimTrial() {
               ))
             )
           ) : personal.length === 0 ? (
-            <span className="text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+            <span className="text-[13px] lowercase" style={{ color: "var(--soft)" }}>
               no {difficulty} runs on this device yet.
             </span>
           ) : (
@@ -646,7 +646,7 @@ export function VimTrial() {
                 <span style={{ color: "var(--ink)" }}>
                   {run.time.toFixed(1)}s · {run.keys} keys
                 </span>
-                <span className="ml-auto shrink-0 text-[11px]" style={{ color: "var(--soft)" }}>
+                <span className="ml-auto shrink-0 text-[13px]" style={{ color: "var(--soft)" }}>
                   {run.ts.slice(0, 10)}
                 </span>
               </div>

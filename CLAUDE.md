@@ -1,84 +1,75 @@
 # russelljiang.com — conventions
 
-personal site for Russell Jiang. a tui you can read in a browser: tiled
-panes, reverse-video selection, box-drawing glyphs, one dusty wisteria
-accent (藤), with a modern window around it. read this before changing
-anything visual or touching content.
+personal site for Russell Jiang. a plain web 1.0 page with windows 98
+(japanese edition) windows sitting on it, after saus.gratis. redesigned from
+a terminal look on 6 dec 2026, at russell's request; read this before
+changing anything visual or touching content.
 
 ## design rules (hard)
 
-- palette via css vars in `app/globals.css` only. light: `--bg #f7f7f8`,
-  `--ink #222226`, `--soft #5c5c66`, `--faint`, `--line`, `--accent #7a6488`
-  (wisteria), `--rose #a35d6d` (sakura: prompts, cursors, "normal" mode,
-  sparingly). dark: `#1a1a1e` bg, `--accent #a28fc0`, `--rose #e0a8b0`.
-  `--ok` (#2f7d4f / #7fbf8f) is a semantic green for meaning only (discord
-  online, a valid plan), never decoration. cool neutral greys,
-  no warm tints. NO other hues (curated exceptions: guestbook name palette
-  in `app/guestbook/guestbook.tsx`, library spines, discord song colours,
-  and the amp's hardware slot leds in `SLOT_LED`,
-  `app/presets/presets-grid.tsx`). ink, soft and accent all clear wcag aa
-  on bg in both themes, and bg-on-accent does too (the reverse-video bars).
-  check contrast before changing any of them.
-- every ui element behaves like a tui widget. selection and the current
-  item are a solid reverse-video bar in the accent (nav rows, hovered list
-  rows via `.list-row`/`.list-head`, a focused pane's legend).
-  a cursor is a pointer glyph (▹). focus is a border colour. lists are
-  `tree` glyphs (├── └──), tables have uppercase faint column heads (k9s),
-  page h1s read `# name` and section heads `## name`, markdown in a
-  terminal. no fades, glows, rounded highlights or cards on anything
-  interactive.
-- the modern finish lives only in the chrome: the `.window` (10px radius,
-  backdrop blur, drop shadow, like a terminal emulator on a desktop), the
-  wisteria lamps + dot grid behind it (`body::before/::after`), the powerline
-  status bar. any gradient there uses one hue. the one two-hue gradient is
-  the neofetch logo (`.fetch-art`): wisteria at the top into rose at the
-  tips, like the flower. avoid big low-contrast
-  gradients inside panes: they band visibly on 8-bit screens. no bold
-  weights in body text, no images as decoration (content images in
-  /writing are fine).
-- type: Maple Mono everywhere, headings included (OFL, via
-  `@fontsource/maple-mono`, 400 + 400 italic only, imported in layout.tsx).
-  its `calt` ligatures (-> => != >= :: //) stay on, and they keep the
-  monospace grid. italic is for the comment-ish voice only (`.comment`, and
-  the tagline under each h1): essay subtitles, the writing index blurbs, the
-  home note, `//` lines in the vim buffer. in essays it also carries
-  emphasis, sparingly: the one word you'd lean on reading it aloud, a
-  handful per essay, never whole sentences of argument. `.display` is mono
-  with slight tracking; `h1.display` renders as `# name` with the `#` in
-  accent (size and colour forced from globals.css, so per-page utilities on
-  h1s are ignored). symbols and box/block characters come from "RJ Glyphs",
-  a renamed one-cell subset of dejavu sans mono in `public/fonts/` (licence
-  beside it), behind maple in `--font-mono` with a unicode-range, so art
-  can use ✿ ❀ ★ ☾ ♪ ☕ ♨ etc. and still line up (maple itself answers
-  first for box drawing, blocks and ❯ ▸). no braille in it. `--font-display` (mincho)
-  survives only for the vertical 余白の美 in the margin. body 14px; small
-  text 11–12px. lowercase except where grammar demands.
-- layout: one `.window` in `app/components/docs-shell.tsx`: title bar,
-  tiled `.pane`s (fieldset + legend, so the name sits in the border, 4px
-  radius ≈ lipgloss RoundedBorder), and the powerline `StatusBar`. panes:
-  [1] ~/site nav, [2] status, [3] main (prompt + page, content capped at
-  720px), [4] outline at xl when the page's toc has 2+ entries. below lg
-  the nav is one sideways-scrolling row above main and status drops below it.
-  the nav + status column is sticky at lg and the status bar is pinned to the
-  bottom of the viewport (`.statusbar`), so the chrome never scrolls away.
-  nav rows come in three groups (pages, toys, elsewhere) via `group` in
-  `sidebar.tsx`. mdx essays get their outline from their own `## headings`
-  (`outlineFor()` in `essay-layout.tsx`); essay body is `--ink`, capped at 70ch,
-  and `**bold**` renders in the accent.
-  `.hrule` is a 1px `--line` rule across the column under each heading.
-- animations, the complete list (corrected 15 sep 2026 — this line used to
-  name three while `globals.css` shipped six): the blinking cursors
-  (`.cursor-block` in currently, `.caret-cell` in the prompt — the prompt's
-  is an inverse-video cell so the glyph under it stays readable), the
-  currently typewriter, the library spine hover-lift
-  (`.spine`), the petals (`petal-fall`/`petal-sway`), and the cat cameo
-  (`cat-walk`). that is SIX. everything else is instant colour changes.
-  always respect `prefers-reduced-motion`. adding one means adding it HERE,
-  or the next reader inherits a rule that lies — which this line has done
-  twice: on 15 sep the prompt caret made seven while it still said six, and
-  in oct a first-visit boot intro (and a `reboot` command to replay it) was
-  added and then removed because russell found it wack. don't bring it back
-  without asking.
+- the idea: two layers. the PAGE is unstyled html from 1998: white, times
+  new roman, default blue underlined links that go purple once visited, a
+  bold italic name at the top. the WINDOWS on it are windows 98, drawn by
+  `98.css` (npm, mit): silver, bevelled, navy gradient title bars, pixel
+  font. barebones is the point. russell: "i like the barebones look".
+- three stylesheets, imported in this order in `app/layout.tsx`, and the
+  order matters: `globals.css` (tailwind + palette + behaviours), `98.css`
+  (must come after tailwind's preflight or its buttons and fields are reset),
+  `win98.css` (layout of the windows, and which font each part speaks in).
+- palette via css vars in `app/globals.css` only: `--bg #ffffff`, `--ink
+  #000000`, `--soft #222222`, `--faint #404040`, `--line #808080`, `--accent
+  #000080` (the title-bar navy: selection bars, headings, the caret),
+  `--rose` (same navy, kept so old call sites still resolve), `--ok #006400`
+  (meaning only: discord online, a valid plan). link blue `#0000ee` and
+  visited purple `#551a8b` are the browser defaults, written out. text sits
+  on white AND on silver `#c0c0c0`: check contrast against both before
+  changing any of them (faint on silver is 5.6:1). curated exceptions as
+  before: guestbook name palette, library spines, discord song colours, the
+  amp's slot leds.
+- there is NO dark mode. windows 98 did not have one. `next-themes`, the
+  toggle and the `theme` command's behaviour are gone (the command stays as
+  a one-line joke). do not add a dark theme without asking.
+- three fonts, by job (`--font-serif`, `--font-ui`, `--font-mono` in
+  `:root`): times new roman for the document; 98.css's "Pixelated MS Sans
+  Serif" for window chrome, at 11px, the one size it is drawn for; courier
+  new for anything that must line up in columns (the prompt, ascii art, the
+  vim buffer). "RJ Glyphs" in `public/fonts/` still backs the mono stack for
+  symbols. maple mono is gone. body 16px; page text sizes are tailwind
+  `text-[Npx]` utilities.
+- the japanese twist: the CHROME is the japanese edition, the CONTENT stays
+  english. window titles (エクスプローラ, ステータス, 目次), the menu bar
+  (ファイル(F) 編集(E) …), アドレス(D), スタート, ようこそ by the name. every
+  japanese label is decoration: it carries `lang="ja"` and `aria-hidden`,
+  and the window has an english `aria-label`. the chrome font stack falls
+  back to the system gothic (ms ui gothic on windows). keep japanese out of
+  `opengraph-image.tsx`: its font has latin only.
+- layout: `app/components/docs-shell.tsx`. a masthead (name + linkedin +
+  email), then windows where the terminal panes used to be: the nav
+  ("exploring c:\site"), status, the main window (decorative menu bar, the
+  command line dressed as the address bar, then `.w98-doc`, a white sunken
+  document capped at 720px), and a contents window at xl when the page's toc
+  has 2+ entries. the nav + status column is sticky at lg; below lg the nav
+  is one sideways-scrolling row above main and status drops below it. the
+  `StatusBar` is the taskbar, pinned to the bottom of the viewport. title-bar
+  buttons are set dressing: `aria-hidden`, out of the tab order.
+- selection is the navy bar with white text (current nav row, hovered list
+  rows via `.list-row`/`.list-head`). text buttons like [login] use
+  `.tui-btn` and read as hyperlinks; a real `<button>` without that class
+  gets the grey 98 button, so choose on purpose. `.hrule` is an etched
+  two-tone rule.
+- mdx essays get their outline from their own `## headings`
+  (`outlineFor()` in `essay-layout.tsx`); essay body is `--ink`, capped at
+  70ch, and `**bold**` renders in the accent.
+- animations, the complete list: the blinking cursors (`.cursor-block` in
+  currently, `.caret-cell` in the prompt), the currently typewriter, the
+  library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
+  is FIVE. the petals went with the redesign. always respect
+  `prefers-reduced-motion`. adding one means adding it HERE. a first-visit
+  boot intro was tried in oct 2026 and removed because russell found it
+  wack; don't bring it back without asking.
+- the reference site is also chaotic on purpose (pop-ups, junk to click).
+  this site is the restrained version. ask before adding pop-ups or fake
+  dialogs.
 - kaomoji appear only through the `<Kaomoji>` slot component
   (`app/components/kaomoji.tsx`) — never hardcode new ones into pages.
 
@@ -150,7 +141,8 @@ the bottom that carries mode · hints · ruler and NO input and NO output — th
 prompt moved up top on 15 sep 2026 because a footer reads as a side feature,
 and a command's output prints under the prompt like stdout, staying until the
 next command, esc, or `clear`. the caret is a blinking inverse-video cell
-(`.caret-cell`) drawn over a hidden real `<input>`. tab completion is
+(`.caret-cell`) drawn over a hidden real `<input>`; the prompt sits in the
+main window's address bar. tab completion is
 fish-style: ghost text after the caret, tab or → accepts, and the candidates
 (`COMMANDS` / `ARGS` in command-bar.tsx) sit on the line below.
 commands: `ls`, `cat <page>` (alias `go`), `grep <term>` (searches
@@ -190,7 +182,7 @@ essays are hand-rolled jsx; leave them.
 
 ## voice
 
-lowercase, dry, terminal-flavoured. kaomoji budget: at most one per section,
+lowercase, dry. the jokes are still shell jokes; the windows are new. kaomoji budget: at most one per section,
 restraint is the point. when writing copy, fewer words and no corporate tone.
 russell co-writes essays with credited co-authors; don't call the tutoring
 platform anything other than "sydney scholars".

@@ -16,17 +16,17 @@ export default function NotFound() {
       >
         page not found
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         E404: no such file or directory
       </p>
 
       <div className="hrule my-8" />
 
-      <div className="trail flex items-center gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+      <div className="trail flex items-center gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
         <span style={{ color: "var(--rose)" }}>❯</span>
         <span>cat ./this-page</span>
       </div>
-      <p className="mt-2 text-[13px] leading-[1.9] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[15px] leading-[1.9] lowercase" style={{ color: "var(--soft)" }}>
         cat: ./this-page: no such file or directory.
         <br />
         we did, however, find an actual cat. it&apos;s also lost.
@@ -34,7 +34,7 @@ export default function NotFound() {
 
       <LostCat />
 
-      <p className="mt-4 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-4 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         j/k to navigate, enter to open · or :go home ·{" "}
         <a href="/404" className="site-link">
           the cat lives at /404, if you want to visit properly

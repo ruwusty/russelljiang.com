@@ -26,7 +26,7 @@ export default function PresetsPage() {
       >
         amp presets
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         tele 3-pos single coil — jpop / jrock
       </p>
 

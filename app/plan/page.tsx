@@ -22,7 +22,7 @@ export default function PlanPage() {
       >
         program planner
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         bachelor of data science and decisions — 3959 compz1
       </p>
 

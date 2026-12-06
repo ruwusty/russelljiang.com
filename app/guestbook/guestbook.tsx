@@ -118,7 +118,7 @@ export function Guestbook() {
   return (
     <>
       {/* sign */}
-      <div id="sign" className="flex flex-col gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+      <div id="sign" className="flex flex-col gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
         <div className="flex items-baseline gap-2 flex-wrap">
           <span style={{ color: "var(--rose)" }}>❯</span>
           <span className="shrink-0">name</span>
@@ -127,7 +127,7 @@ export function Guestbook() {
             onChange={(e) => setName(e.target.value)}
             maxLength={NAME_MAX}
             placeholder="anon"
-            className="px-2 py-0.5 text-[12px] outline-none w-[140px]"
+            className="px-2 py-0.5 text-[14px] outline-none w-[140px]"
             style={inputStyle}
             aria-label="your name"
           />
@@ -143,14 +143,14 @@ export function Guestbook() {
             }}
             maxLength={MESSAGE_MAX}
             placeholder="say something"
-            className="px-2 py-0.5 text-[12px] outline-none flex-1 min-w-[200px]"
+            className="px-2 py-0.5 text-[14px] outline-none flex-1 min-w-[200px]"
             style={inputStyle}
             aria-label="your message"
           />
           <button
             onClick={sign}
             disabled={submitting || !message.trim()}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: message.trim() ? "var(--rose)" : "var(--faint)" }}
           >
             {submitting ? "[signing…]" : "[sign]"}
@@ -166,7 +166,7 @@ export function Guestbook() {
           aria-hidden="true"
           style={{ display: "none" }}
         />
-        <div className="flex items-baseline justify-between text-[11px]" style={{ color: "var(--soft)" }}>
+        <div className="flex items-baseline justify-between text-[13px]" style={{ color: "var(--soft)" }}>
           <span aria-live="polite">
             {error ? <span style={{ color: "var(--accent)" }}>{error}</span> : "be nice. 140 chars."}
           </span>
@@ -178,18 +178,18 @@ export function Guestbook() {
 
       {/* entries */}
       <div id="entries" className="mt-12">
-        <div className="trail flex items-center gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+        <div className="trail flex items-center gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
           <span style={{ color: "var(--rose)" }}>❯</span>
           <span>cat guestbook.log</span>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2 text-[13px]">
+        <div className="mt-4 flex flex-col gap-2 text-[15px]">
           {entries === null ? (
-            <span className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+            <span className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
               loading…
             </span>
           ) : entries.length === 0 ? (
-            <span className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+            <span className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
               the log is empty. be the first.
             </span>
           ) : (
@@ -199,7 +199,7 @@ export function Guestbook() {
                 className="group flex items-baseline gap-2 leading-[1.7]"
                 style={{ opacity: ageOpacity(entry.ts) }}
               >
-                <span className="shrink-0 text-[11px]" style={{ color: "var(--soft)" }}>
+                <span className="shrink-0 text-[13px]" style={{ color: "var(--soft)" }}>
                   [{entry.ts.slice(0, 10)}]
                 </span>
                 <span className="min-w-0">
@@ -210,7 +210,7 @@ export function Guestbook() {
                 {password && (
                   <button
                     onClick={() => remove(entry.id)}
-                    className="tui-btn text-[11px] ml-auto opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                    className="tui-btn text-[13px] ml-auto opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                     style={{ color: "var(--accent)" }}
                     aria-label={`remove entry by ${entry.name}`}
                   >

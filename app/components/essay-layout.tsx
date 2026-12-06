@@ -43,11 +43,11 @@ export function EssayLayout({
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-2 text-[12px] lowercase italic" style={{ color: "var(--soft)" }}>
+        <p className="mt-2 text-[14px] lowercase italic" style={{ color: "var(--soft)" }}>
           {subtitle}
         </p>
       )}
-      <p className="mt-1 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-1 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         {date} · {byline}
       </p>
 
@@ -57,7 +57,7 @@ export function EssayLayout({
 
       {colophon && (
         <p
-          className="mt-14 pt-4 text-[11px] lowercase italic leading-[1.7]"
+          className="mt-14 pt-4 text-[13px] lowercase italic leading-[1.7]"
           style={{ borderTop: "1px solid var(--line)", color: "var(--soft)" }}
         >
           {colophon}

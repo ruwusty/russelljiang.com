@@ -1,48 +1,24 @@
 # russelljiang.com
 
-a personal site that is a tui you can read in a browser. tiled panes,
-reverse-video selection, box-drawing glyphs, a working command line, one
-dusty wisteria accent. the window around it is allowed to be modern; what's
-inside it behaves like a terminal. every piece of content is editable on the
-live site, so it never needs a redeploy to change.
-
-```
-╭─ russell jiang ────────────────────────────────────────── ◐ [dark] ─╮
-│ ╭─ [1] ~/site ─╮ ╭─ [3] ~/personal/overview ──────╮ ╭─ [4] outline ╮ │
-│ │ 01 ▸ overview│ │ ❯ █                            │ │ ├─ intro     │ │
-│ │ 02 ▸ writing │ │                                │ │ ├─ background│ │
-│ │ 03 ▸ digest  │ │  ▄▀▀▀▄   # russell jiang       │ │ └─ interests │ │
-│ │ 04 ▸ library │ │ █ ✿ ✿ █  data science · unsw   │ ╰──────────────╯ │
-│ │ ...          │ │  ▀▄▄▄▀   ──────────────────    │                  │
-│ ╰──────────────╯ │          degree   ...          │                  │
-│ ╭─ [2] status ─╮ │          shell    ru.sh        │                  │
-│ │ ❯ currently  │ │                                │                  │
-│ │ sliderbreak▮ │ │ ## interests                   │                  │
-│ ╰──────────────╯ ╰────────────────────────────────╯                  │
-├─ normal ▶ ~/overview ▶  j/k · : cmd · / grep      syd 19:42 ◀ all ──┤
-╰──────────────────────────────────────────────────────────────────────╯
-```
+a personal site that looks like 1998: a plain white page in times new roman,
+with windows 98 windows on it, the japanese edition. a working command line
+lives in the address bar. every piece of content is editable on the live
+site, so it never needs a redeploy to change.
 
 ## the look
 
-- palette lives in css variables and nowhere else: cool neutral greys, a
-  wisteria accent (藤), rose for the prompt and cursors (桜), and a green
-  that only ever means something (online, valid). dark mode keeps the same
-  two flowers.
-- [maple mono](https://github.com/subframe7536/maple-font) for everything,
-  ligatures on. its cursive italic is saved for the side-comment voice:
-  taglines, summaries, `//` lines.
-- "rj glyphs" (a renamed one-cell subset of dejavu sans mono, licence in
-  `public/fonts/`) fills in the symbols maple doesn't have: ✿ ★ ♪ ☾ and
-  friends, so ascii art can use them and still line up.
-- the modern finish stops at the window: rounded corners, a soft shadow,
-  two blurred lamps and a dot grid behind it, a powerline status bar.
-  interactive things stay flat. no fades, no glows, no cards.
-- headings read like markdown in a terminal: `# page`, `## section`.
+- two layers. the page is unstyled html: default blue links, a bold italic
+  name. the windows on it are [98.css](https://jdan.github.io/98.css/):
+  silver, bevelled, navy title bars, pixel font.
+- the chrome is in japanese (スタート, ファイル(F), アドレス(D)); the content
+  is in english.
+- times new roman for reading, the 98 pixel font for chrome, courier new for
+  anything that has to line up. no dark mode: 98 didn't have one.
+- inspired by [saus.gratis](https://saus.gratis/), with less chaos.
 
 ## the command line is real
 
-the prompt sits under the pane title on every page. `:` focuses it, `/`
+the prompt is the address bar of the main window, on every page. `:` focuses it, `/`
 focuses it with `grep ` already typed. tab or → accepts the ghost
 completion, ↑/↓ walk your history.
 
@@ -52,7 +28,6 @@ completion, ↑/↓ walk your history.
 | `cat <page>` / `go <page>` | open one |
 | `grep <term>` | search the writing |
 | `fastfetch [logo]` | system info for *your* machine, next to one of 14 ascii logos. `-l` lists them |
-| `theme [dark\|light]` | switch theme |
 | `tea [min]` | a timer, for tea |
 | `whoami` | introductions |
 | `login` / `logout` | owner mode |
@@ -102,8 +77,8 @@ cooldowns, length caps and validation.
 
 ## stack
 
-next.js 15 · react 19 · tailwind 3 · vercel blob · next-themes · maple mono
-via fontsource · gemini for the digest. no ui libraries, no cms, no
+next.js 15 · react 19 · tailwind 3 · 98.css · vercel blob · gemini for the
+digest. no cms, no
 third-party analytics: page views are counted by the site itself, one empty
 blob per view, no cookies, no raw ips.
 

@@ -89,7 +89,7 @@ export function CurrentlyEditor({
         </legend>
 
         <div
-          className="mt-2 flex-1 min-h-0 flex text-[12px]"
+          className="mt-2 flex-1 min-h-0 flex text-[14px]"
           style={{ border: "1px solid var(--line)", lineHeight: `${LINE_PX}px` }}
         >
           <div
@@ -133,7 +133,7 @@ export function CurrentlyEditor({
         </div>
 
         {/* the status line: what save will do, then the keys */}
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
           <span>
             <span style={{ color: "var(--ink)" }}>{stats.items}</span> items
           </span>
@@ -145,10 +145,10 @@ export function CurrentlyEditor({
           {stats.dupes > 0 && <span style={{ color: "var(--accent)" }}>{stats.dupes} duplicate{stats.dupes === 1 ? "" : "s"}</span>}
           {saveState === "error" && <span style={{ color: "var(--rose)" }}>save failed</span>}
           <span className="ml-auto flex items-baseline gap-3">
-            <button onClick={onSave} className="tui-btn text-[11px]" style={{ color: "var(--rose)" }}>
+            <button onClick={onSave} className="tui-btn text-[13px]" style={{ color: "var(--rose)" }}>
               {saveState === "saving" ? "[saving…]" : "[save]"}
             </button>
-            <button onClick={onCancel} className="tui-btn text-[11px]">
+            <button onClick={onCancel} className="tui-btn text-[13px]">
               [cancel]
             </button>
             <span className="hidden sm:inline">⌘/ctrl+s · esc</span>

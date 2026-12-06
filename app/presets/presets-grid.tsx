@@ -109,31 +109,31 @@ function ChainBlock({
 
   return (
     <div className="grid gap-2" style={{ gridTemplateColumns: "60px 1fr", alignItems: "start" }}>
-      <span className="text-[10px] lowercase tracking-[0.1em] pt-0.5" style={{ color: "var(--soft)" }}>
+      <span className="text-[12px] lowercase tracking-[0.1em] pt-0.5" style={{ color: "var(--soft)" }}>
         {block.label}
       </span>
       <div className={block.pickup ? "flex items-baseline flex-wrap gap-x-2.5 gap-y-0.5" : "flex flex-col gap-0.5"}>
         {block.off ? (
-          <span className="text-[11px]" style={{ color: "var(--soft)" }}>
+          <span className="text-[13px]" style={{ color: "var(--soft)" }}>
             off
           </span>
         ) : (
           <>
             {block.pickup !== undefined &&
               (ctx.editable ? (
-                <span className="text-[11px] lowercase" style={{ color: "var(--accent)" }}>
+                <span className="text-[13px] lowercase" style={{ color: "var(--accent)" }}>
                   [
                   <input
                     value={block.pickup}
                     onChange={(e) => setBlock({ pickup: e.target.value })}
-                    className="outline-none text-[11px]"
+                    className="outline-none text-[13px]"
                     style={{ ...inlineInputStyle(block.pickup), color: "var(--accent)" }}
                     aria-label={`${block.label} pickup`}
                   />
                   ]
                 </span>
               ) : (
-                <span className="text-[11px] lowercase" style={{ color: "var(--accent)" }}>
+                <span className="text-[13px] lowercase" style={{ color: "var(--accent)" }}>
                   [{block.pickup}]
                 </span>
               ))}
@@ -142,25 +142,25 @@ function ChainBlock({
                 <input
                   value={block.name}
                   onChange={(e) => setBlock({ name: e.target.value })}
-                  className="outline-none text-[11px]"
+                  className="outline-none text-[13px]"
                   style={inlineInputStyle(block.name)}
                   aria-label={`${block.label} name`}
                 />
               ) : (
-                <span className="text-[11px]" style={{ color: "var(--ink)" }}>
+                <span className="text-[13px]" style={{ color: "var(--ink)" }}>
                   {block.name}
                 </span>
               ))}
             {block.dials && (
               <div className="flex flex-wrap gap-x-2.5 gap-y-0.5">
                 {block.dials.map((d, di) => (
-                  <span key={d.label} className="text-[11px]" style={{ color: "var(--soft)" }}>
+                  <span key={d.label} className="text-[13px]" style={{ color: "var(--soft)" }}>
                     {d.label}{" "}
                     {ctx.editable ? (
                       <input
                         value={d.value}
                         onChange={(e) => setDial(di, e.target.value)}
-                        className="outline-none text-[11px]"
+                        className="outline-none text-[13px]"
                         style={inlineInputStyle(d.value)}
                         aria-label={`${block.label} ${d.label}`}
                       />
@@ -197,7 +197,7 @@ function PresetCard({
   return (
     <section id={`preset-${preset.num.replace(/^0/, "")}`} className="mt-12 first:mt-0">
       <div className="flex items-baseline gap-3">
-        <span className="text-[11px] flex items-baseline gap-1.5" style={{ color: "var(--faint)" }}>
+        <span className="text-[13px] flex items-baseline gap-1.5" style={{ color: "var(--faint)" }}>
           {led && (
             <span
               className="inline-block w-[7px] h-[7px] self-center"
@@ -212,19 +212,19 @@ function PresetCard({
           )}
           {preset.num}
         </span>
-        <h2 className="text-[13px] lowercase tracking-[0.15em]" style={{ color: "var(--ink)" }}>
+        <h2 className="text-[15px] lowercase tracking-[0.15em]" style={{ color: "var(--ink)" }}>
           {preset.name}
         </h2>
         {ctx.editable ? (
           <input
             value={preset.desc}
             onChange={(e) => setDesc(e.target.value)}
-            className="outline-none text-[11px] lowercase ml-auto text-right"
+            className="outline-none text-[13px] lowercase ml-auto text-right"
             style={{ ...inlineInputStyle(preset.desc), color: "var(--soft)" }}
             aria-label={`${preset.name} description`}
           />
         ) : (
-          <span className="text-[11px] lowercase ml-auto" style={{ color: "var(--soft)" }}>
+          <span className="text-[13px] lowercase ml-auto" style={{ color: "var(--soft)" }}>
             {preset.desc}
           </span>
         )}
@@ -319,22 +319,22 @@ export function PresetsGrid() {
   return (
     <div>
       {/* auth + sync row */}
-      <div className="flex items-baseline gap-3 flex-wrap text-[12px]" style={{ color: "var(--soft)" }}>
+      <div className="flex items-baseline gap-3 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
         {password ? (
-          <button onClick={logout} className="tui-btn text-[12px]">
+          <button onClick={logout} className="tui-btn text-[14px]">
             [logout]
           </button>
         ) : (
           <button
             onClick={() => setLoginOpen((v) => !v)}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
             style={{ color: "var(--rose)" }}
           >
             [login]
           </button>
         )}
         <span
-          className="ml-auto lowercase text-[11px]"
+          className="ml-auto lowercase text-[13px]"
           style={{ color: syncState === "error" ? "var(--accent)" : "var(--soft)" }}
           aria-live="polite"
         >

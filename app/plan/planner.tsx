@@ -225,7 +225,7 @@ export function ProgramPlanner() {
 
   if (!mounted) {
     return (
-      <p className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         loading plan…
       </p>
     );
@@ -234,26 +234,26 @@ export function ProgramPlanner() {
   return (
     <>
       {/* counters + io */}
-      <div className="flex items-baseline gap-x-5 gap-y-1 flex-wrap text-[12px]" style={{ color: "var(--soft)" }}>
+      <div className="flex items-baseline gap-x-5 gap-y-1 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
         <Counter label="/144 uoc" value={totalUoc} ok={totalUoc >= 144} />
         <Counter label="/18 prescribed" value={countByType("prescribed")} />
         <Counter label="/12 free" value={countByType("free")} />
         <Counter label="/12 gen ed" value={countByType("gened")} />
         <span className="ml-auto flex gap-3">
-          <button onClick={exportPlan} className="tui-btn text-[12px]">
+          <button onClick={exportPlan} className="tui-btn text-[14px]">
             [export]
           </button>
-          <button onClick={() => fileInputRef.current?.click()} className="tui-btn text-[12px]">
+          <button onClick={() => fileInputRef.current?.click()} className="tui-btn text-[14px]">
             [import]
           </button>
           {password ? (
-            <button onClick={logout} className="tui-btn text-[12px]">
+            <button onClick={logout} className="tui-btn text-[14px]">
               [logout]
             </button>
           ) : (
             <button
               onClick={() => setLoginOpen((v) => !v)}
-              className="tui-btn text-[12px]"
+              className="tui-btn text-[14px]"
               style={{ color: "var(--rose)" }}
             >
               [login]
@@ -269,7 +269,7 @@ export function ProgramPlanner() {
       )}
 
       {/* legend */}
-      <div className="mt-3 flex items-baseline gap-4 flex-wrap text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <div className="mt-3 flex items-baseline gap-4 flex-wrap text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         {(Object.entries(TYPE_LABELS) as [CourseType, string][]).map(([type, label]) => (
           <span key={type} className="flex items-baseline gap-1.5">
             <span style={{ color: TYPE_COLORS[type] }}>■</span>
@@ -284,7 +284,7 @@ export function ProgramPlanner() {
       {/* grid */}
       {YEARS.map((year) => (
         <div key={year.id} id={year.id} className="mt-12">
-          <h3 className="text-[13px] lowercase tracking-[0.15em]" style={{ color: "var(--ink)" }}>
+          <h3 className="text-[15px] lowercase tracking-[0.15em]" style={{ color: "var(--ink)" }}>
             <span style={{ color: "var(--faint)" }}>{year.index}</span> {year.label}
           </h3>
           <div className={`mt-3 grid grid-cols-1 ${GRID_COLS[year.terms.length]} gap-3`}>
@@ -303,7 +303,7 @@ export function ProgramPlanner() {
                   onDragLeave={() => setDragOverTerm(null)}
                   onDrop={(e) => { e.preventDefault(); onDrop(termKey); }}
                 >
-                  <div className="flex justify-between text-[11px] lowercase mb-2" style={{ color: "var(--soft)" }}>
+                  <div className="flex justify-between text-[13px] lowercase mb-2" style={{ color: "var(--soft)" }}>
                     <span>{termLabel}</span>
                     <span style={{ color: "var(--soft)" }}>{termCourses.length * 6} uoc</span>
                   </div>
@@ -314,22 +314,22 @@ export function ProgramPlanner() {
                       onDragStart={() => onDragStart(c.id)}
                       className="mb-2 cursor-grab active:cursor-grabbing select-none group flex items-baseline gap-2"
                     >
-                      <span className="text-[10px]" style={{ color: TYPE_COLORS[c.type] }}>
+                      <span className="text-[12px]" style={{ color: TYPE_COLORS[c.type] }}>
                         ■
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-[12px]" style={{ color: "var(--ink)" }}>
+                          <span className="text-[14px]" style={{ color: "var(--ink)" }}>
                             {c.code}
                           </span>
                           <button
                             onClick={() => openEdit(c.id)}
-                            className="tui-btn text-[11px] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+                            className="tui-btn text-[13px] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                           >
                             [e]
                           </button>
                         </div>
-                        <div className="text-[11px] leading-[1.6]" style={{ color: "var(--soft)" }}>
+                        <div className="text-[13px] leading-[1.6]" style={{ color: "var(--soft)" }}>
                           {c.name}
                         </div>
                       </div>
@@ -337,7 +337,7 @@ export function ProgramPlanner() {
                   ))}
                   <button
                     onClick={() => openAdd(termKey)}
-                    className="tui-btn block text-left text-[11px] mt-1"
+                    className="tui-btn block text-left text-[13px] mt-1"
                     style={{ color: "var(--soft)" }}
                   >
                     + add course
@@ -350,7 +350,7 @@ export function ProgramPlanner() {
       ))}
 
       <p
-        className="text-[11px] text-center mt-8 lowercase"
+        className="text-[13px] text-center mt-8 lowercase"
         style={{ color: syncState === "error" ? "var(--accent)" : "var(--soft)" }}
         aria-live="polite"
       >
@@ -376,43 +376,43 @@ export function ProgramPlanner() {
             className="p-5 w-[340px] max-w-[90vw]"
             style={{ background: "var(--bg)", border: "1px solid var(--line)" }}
           >
-            <h3 className="text-[13px] lowercase tracking-[0.15em] mb-4" style={{ color: "var(--ink)" }}>
+            <h3 className="text-[15px] lowercase tracking-[0.15em] mb-4" style={{ color: "var(--ink)" }}>
               {modal.mode === "edit"
                 ? "edit course"
                 : `add course — ${TERMS.find((t) => t.key === modal.term)?.label.toLowerCase()}`}
             </h3>
             <div className="mb-3">
-              <label className="block text-[11px] lowercase mb-1" style={{ color: "var(--soft)" }}>
+              <label className="block text-[13px] lowercase mb-1" style={{ color: "var(--soft)" }}>
                 course code
               </label>
               <input
                 value={formCode}
                 onChange={(e) => setFormCode(e.target.value)}
                 placeholder="e.g. COMP9444"
-                className="w-full px-2.5 py-1.5 text-[13px] outline-none"
+                className="w-full px-2.5 py-1.5 text-[15px] outline-none"
                 style={inputStyle}
               />
             </div>
             <div className="mb-3">
-              <label className="block text-[11px] lowercase mb-1" style={{ color: "var(--soft)" }}>
+              <label className="block text-[13px] lowercase mb-1" style={{ color: "var(--soft)" }}>
                 course name
               </label>
               <input
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 placeholder="e.g. Neural Networks"
-                className="w-full px-2.5 py-1.5 text-[13px] outline-none"
+                className="w-full px-2.5 py-1.5 text-[15px] outline-none"
                 style={inputStyle}
               />
             </div>
             <div className="mb-3">
-              <label className="block text-[11px] lowercase mb-1" style={{ color: "var(--soft)" }}>
+              <label className="block text-[13px] lowercase mb-1" style={{ color: "var(--soft)" }}>
                 type
               </label>
               <select
                 value={formType}
                 onChange={(e) => setFormType(e.target.value as CourseType)}
-                className="w-full px-2.5 py-1.5 text-[13px] outline-none"
+                className="w-full px-2.5 py-1.5 text-[15px] outline-none"
                 style={inputStyle}
               >
                 <option value="core">core</option>
@@ -423,13 +423,13 @@ export function ProgramPlanner() {
             </div>
             {modal.mode === "edit" && (
               <div className="mb-3">
-                <label className="block text-[11px] lowercase mb-1" style={{ color: "var(--soft)" }}>
+                <label className="block text-[13px] lowercase mb-1" style={{ color: "var(--soft)" }}>
                   term
                 </label>
                 <select
                   value={formTerm}
                   onChange={(e) => setFormTerm(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-[13px] outline-none"
+                  className="w-full px-2.5 py-1.5 text-[15px] outline-none"
                   style={inputStyle}
                 >
                   {TERMS.map((t) => (
@@ -440,7 +440,7 @@ export function ProgramPlanner() {
                 </select>
               </div>
             )}
-            <div className="flex justify-between gap-3 mt-5 text-[12px]">
+            <div className="flex justify-between gap-3 mt-5 text-[14px]">
               {modal.mode === "edit" ? (
                 <button onClick={deleteFromModal} className="tui-btn" style={{ color: "var(--accent)" }}>
                   [remove]

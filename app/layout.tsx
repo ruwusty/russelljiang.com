@@ -1,10 +1,4 @@
 import type { Metadata } from "next";
-// maple mono (ofl, via fontsource, self-hosted in the build): the ligatures
-// and the cursive italic are the point. only 400 is ever used, so only 400
-// and 400 italic ship.
-import "@fontsource/maple-mono/400.css";
-import "@fontsource/maple-mono/400-italic.css";
-import { Providers } from "./providers";
 import { HitBeacon } from "./components/hit-beacon";
 import "./globals.css";
 import "98.css";
@@ -76,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <link rel="author" href="/humans.txt" />
         <script
@@ -85,10 +79,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <Providers>
+        <>
           {children}
           <HitBeacon />
-        </Providers>
+        </>
       </body>
     </html>
   );

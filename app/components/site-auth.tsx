@@ -85,7 +85,7 @@ export function LoginRow({ login, onClose }: LoginRowProps) {
   };
 
   return (
-    <div className="mt-3 flex items-baseline gap-2 text-[12px]" style={{ color: "var(--soft)" }}>
+    <div className="mt-3 flex items-baseline gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
       <span style={{ color: "var(--rose)" }}>❯</span>
       <span className="shrink-0">password:</span>
       <input
@@ -97,11 +97,11 @@ export function LoginRow({ login, onClose }: LoginRowProps) {
           if (e.key === "Enter") submit();
           if (e.key === "Escape") onClose();
         }}
-        className="px-2 py-0.5 text-[12px] outline-none w-[160px]"
+        className="px-2 py-0.5 text-[14px] outline-none w-[160px]"
         style={inputStyle}
         aria-label="site password"
       />
-      <button onClick={submit} className="tui-btn text-[12px]">
+      <button onClick={submit} className="tui-btn text-[14px]">
         [enter]
       </button>
       <span aria-live="polite" style={{ color: "var(--accent)" }}>

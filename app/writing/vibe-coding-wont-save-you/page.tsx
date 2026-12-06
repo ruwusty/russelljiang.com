@@ -30,7 +30,7 @@ const REFERENCES: [string, string][] = [
 
 function P({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-5 text-[14px] leading-[1.9]" style={{ color: "var(--soft)" }}>
+    <p className="mt-5 text-[16px] leading-[1.9]" style={{ color: "var(--soft)" }}>
       {children}
     </p>
   );
@@ -50,7 +50,7 @@ function Ref({ n }: { n: number }) {
       href={REFERENCES[n - 1][1]}
       target="_blank"
       rel="noopener noreferrer"
-      className="site-link text-[11px]"
+      className="site-link text-[13px]"
       style={{ color: "var(--accent)" }}
       aria-label={`reference ${n}`}
     >
@@ -63,7 +63,7 @@ function H2({ id, index, children }: { id: string; index: string; children: Reac
   return (
     <h2
       id={id}
-      className="mt-14 text-[13px] lowercase tracking-[0.15em]"
+      className="mt-14 text-[15px] lowercase tracking-[0.15em]"
       style={{ color: "var(--ink)" }}
     >
       <span style={{ color: "var(--faint)" }}>{index}</span> {children}
@@ -93,7 +93,7 @@ function Figure({
         />
       </div>
       {caption && (
-        <figcaption className="mt-2 text-[11px] leading-[1.7]" style={{ color: "var(--soft)" }}>
+        <figcaption className="mt-2 text-[13px] leading-[1.7]" style={{ color: "var(--soft)" }}>
           {caption}
         </figcaption>
       )}
@@ -107,10 +107,10 @@ export default function VibeCodingPost() {
       <h1 className="display text-[24px] leading-[1.5]" style={{ color: "var(--ink)" }}>
         vibe coding won&apos;t save you
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         why fundamentals still matter in the age of agentic ai.
       </p>
-      <p className="mt-1 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-1 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         2026-04-12 · maithili gulati &amp; russell jiang · first published with datasoc
       </p>
 
@@ -255,12 +255,12 @@ export default function VibeCodingPost() {
       </P>
 
       <blockquote
-        className="mt-6 pl-4 text-[13px] leading-[1.9]"
+        className="mt-6 pl-4 text-[15px] leading-[1.9]"
         style={{ borderLeft: "1px solid var(--line)", color: "var(--soft)" }}
       >
         &quot;if your AI model has a 1% error rate and you plan over 5,000 steps, that 1% compounds
         like compound interest&quot;
-        <span className="block mt-1 text-[11px]" style={{ color: "var(--soft)" }}>
+        <span className="block mt-1 text-[13px]" style={{ color: "var(--soft)" }}>
           — deepmind ceo demis hassabis <Ref n={8} />
         </span>
       </blockquote>
@@ -325,7 +325,7 @@ export default function VibeCodingPost() {
       <H2 id="references" index="06">
         references :P
       </H2>
-      <ol className="mt-4 flex flex-col gap-1.5 text-[12px] leading-[1.7] list-none p-0">
+      <ol className="mt-4 flex flex-col gap-1.5 text-[14px] leading-[1.7] list-none p-0">
         {REFERENCES.map(([label, href], i) => (
           <li key={href} className="flex items-baseline gap-2">
             <span className="shrink-0 w-[3ch] text-right" style={{ color: "var(--faint)" }}>

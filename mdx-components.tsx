@@ -10,20 +10,20 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: (props) => (
       <h2
         id={typeof props.children === "string" ? slugify(props.children) : undefined}
-        className="essay-h2 mt-14 scroll-mt-6 text-[17px] lowercase tracking-[0.04em]"
+        className="essay-h2 mt-14 scroll-mt-6 text-[19px] lowercase tracking-[0.04em]"
         style={{ color: "var(--ink)" }}
         {...props}
       />
     ),
     p: (props) => (
-      <p className="mt-5 text-[14px] leading-[1.9]" style={{ color: "var(--ink)" }} {...props} />
+      <p className="mt-5 text-[16px] leading-[1.9]" style={{ color: "var(--ink)" }} {...props} />
     ),
     // body is ink, so the leaned-on line takes the accent (no bold weights)
     strong: (props) => <span style={{ color: "var(--accent)" }} {...props} />,
     em: (props) => <em className="italic" {...props} />,
     blockquote: (props) => (
       <blockquote
-        className="mt-6 pl-4 text-[13px] leading-[1.9]"
+        className="mt-6 pl-4 text-[15px] leading-[1.9]"
         style={{ borderLeft: "1px solid var(--line)", color: "var(--soft)" }}
         {...props}
       />
@@ -42,13 +42,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <ul className="mt-5 flex flex-col gap-1 list-none p-0" {...props} />
     ),
     li: (props) => (
-      <li className="flex items-baseline gap-3 text-[14px] leading-[1.9]" style={{ color: "var(--ink)" }}>
+      <li className="flex items-baseline gap-3 text-[16px] leading-[1.9]" style={{ color: "var(--ink)" }}>
         <span style={{ color: "var(--faint)" }}>▸</span>
         <span>{props.children}</span>
       </li>
     ),
     code: (props) => (
-      <code className="text-[13px]" style={{ color: "var(--ink)" }} {...props} />
+      <code className="text-[15px]" style={{ color: "var(--ink)" }} {...props} />
     ),
     ...components,
   };

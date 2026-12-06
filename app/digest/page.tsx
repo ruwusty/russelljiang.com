@@ -59,7 +59,7 @@ function sydneyDay(d: Date): string {
 
 function Readout({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="m-0 grid grid-cols-[8ch_minmax(0,1fr)] gap-x-[1ch] text-[13px] leading-[1.75]">
+    <dl className="m-0 grid grid-cols-[8ch_minmax(0,1fr)] gap-x-[1ch] text-[15px] leading-[1.75]">
       {rows.map(([key, value]) => (
         <div key={key} className="contents">
           <dt style={{ color: "var(--accent)" }}>{key}</dt>
@@ -75,9 +75,9 @@ function Readout({ rows }: { rows: [string, React.ReactNode][] }) {
 function TagMeter({ counts }: { counts: { tag: DigestTag; n: number }[] }) {
   const max = Math.max(1, ...counts.map((c) => c.n));
   return (
-    <nav aria-label="jump to a tag" className="text-[13px] leading-[1.75]">
+    <nav aria-label="jump to a tag" className="text-[15px] leading-[1.75]">
       <div
-        className="grid grid-cols-[13ch_minmax(0,1fr)] gap-x-[1ch] px-[1ch] [&>span]:text-[11px] uppercase tracking-[0.08em]"
+        className="grid grid-cols-[13ch_minmax(0,1fr)] gap-x-[1ch] px-[1ch] [&>span]:text-[13px] uppercase tracking-[0.08em]"
         style={{ color: "var(--faint)" }}
         aria-hidden="true"
       >
@@ -114,7 +114,7 @@ function TagMeter({ counts }: { counts: { tag: DigestTag; n: number }[] }) {
 function ColumnHeads() {
   return (
     <div
-      className={`${COLS} px-[1ch] pb-1 [&>span]:text-[11px] uppercase tracking-[0.08em]`}
+      className={`${COLS} px-[1ch] pb-1 [&>span]:text-[13px] uppercase tracking-[0.08em]`}
       style={{ color: "var(--faint)", borderBottom: "1px solid var(--line)" }}
       aria-hidden="true"
     >
@@ -146,7 +146,7 @@ function Row({ item, n }: { item: DigestItem; n: number }) {
             </>
           ) : null}
         </span>
-        <h3 className="m-0 text-[13px] font-normal" style={{ color: "var(--ink)" }}>
+        <h3 className="m-0 text-[15px] font-normal" style={{ color: "var(--ink)" }}>
           {item.title}
           <span style={{ color: "var(--faint)" }} aria-hidden="true">
             {"\u00a0"}↗
@@ -160,7 +160,7 @@ function Row({ item, n }: { item: DigestItem; n: number }) {
         </span>
       </div>
       <p
-        className={`comment m-0 mt-1 ${UNDER_TITLE} pr-[1ch] text-[12px] leading-[1.75]`}
+        className={`comment m-0 mt-1 ${UNDER_TITLE} pr-[1ch] text-[14px] leading-[1.75]`}
         style={{ color: "var(--soft)" }}
       >
         {item.summary}
@@ -175,7 +175,7 @@ function Row({ item, n }: { item: DigestItem; n: number }) {
 function Feed({ digest, present }: { digest: Digest; present: DigestTag[] }) {
   let n = 0;
   return (
-    <div className="flex flex-col text-[13px]">
+    <div className="flex flex-col text-[15px]">
       <ColumnHeads />
       {present.map((tag) => {
         const items = digest.items
@@ -184,12 +184,12 @@ function Feed({ digest, present }: { digest: Digest; present: DigestTag[] }) {
         return (
           <section key={tag} id={tagSlug(tag)} className="mt-6 first:mt-4">
             <h2
-              className="m-0 mb-1 px-[1ch] flex items-baseline gap-[1ch] text-[13px] lowercase tracking-[0.15em]"
+              className="m-0 mb-1 px-[1ch] flex items-baseline gap-[1ch] text-[15px] lowercase tracking-[0.15em]"
               style={{ color: "var(--ink)" }}
             >
               <span style={{ color: "var(--accent)" }}>##</span>
               <span>{tag}</span>
-              <span className="text-[11px] tracking-normal" style={{ color: "var(--faint)" }}>
+              <span className="text-[13px] tracking-normal" style={{ color: "var(--faint)" }}>
                 {items.length}
               </span>
             </h2>
@@ -200,7 +200,7 @@ function Feed({ digest, present }: { digest: Digest; present: DigestTag[] }) {
         );
       })}
       <div
-        className="mt-6 pt-2 px-[1ch] flex items-baseline justify-between gap-4 text-[11px] lowercase"
+        className="mt-6 pt-2 px-[1ch] flex items-baseline justify-between gap-4 text-[13px] lowercase"
         style={{ color: "var(--faint)", borderTop: "1px solid var(--line)" }}
       >
         <span>
@@ -274,7 +274,7 @@ export default async function DigestPage() {
       <h1 className="display text-[26px] leading-[1.4]" style={{ color: "var(--ink)" }}>
         daily digest
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         curated daily from across the web, filtered and summarised by gemini.
       </p>
 
@@ -286,7 +286,7 @@ export default async function DigestPage() {
       </div>
 
       {digest && !fresh && (
-        <p className="comment mt-4 mb-0 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+        <p className="comment mt-4 mb-0 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
           today&apos;s run hasn&apos;t landed yet — this is the last one.
         </p>
       )}
@@ -295,7 +295,7 @@ export default async function DigestPage() {
 
       <div className="mt-10">
         {!digest ? (
-          <div className="text-[13px] leading-[1.75]">
+          <div className="text-[15px] leading-[1.75]">
             <p className="m-0" style={{ color: "var(--ink)" }}>
               <span style={{ color: "var(--rose)" }}>❯</span> cat digest/latest.json
             </p>
@@ -303,7 +303,7 @@ export default async function DigestPage() {
               cat: digest/latest.json: no such file or directory
             </p>
             <p
-              className="comment mt-6 mb-0 text-[12px] lowercase"
+              className="comment mt-6 mb-0 text-[14px] lowercase"
               style={{ color: "var(--soft)" }}
             >
               the first digest lands tomorrow morning, around 6–7am sydney time. it

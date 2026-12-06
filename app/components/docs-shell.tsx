@@ -20,22 +20,31 @@ interface DocsShellProps {
 // locally it is simply absent.
 const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 
-// a windows 98 window (98.css). the three title-bar buttons are set dressing:
-// hidden from assistive tech and out of the tab order, so nobody is offered a
-// close button that closes nothing.
+// the japanese edition's menu bar. set dressing: the letters are the alt-key
+// accelerators the real one had.
+const MENU = ["ファイル(F)", "編集(E)", "表示(V)", "お気に入り(A)", "ヘルプ(H)"];
+
+// a windows 98 window (98.css). the three title-bar buttons are set dressing
+// too: hidden from assistive tech and out of the tab order, so nobody is
+// offered a close button that closes nothing. `label` is the english name a
+// screen reader gets when the visible title is japanese.
 function Win({
   title,
+  label,
   className = "",
   children,
 }: {
   title: string;
+  label?: string;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className={`window ${className}`}>
+    <section className={`window ${className}`} aria-label={label ?? title}>
       <div className="title-bar">
-        <div className="title-bar-text">{title}</div>
+        <div className="title-bar-text" lang={label ? "ja" : undefined} aria-hidden={label ? "true" : undefined}>
+          {title}
+        </div>
         <div className="title-bar-controls" aria-hidden="true">
           <button tabIndex={-1} aria-label="Minimize" />
           <button tabIndex={-1} aria-label="Maximize" />
@@ -61,9 +70,14 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
         {/* the page itself is plain html, the way 1998 left it. the windows sit on it. */}
         <header className="w98-masthead">
-          <Link href="/" className="w98-name">
-            RUSSELL JIANG
-          </Link>
+          <span>
+            <Link href="/" className="w98-name">
+              RUSSELL JIANG
+            </Link>
+            <span className="w98-welcome" lang="ja" aria-hidden="true">
+              ようこそ
+            </span>
+          </span>
           <span className="w98-elsewhere">
             <a href="https://linkedin.com/in/russelljiang" target="_blank" rel="noopener noreferrer">
               linkedin
@@ -74,18 +88,25 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
         <div className={`w98-desk ${outline ? "w98-desk-outline" : ""}`}>
           <div className="w98-side">
-            <Win title="Exploring - C:\site" className="w98-nav">
+            <Win title="エクスプローラ - C:\site" label="site navigation" className="w98-nav">
               <Sidebar />
             </Win>
-            <Win title="Status" className="w98-status">
+            <Win title="ステータス" label="status" className="w98-status">
               <StatusStrip />
             </Win>
           </div>
 
           <Win title={`${path} - Russell Explorer`} className="w98-main">
+            <div className="w98-menubar" lang="ja" aria-hidden="true">
+              {MENU.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
             {/* the command line, dressed as the address bar */}
             <div className="w98-address">
-              <span className="w98-address-label">Address</span>
+              <span className="w98-address-label" lang="ja" aria-hidden="true">
+                アドレス(D)
+              </span>
               <div className="w98-address-field">
                 <Prompt />
               </div>
@@ -101,7 +122,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
           {outline && (
             <div className="w98-outline">
-              <Win title="Contents">
+              <Win title="目次" label="on this page">
                 <ul className="tree-view">
                   {toc.map((item) => (
                     <li key={item.href}>

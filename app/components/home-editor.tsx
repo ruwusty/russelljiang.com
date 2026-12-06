@@ -113,7 +113,7 @@ export function HomeEditor({
 
   const editButton = (section: Section) =>
     password && editing !== section ? (
-      <button onClick={() => openEdit(section)} className="tui-btn text-[11px] ml-2">
+      <button onClick={() => openEdit(section)} className="tui-btn text-[13px] ml-2">
         [edit]
       </button>
     ) : null;
@@ -126,18 +126,18 @@ export function HomeEditor({
           onChange={(e) => setDraft(e.target.value)}
           rows={rows}
           spellCheck={false}
-          className="w-full px-2 py-1.5 text-[12px] leading-[1.7] outline-none resize-y"
+          className="w-full px-2 py-1.5 text-[14px] leading-[1.7] outline-none resize-y"
           style={textareaStyle}
           aria-label={`edit ${section}`}
         />
         <span
-          className="flex items-baseline gap-3 text-[11px] lowercase"
+          className="flex items-baseline gap-3 text-[13px] lowercase"
           style={{ color: "var(--soft)" }}
         >
-          <button onClick={save} className="tui-btn text-[11px]" style={{ color: "var(--rose)" }}>
+          <button onClick={save} className="tui-btn text-[13px]" style={{ color: "var(--rose)" }}>
             {saveState === "saving" ? "[saving…]" : "[save]"}
           </button>
-          <button onClick={() => setEditing(null)} className="tui-btn text-[11px]">
+          <button onClick={() => setEditing(null)} className="tui-btn text-[13px]">
             [cancel]
           </button>
           <span>{SECTION_HINT[section]}</span>
@@ -157,7 +157,7 @@ export function HomeEditor({
         <div className="min-w-0 flex-1">
           {heading}
           <div
-            className="mt-3 mb-3 text-[12px] leading-none select-none overflow-hidden whitespace-nowrap"
+            className="mt-3 mb-3 text-[14px] leading-none select-none overflow-hidden whitespace-nowrap"
             style={{ color: "var(--faint)" }}
             aria-hidden="true"
           >
@@ -167,7 +167,7 @@ export function HomeEditor({
             {editing === "background" ? (
               editor("background", 6)
             ) : (
-              <dl className="m-0 text-[13px] grid grid-cols-1 gap-x-3 sm:grid-cols-[minmax(0,112px)_1fr] sm:gap-y-0.5">
+              <dl className="m-0 text-[15px] grid grid-cols-1 gap-x-3 sm:grid-cols-[minmax(0,112px)_1fr] sm:gap-y-0.5">
                 {content.background.map((row) => (
                   <div key={row.label} className="contents">
                     <dt className="truncate" style={{ color: "var(--accent)" }}>
@@ -194,7 +194,7 @@ export function HomeEditor({
         {editing === "bio" ? (
           editor("bio", 6)
         ) : (
-          <p className="text-[14px] leading-[1.85]" style={{ color: "var(--ink)" }}>
+          <p className="text-[16px] leading-[1.85]" style={{ color: "var(--ink)" }}>
             {content.bio}
             {editButton("bio")}
           </p>
@@ -202,17 +202,17 @@ export function HomeEditor({
       </div>
 
       <aside
-        className="comment mt-8 pl-4 text-[12px] leading-[1.9] lowercase"
+        className="comment mt-8 pl-4 text-[14px] leading-[1.9] lowercase"
         style={{ borderLeft: "2px solid var(--rose)", color: "var(--soft)" }}
       >
         <span style={{ color: "var(--rose)" }}>note</span> — this site is a work
         in progress. check back occasionally — or don&apos;t.{" "}
-        <Kaomoji slot="home-note" fallback="¯\_(ツ)_/¯" className="text-[12px]" />
+        <Kaomoji slot="home-note" fallback="¯\_(ツ)_/¯" className="text-[14px]" />
       </aside>
 
       <h2
         id="interests"
-        className="mt-14 text-[13px] lowercase tracking-[0.15em]"
+        className="mt-14 text-[15px] lowercase tracking-[0.15em]"
         style={{ color: "var(--ink)" }}
       >
         <span style={{ color: "var(--accent)" }}>##</span> interests
@@ -221,7 +221,7 @@ export function HomeEditor({
       {editing === "interests" ? (
         editor("interests", 13)
       ) : (
-        <ul className="mt-4 text-[14px] leading-[1.55] list-none p-0" style={{ color: "var(--ink)" }}>
+        <ul className="mt-4 text-[16px] leading-[1.55] list-none p-0" style={{ color: "var(--ink)" }}>
           {/* `tree`, not bullets */}
           {content.interests.map((line, i) => (
             <li

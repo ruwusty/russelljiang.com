@@ -32,7 +32,7 @@ export default function VimPage() {
       >
         vim trial
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         motion practice for people with nvim ambitions. needs a keyboard.
       </p>
 
@@ -42,13 +42,13 @@ export default function VimPage() {
 
       <h2
         id="guide"
-        className="mt-16 text-[13px] lowercase tracking-[0.15em]"
+        className="mt-16 text-[15px] lowercase tracking-[0.15em]"
         style={{ color: "var(--ink)" }}
       >
         <span style={{ color: "var(--faint)" }}>01</span> guide
       </h2>
       <dl
-        className="mt-4 text-[13px] grid grid-cols-[90px_1fr] gap-y-1"
+        className="mt-4 text-[15px] grid grid-cols-[90px_1fr] gap-y-1"
         style={{ color: "var(--soft)" }}
       >
         {motions.map(([key, desc]) => (
@@ -60,7 +60,7 @@ export default function VimPage() {
       </dl>
 
       <div
-        className="mt-6 pl-4 text-[12px] leading-[1.9] lowercase"
+        className="mt-6 pl-4 text-[14px] leading-[1.9] lowercase"
         style={{ borderLeft: "1px solid var(--line)", color: "var(--soft)" }}
       >
         how to learn: start on easy with just{" "}

@@ -21,7 +21,7 @@ export default function GuestbookPage() {
       >
         guestbook
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         like the old web i wasn&apos;t alive for. leave a line.{" "}
         <Kaomoji slot="guestbook" fallback="(˶ᵔ ᵕ ᵔ˶)" />
       </p>

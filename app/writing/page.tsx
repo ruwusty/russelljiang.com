@@ -15,7 +15,7 @@ export default function WritingIndex() {
       >
         writing
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         occasional essays. mostly data-science-adjacent.{" "}
         <Kaomoji slot="writing" />
       </p>
@@ -24,9 +24,9 @@ export default function WritingIndex() {
 
       {/* a table, k9s-style: uppercase column heads, one row per post, the
           row lights up in reverse video when it can be opened */}
-      <div id="posts" className="flex flex-col text-[13px]">
+      <div id="posts" className="flex flex-col text-[15px]">
         <div
-          className="grid grid-cols-[11ch_minmax(0,1fr)] gap-x-4 px-[1ch] pb-1 text-[11px] uppercase tracking-[0.08em]"
+          className="grid grid-cols-[11ch_minmax(0,1fr)] gap-x-4 px-[1ch] pb-1 text-[13px] uppercase tracking-[0.08em]"
           style={{ color: "var(--faint)", borderBottom: "1px solid var(--line)" }}
           aria-hidden="true"
         >
@@ -60,18 +60,18 @@ export default function WritingIndex() {
                       ★
                     </span>
                   )}
-                  <h2 className="m-0 text-[13px] font-normal truncate" style={{ color: "var(--ink)" }}>
+                  <h2 className="m-0 text-[15px] font-normal truncate" style={{ color: "var(--ink)" }}>
                     {post.featured && <span className="sr-only">highlight: </span>}
                     {post.title}
                   </h2>
-                  <span className="hidden sm:inline shrink-0 text-[11px]" style={{ color: "var(--accent)" }}>
+                  <span className="hidden sm:inline shrink-0 text-[13px]" style={{ color: "var(--accent)" }}>
                     {post.tags.join(" ")}
                     {!interactive && " · soon"}
                   </span>
                 </span>
               </div>
               <p
-                className="comment mt-1 mb-0 pl-[1ch] sm:pl-[calc(11ch+1rem+1ch)] pr-[1ch] text-[12px] leading-[1.75]"
+                className="comment mt-1 mb-0 pl-[1ch] sm:pl-[calc(11ch+1rem+1ch)] pr-[1ch] text-[14px] leading-[1.75]"
                 style={{ color: "var(--soft)" }}
               >
                 {post.description}
@@ -102,7 +102,7 @@ export default function WritingIndex() {
           );
         })}
         <div
-          className="pt-2 px-[1ch] text-[11px]"
+          className="pt-2 px-[1ch] text-[13px]"
           style={{ color: "var(--faint)", borderTop: "1px solid var(--line)" }}
         >
           {posts.length} posts

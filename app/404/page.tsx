@@ -19,7 +19,7 @@ export default function CatPage() {
       >
         the cat
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         found on a missing page. lives here now.
       </p>
 

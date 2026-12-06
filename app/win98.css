@@ -1,44 +1,7 @@
-/* PROTOTYPE (redesign/win98): a plain web 1.0 page with windows 98 windows on
-   it, after saus.gratis. imported after globals.css and 98.css, so this file
-   only overrides. if the redesign is kept, the tui rules it overrides in
-   globals.css should be deleted, not left underneath. */
-
-:root,
-.dark {
-  --bg: #ffffff;
-  --ink: #000000;
-  --soft: #222222;
-  --faint: #6b6b6b;
-  --line: #808080;
-  --accent: #000080; /* the title-bar navy: selection, headings */
-  --rose: #000080;
-  --ok: #008000;
-  --font-mono: "Courier New", Courier, "RJ Glyphs", monospace;
-  --w98-ui: "Pixelated MS Sans Serif", Arial, sans-serif;
-  --w98-serif: "Times New Roman", Times, serif;
-}
-
-html,
-body {
-  background: #fff;
-  color: #000;
-  font-family: var(--w98-serif);
-  font-size: 16px;
-  line-height: 1.5;
-  font-feature-settings: normal;
-}
-
-/* 98.css draws its own scrollbars; globals' thin ones would switch them off */
-html {
-  scrollbar-width: auto;
-  scrollbar-color: auto;
-}
-
-/* the lamps and the dot grid */
-body::before,
-body::after {
-  display: none;
-}
+/* the theme: a plain web 1.0 page with windows 98 (japanese edition) windows
+   on it. imported after globals.css and 98.css. 98.css draws the windows,
+   buttons, fields and scrollbars; this file lays them out and decides which
+   of the three fonts each part speaks in (see :root in globals.css). */
 
 .w98-page {
   min-height: 100vh;
@@ -47,7 +10,11 @@ body::after {
   padding: 16px 16px 0;
 }
 
-/* ── the page: default-html masthead ─────────────────────────────────── */
+[lang="ja"] {
+  font-feature-settings: "palt" 0;
+}
+
+/* ── the page: a default-html masthead ───────────────────────────────── */
 
 .w98-masthead {
   display: flex;
@@ -59,30 +26,36 @@ body::after {
 }
 
 .w98-name {
-  font: italic 700 32px/1.1 var(--w98-serif);
+  font: italic 700 32px/1.1 var(--font-serif);
   color: #000;
   text-decoration: none;
+}
+
+.w98-welcome {
+  margin-left: 12px;
+  font: 400 13px/1 var(--font-ui);
+  color: var(--faint);
 }
 
 .w98-elsewhere {
   display: flex;
   gap: 16px;
-  font-size: 16px;
 }
 
-.w98-masthead a:not(.w98-name),
+/* links are the browser's own: blue, underlined, purple once visited */
+.w98-elsewhere a,
 .site-link,
-.w98-doc a:not(.list-row):not(.tui-item) {
+.w98-doc main a:not(.list-row):not(.tui-item):not([class*="spine"]) {
   color: #0000ee;
   text-decoration: underline;
 }
 
-.w98-masthead a:not(.w98-name):visited,
+.w98-elsewhere a:visited,
 .site-link:visited {
   color: #551a8b;
 }
 
-/* ── the desk: windows laid out where the panes used to be ───────────── */
+/* ── the desk: windows where the panes used to be ────────────────────── */
 
 .w98-desk {
   flex: 1;
@@ -93,6 +66,7 @@ body::after {
   padding-bottom: 24px;
 }
 
+/* below lg the two side windows fold above and below the main one */
 .w98-side {
   display: contents;
 }
@@ -101,11 +75,12 @@ body::after {
   order: 3;
 }
 
+.w98-outline {
+  display: none;
+}
+
 @media (min-width: 1024px) {
   .w98-desk {
-    grid-template-columns: 210px minmax(0, 1fr);
-  }
-  .w98-desk-outline {
     grid-template-columns: 210px minmax(0, 1fr);
   }
   .w98-side {
@@ -120,10 +95,6 @@ body::after {
   }
 }
 
-.w98-outline {
-  display: none;
-}
-
 @media (min-width: 1280px) {
   .w98-desk-outline {
     grid-template-columns: 210px minmax(0, 1fr) 190px;
@@ -135,15 +106,10 @@ body::after {
   }
 }
 
-/* globals.css still has the glass .window; take back what 98.css does not set */
 .window {
   position: relative;
-  border: none;
-  border-radius: 0;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
   min-width: 0;
-  font-family: var(--w98-ui);
+  font-family: var(--font-ui);
   font-size: 11px;
   line-height: 1.4;
   -webkit-font-smoothing: none;
@@ -155,8 +121,9 @@ body::after {
   white-space: nowrap;
 }
 
-/* nav and status are window chrome: the pixel font, at the one size it is
-   drawn for */
+/* nav, status and contents are window chrome: the pixel font at the one
+   size it is drawn for. !important because their components size
+   themselves with utilities. */
 .w98-nav nav,
 .w98-nav nav *,
 .w98-status .window-body *,
@@ -169,11 +136,24 @@ body::after {
   color: #000 !important;
 }
 
+/* the current page is the navy selection bar, as in any 98 list */
 .nav-row[aria-current="page"] .tui-label {
   color: #fff !important;
 }
 
-/* ── the main window: address bar + a white document ────────────────── */
+/* ── the main window: menu bar, address bar, a white document ────────── */
+
+.w98-menubar {
+  display: flex;
+  gap: 12px;
+  margin: -4px 0 6px;
+  padding: 0 2px 3px;
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  user-select: none;
+}
 
 .w98-address {
   display: flex;
@@ -204,50 +184,42 @@ body::after {
   box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
   padding: 24px 20px 40px;
   min-height: 60vh;
-  font-family: var(--w98-serif);
+  font-family: var(--font-serif);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: auto;
 }
 
-/* ponytail: pages still size their text in px for a 14px mono. zoom scales
-   the whole document up for times instead of touching every page. replace
-   with real sizes per page if the redesign is kept. */
-.w98-doc > main {
-  zoom: 1.12;
+/* page headings: bold times, like an <h1> nobody styled */
+.display {
+  font-family: var(--font-serif);
 }
 
-.w98-doc h1.display {
-  font: 700 26px/1.2 var(--w98-serif) !important;
+h1.display {
+  font: 700 28px/1.2 var(--font-serif) !important;
+  color: #000 !important;
   letter-spacing: 0;
   text-transform: capitalize;
 }
 
-h1.display::before {
-  content: none;
-}
-
-.w98-doc h2 {
-  font-family: var(--w98-serif);
+.w98-doc main h2 {
+  font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 17px !important;
   letter-spacing: 0 !important;
-}
-
-.display {
-  font-family: var(--w98-serif);
 }
 
 /* an etched rule, the 98 kind */
 .hrule {
+  width: 100%;
   height: 2px;
   background: none;
+  border: none;
   border-top: 1px solid #808080;
   border-bottom: 1px solid #fff;
 }
 
 /* text buttons like [login] and [export] read as hyperlinks, not as 75px
-   grey buttons */
+   grey buttons. real buttons opt in by not using this class. */
 .tui-btn {
   all: unset;
   cursor: pointer;
@@ -256,12 +228,20 @@ h1.display::before {
   font: inherit;
 }
 
-.tui-btn:hover {
-  color: #0000ee;
-}
-
 .tui-btn:focus-visible {
   outline: 1px dotted #000;
+}
+
+/* 98.css gives every <pre> a sunken white box; ascii art and code sit on the
+   page instead */
+.w98-doc main pre {
+  box-shadow: none;
+  padding: 0;
+}
+
+/* not .fetch-art: its background IS the drawing (a gradient clipped to text) */
+.w98-doc main pre:not(.fetch-art) {
+  background: none;
 }
 
 /* ── the taskbar ─────────────────────────────────────────────────────── */
@@ -271,30 +251,33 @@ h1.display::before {
   bottom: 0;
   z-index: 20;
   margin: 0 -16px;
-  padding: 3px 4px !important;
+  padding: 3px 4px;
   background: silver;
-  border-top: 1px solid #fff !important;
-  border-radius: 0;
+  border-top: 1px solid #fff;
   box-shadow: 0 -1px #dfdfdf;
-  color: #000 !important;
-  font-family: var(--w98-ui);
+  color: #000;
+  font-family: var(--font-ui);
   font-size: 11px;
   -webkit-font-smoothing: none;
 }
 
-.statusbar .seg,
-.statusbar .seg-r {
-  clip-path: none;
+/* display comes from the markup (inline-flex / hidden sm:inline-flex) so the
+   breakpoint utilities still win */
+.seg,
+.seg-r {
+  align-items: center;
+  height: 20px;
   margin: 0 2px;
   padding: 0 8px;
-  height: 20px;
-  background: silver !important;
-  color: #000 !important;
+  white-space: nowrap;
+  background: silver;
+  color: #000;
   box-shadow: inset -1px -1px #fff, inset 1px 1px grey;
 }
 
-/* the mode segment is the start button */
-.statusbar .seg:first-child {
+/* the start button, and the mode beside it: raised, bold */
+.w98-start,
+.seg.seg-mode {
   font-weight: 700;
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
 }

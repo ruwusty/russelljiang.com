@@ -396,7 +396,7 @@ export function Bonsai() {
 
   if (!state) {
     return (
-      <p className="text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         finding the pot…
       </p>
     );
@@ -443,7 +443,7 @@ export function Bonsai() {
 
   return (
     <div>
-      <div className="flex items-baseline gap-6 flex-wrap text-[12px]">
+      <div className="flex items-baseline gap-6 flex-wrap text-[14px]">
         <span className="flex items-baseline gap-2">
           <span style={{ color: "var(--soft)" }}>age</span>
           <span style={{ color: "var(--soft)" }}>
@@ -468,7 +468,7 @@ export function Bonsai() {
         {catNapping && (
           <div className="absolute bottom-0" style={{ left: `min(calc(50% + ${(W * PX) / 2 + 10}px), calc(100% - 90px))` }} aria-hidden="true">
             <span
-              className="absolute -top-4 left-2 text-[10px]"
+              className="absolute -top-4 left-2 text-[12px]"
               style={{ color: "var(--faint)" }}
             >
               z z
@@ -478,17 +478,17 @@ export function Bonsai() {
         )}
       </div>
       {state.owned.plaque && (
-        <p className="mt-2 text-center text-[11px]" style={{ color: "var(--faint)" }}>
+        <p className="mt-2 text-center text-[13px]" style={{ color: "var(--faint)" }}>
           「{state.owned.plaque}」
         </p>
       )}
 
-      <div className="mt-4 flex items-baseline gap-4 flex-wrap text-[12px]">
-        <button onClick={water} className="tui-btn text-[12px]" style={{ color: "var(--rose)" }}>
+      <div className="mt-4 flex items-baseline gap-4 flex-wrap text-[14px]">
+        <button onClick={water} className="tui-btn text-[14px]" style={{ color: "var(--rose)" }}>
           [water]
         </button>
         {petalsReady > 0 && (
-          <button onClick={gather} className="tui-btn text-[12px]" style={{ color: "var(--accent)" }}>
+          <button onClick={gather} className="tui-btn text-[14px]" style={{ color: "var(--accent)" }}>
             [gather {petalsReady} petal{petalsReady === 1 ? "" : "s"}]
           </button>
         )}
@@ -498,13 +498,13 @@ export function Bonsai() {
               setShopOpen((v) => !v);
               setPlaqueDraft(null);
             }}
-            className="tui-btn text-[12px]"
+            className="tui-btn text-[14px]"
           >
             [shop]
           </button>
         )}
         <span
-          className="text-[12px] lowercase min-h-[1em]"
+          className="text-[14px] lowercase min-h-[1em]"
           style={{ color: "var(--soft)" }}
           aria-live="polite"
         >
@@ -513,7 +513,7 @@ export function Bonsai() {
       </div>
 
       {shopOpen && (
-        <div className="mt-5 text-[12px] lowercase flex flex-col gap-1.5">
+        <div className="mt-5 text-[14px] lowercase flex flex-col gap-1.5">
           <div className="flex items-center gap-2" style={{ color: "var(--soft)" }}>
             <span style={{ color: "var(--rose)" }}>❯</span>
             <span>petal shop · you have {state.petals}</span>
@@ -533,7 +533,7 @@ export function Bonsai() {
                 maxLength={16}
                 autoFocus
                 placeholder="name the tree"
-                className="px-2 py-0.5 text-[12px] outline-none w-[150px]"
+                className="px-2 py-0.5 text-[14px] outline-none w-[150px]"
                 style={{
                   background: "transparent",
                   border: "1px solid var(--line)",
@@ -542,17 +542,17 @@ export function Bonsai() {
                 }}
                 aria-label="tree name"
               />
-              <button onClick={engrave} className="tui-btn text-[12px]" style={{ color: "var(--rose)" }}>
+              <button onClick={engrave} className="tui-btn text-[14px]" style={{ color: "var(--rose)" }}>
                 [engrave]
               </button>
-              <button onClick={() => setPlaqueDraft(null)} className="tui-btn text-[12px]">
+              <button onClick={() => setPlaqueDraft(null)} className="tui-btn text-[14px]">
                 [x]
               </button>
             </span>
           ) : (
             <button
               onClick={() => setPlaqueDraft("")}
-              className="tui-btn text-left text-[12px]"
+              className="tui-btn text-left text-[14px]"
               style={{ color: "var(--soft)" }}
             >
               [name plaque · {PLAQUE_PRICE} petals] — give the tree a name
@@ -568,7 +568,7 @@ export function Bonsai() {
               <button
                 key={item.key}
                 onClick={() => spend(item.price, { [item.key]: true }, item.line)}
-                className="tui-btn text-left text-[12px]"
+                className="tui-btn text-left text-[14px]"
                 style={{ color: "var(--soft)" }}
               >
                 [{item.name} · {item.price} petals] — {item.blurb}
@@ -578,7 +578,7 @@ export function Bonsai() {
         </div>
       )}
 
-      <p className="mt-6 text-[11px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-6 text-[13px] lowercase" style={{ color: "var(--soft)" }}>
         it grows in real time, watered or not-watered. no two trees branch alike.
         come back tomorrow.
       </p>

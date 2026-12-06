@@ -38,13 +38,11 @@ const SWATCHES = ["--ink", "--soft", "--faint", "--line", "--accent", "--rose"];
 export function FetchOutput({
   logo,
   user,
-  theme,
   pages,
   essays,
 }: {
   logo: LogoName;
   user: string;
-  theme: string;
   pages: number;
   essays: number;
 }) {
@@ -66,8 +64,8 @@ export function FetchOutput({
     ["shell", "ru.sh"],
     ["terminal", browserName(ua)],
     ["display", `${window.innerWidth}×${window.innerHeight}${dpr > 1 ? ` @${dpr}x` : ""}`],
-    ["theme", `wisteria (${theme})`],
-    ["font", "maple mono"],
+    ["theme", "windows 98 日本語版"],
+    ["font", "times new roman"],
     ["offset", "+0ms (calibrated)"],
     ["locale", `${navigator.language.toLowerCase()} · syd ${clock}`],
   ];

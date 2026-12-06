@@ -40,7 +40,7 @@ export default function GamesPage() {
       >
         games
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         small games, made for the bus.
       </p>
 
@@ -49,27 +49,27 @@ export default function GamesPage() {
       {games.map((game) => (
         <section key={game.id} id={game.id} className="mt-14 first:mt-0">
           <h2
-            className="text-[13px] lowercase tracking-[0.15em]"
+            className="text-[15px] lowercase tracking-[0.15em]"
             style={{ color: "var(--ink)" }}
           >
             <span style={{ color: "var(--faint)" }}>{game.index}</span>{" "}
             {game.name}
           </h2>
           <p
-            className="mt-3 text-[14px] leading-[1.9]"
+            className="mt-3 text-[16px] leading-[1.9]"
             style={{ color: "var(--soft)" }}
           >
             {game.claim}
           </p>
           <dl
-            className="mt-4 text-[13px] grid grid-cols-[70px_1fr] gap-y-1"
+            className="mt-4 text-[15px] grid grid-cols-[70px_1fr] gap-y-1"
             style={{ color: "var(--soft)" }}
           >
-            <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+            <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
               play
             </dt>
             <dd className="lowercase">{game.play}</dd>
-            <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+            <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
               links
             </dt>
             <dd className="flex items-baseline gap-3">
@@ -85,7 +85,7 @@ export default function GamesPage() {
                   rel="noopener noreferrer"
                 >
                   {link.label}
-                  <span className="text-[11px]" style={{ color: "var(--faint)" }}>
+                  <span className="text-[13px]" style={{ color: "var(--faint)" }}>
                     {" "}
                     ↗
                   </span>

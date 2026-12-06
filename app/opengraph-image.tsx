@@ -2,58 +2,62 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-// node, not edge: with maple bundled in, an edge function is over vercel's
-// 1 mb cap. nothing here is dynamic, so next renders the png once at build.
+// nothing here is dynamic, so next renders the png once at build.
 export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "russell jiang — a terminal you can read in a browser";
+export const alt = "russell jiang, in a windows 98 window";
 
-// the link preview is the site in miniature: a dark window, the mark, and a
-// fetch beside it. maple mono sits next to this file (satori reads woff, not
-// woff2) and is read from disk, so the card never depends on a network
-// fetch. only characters maple has go in here: satori draws anything
-// missing as tofu.
-const font = (name: string) => readFile(join(process.cwd(), "app", name));
+// the link preview is the site in miniature: one 98 window on a white page.
+// the font is the pixel one 98.css ships (satori reads woff, not woff2), read
+// from disk so the card never depends on a network fetch. it has latin only:
+// no japanese in here, satori would draw it as tofu.
+const font = (name: string) => readFile(join(process.cwd(), "node_modules", "98.css", "dist", name));
 
-const C = {
-  bg: "#1a1a1e",
-  ink: "#dcddde",
-  soft: "#9a9aa3",
-  faint: "#555560",
-  line: "#2e2e34",
-  accent: "#a28fc0",
-  rose: "#e0a8b0",
+const SILVER = "#c0c0c0";
+// 98's two-tone bevels, as borders: light on the top-left, dark bottom-right
+const raised = {
+  borderTop: "4px solid #ffffff",
+  borderLeft: "4px solid #ffffff",
+  borderRight: "4px solid #0a0a0a",
+  borderBottom: "4px solid #0a0a0a",
+};
+const sunken = {
+  borderTop: "4px solid #808080",
+  borderLeft: "4px solid #808080",
+  borderRight: "4px solid #ffffff",
+  borderBottom: "4px solid #ffffff",
 };
 
-// the mark, the same drawing as app/icon.svg: the slash and the dot
-function Mark({ px }: { px: number }) {
+function Control({ glyph }: { glyph: string }) {
   return (
-    <svg width={px} height={px} viewBox="0 0 100 100">
-      <defs>
-        <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.1" stopColor="#a28fc0" />
-          <stop offset="0.95" stopColor="#e0a8b0" />
-        </linearGradient>
-      </defs>
-      <rect width="100" height="100" rx="22" fill="#26262c" />
-      <path d="M31.18 69.00 L44.82 27.00" stroke="url(#f)" strokeWidth="15" strokeLinecap="round" fill="none" />
-      <circle cx="68.83" cy="34.88" r="7.88" fill="url(#f)" />
-    </svg>
+    <div
+      style={{
+        ...raised,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: 44,
+        height: 40,
+        marginLeft: 6,
+        background: SILVER,
+        color: "#000",
+        fontSize: 26,
+        fontWeight: 700,
+      }}
+    >
+      {glyph}
+    </div>
   );
 }
 
 export default async function OpengraphImage() {
-  const [regular, italic] = await Promise.all([
-    font("og-maple-400.woff"),
-    font("og-maple-400-italic.woff"),
-  ]);
+  const [regular, bold] = await Promise.all([font("ms_sans_serif.woff"), font("ms_sans_serif_bold.woff")]);
 
   const rows: [string, string][] = [
     ["degree", "data science & decisions @ unsw"],
-    ["shell", "ru.sh"],
-    ["theme", "wisteria"],
-    ["site", "russelljiang.com"],
+    ["writing", "essays, mostly data-science-adjacent"],
+    ["address", "russelljiang.com"],
   ];
 
   return new ImageResponse(
@@ -63,80 +67,54 @@ export default async function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#111114",
-          padding: 40,
-          fontFamily: "Maple Mono",
-          color: C.ink,
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#ffffff",
+          fontFamily: "MS Sans Serif",
         }}
       >
-        {/* the window */}
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            background: C.bg,
-            border: `2px solid ${C.line}`,
-            borderRadius: 20,
-          }}
-        >
-          {/* title bar */}
+        <div style={{ ...raised, display: "flex", flexDirection: "column", width: 1040, background: SILVER, padding: 6 }}>
           <div
             style={{
               display: "flex",
-              justifyContent: "space-between",
               alignItems: "center",
-              padding: "18px 30px",
-              borderBottom: `2px solid ${C.line}`,
-              fontSize: 24,
+              justifyContent: "space-between",
+              padding: "8px 8px 8px 16px",
+              background: "linear-gradient(90deg, #000080, #1084d0)",
+              color: "#ffffff",
+              fontSize: 30,
+              fontWeight: 700,
             }}
           >
-            <span>russell jiang</span>
-            <span style={{ color: C.soft }}>[light]</span>
+            <div style={{ display: "flex" }}>C:\personal\overview - Russell Explorer</div>
+            <div style={{ display: "flex" }}>
+              <Control glyph="_" />
+              <Control glyph="□" />
+              <Control glyph="×" />
+            </div>
           </div>
 
-          {/* the fetch */}
-          <div style={{ flex: 1, display: "flex", alignItems: "center", padding: "0 64px", gap: 60 }}>
-            <Mark px={250} />
-            <div style={{ display: "flex", flexDirection: "column", fontSize: 26 }}>
-              <div style={{ display: "flex", color: C.soft }}>
-                <span style={{ color: C.rose, marginRight: 14 }}>❯</span>
-                fastfetch
-              </div>
-              <div style={{ display: "flex", marginTop: 18, fontSize: 52 }}>
-                <span style={{ color: C.accent, marginRight: 22 }}>#</span>
-                russell jiang
-              </div>
-              <div style={{ display: "flex", marginTop: 6, color: C.soft, fontStyle: "italic" }}>
-                a terminal you can read in a browser
-              </div>
-              <div style={{ display: "flex", width: 560, height: 2, background: C.line, margin: "22px 0 16px" }} />
+          <div
+            style={{
+              ...sunken,
+              display: "flex",
+              flexDirection: "column",
+              marginTop: 8,
+              padding: "44px 48px 52px",
+              background: "#ffffff",
+              color: "#000000",
+            }}
+          >
+            <div style={{ display: "flex", fontSize: 96, fontWeight: 700 }}>Russell Jiang</div>
+            <div style={{ display: "flex", marginTop: 8, height: 4, background: "#808080" }} />
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 28 }}>
               {rows.map(([k, v]) => (
-                <div key={k} style={{ display: "flex", marginTop: 4 }}>
-                  <span style={{ width: 130, color: C.accent }}>{k}</span>
-                  <span>{v}</span>
+                <div key={k} style={{ display: "flex", fontSize: 34, marginTop: 10 }}>
+                  <div style={{ display: "flex", width: 210, color: "#000080" }}>{k}</div>
+                  <div style={{ display: "flex" }}>{v}</div>
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* status bar */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              borderTop: `2px solid ${C.line}`,
-              padding: "12px 20px",
-              fontSize: 20,
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center" }}>
-              <span style={{ background: C.rose, color: C.bg, padding: "2px 16px" }}>normal</span>
-              <span style={{ background: C.line, color: C.ink, padding: "2px 16px" }}>~/overview</span>
-              <span style={{ color: C.faint, marginLeft: 20 }}>: cmd · / grep · tab complete</span>
-            </div>
-            <span style={{ background: C.accent, color: C.bg, padding: "2px 16px" }}>all</span>
           </div>
         </div>
       </div>
@@ -144,8 +122,8 @@ export default async function OpengraphImage() {
     {
       ...size,
       fonts: [
-        { name: "Maple Mono", data: regular, weight: 400, style: "normal" },
-        { name: "Maple Mono", data: italic, weight: 400, style: "italic" },
+        { name: "MS Sans Serif", data: regular, weight: 400, style: "normal" },
+        { name: "MS Sans Serif", data: bold, weight: 700, style: "normal" },
       ],
     }
   );

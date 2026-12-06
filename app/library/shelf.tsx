@@ -76,7 +76,7 @@ function Spine({
         />
       )}
       <span
-        className="block mx-auto text-[10px] lowercase"
+        className="block mx-auto text-[12px] lowercase"
         style={{
           writingMode: "vertical-rl",
           maxHeight: height - 14,
@@ -126,7 +126,7 @@ function Pulled({
     ]);
 
   return (
-    <div className="mt-5 px-[1ch] text-[13px] leading-[1.75]" aria-live="polite">
+    <div className="mt-5 px-[1ch] text-[15px] leading-[1.75]" aria-live="polite">
       <div className="flex items-baseline gap-[1ch] flex-wrap">
         <span style={{ color: "var(--accent)" }} aria-hidden="true">
           ▹
@@ -146,7 +146,7 @@ function Pulled({
           </li>
         ))}
       </ul>
-      <div className="mt-2 flex gap-3 text-[12px]" style={{ paddingLeft: "5ch" }}>
+      <div className="mt-2 flex gap-3 text-[14px]" style={{ paddingLeft: "5ch" }}>
         <button onClick={() => onMove(-1)} className="tui-btn" aria-label={`move ${book.title} left`}>
           [←]
         </button>
@@ -211,7 +211,7 @@ export function Shelf({
 
   if (books.length === 0) {
     return (
-      <p className="comment m-0 px-[1ch] text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="comment m-0 px-[1ch] text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         the shelf is empty. it won&apos;t last.
       </p>
     );
@@ -270,7 +270,7 @@ export function Shelf({
       )}
       {editing}
 
-      <p className="comment mt-5 mb-0 px-[1ch] text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="comment mt-5 mb-0 px-[1ch] text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         click a spine to pull it off the shelf. drag to rearrange, it soothes.
         the ribbon marks what&apos;s open right now.
       </p>

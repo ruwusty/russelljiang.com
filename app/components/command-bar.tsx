@@ -10,7 +10,6 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import { grepPosts, posts, type Post } from "../lib/posts";
@@ -68,7 +67,6 @@ const HELP_LINES: [string, string][] = [
   ["grep <term>", "search the writing"],
   ["go <page>", "same as cat, for the vim-minded"],
   ["vim", "motion practice trial"],
-  ["theme [dark|light]", "switch theme"],
   ["tea [min]", "a timer, for tea"],
   ["login / logout", "関係者以外立入禁止"],
   ["whoami", "introductions"],
@@ -78,7 +76,7 @@ const HELP_LINES: [string, string][] = [
 
 // tab completion tables. primary names only — aliases (`go`, `dir`, `h`)
 // still run, they just are not suggested.
-const COMMANDS = ["ls", "cat", "grep", "fastfetch", "help", "theme", "tea", "whoami", "login", "logout", "vim", "clear"];
+const COMMANDS = ["ls", "cat", "grep", "fastfetch", "help", "tea", "whoami", "login", "logout", "vim", "clear"];
 const TARGETS = [...PAGES, ...Object.keys(EXTERNAL)];
 const TAGS = [...new Set(posts.filter((p) => p.href).flatMap((p) => p.tags))].sort();
 const ARGS: Record<string, string[]> = {
@@ -86,7 +84,6 @@ const ARGS: Record<string, string[]> = {
   go: TARGETS,
   open: TARGETS,
   cd: TARGETS,
-  theme: ["dark", "light"],
   grep: TAGS,
   tea: ["3", "5", "stop"],
   fastfetch: [...LOGO_NAMES, "-l"],
@@ -153,7 +150,6 @@ function useCommand(): CommandState {
 export function CommandProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
   const { password, login, logout } = useSiteAuth();
 
   const [value, setValue] = useState("");
@@ -410,17 +406,9 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
         }
         break;
       }
-      case "theme": {
-        const next =
-          arg === "dark" || arg === "light"
-            ? arg
-            : resolvedTheme === "dark"
-              ? "light"
-              : "dark";
-        setTheme(next);
-        show(`theme set to ${next}`);
+      case "theme":
+        show("windows 98 came in one theme. this is it.");
         break;
-      }
       case "whoami":
         show(
           password
@@ -589,7 +577,6 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
 /** the command line. lives under the crumb, on every page. */
 export function Prompt() {
   const c = useCommand();
-  const { resolvedTheme } = useTheme();
   const { password } = useSiteAuth();
   const pw = c.mode === "pw";
   const [caret, setCaret] = useState(0);
@@ -694,7 +681,6 @@ export function Prompt() {
           <FetchOutput
             logo={c.fetchLogo}
             user={password ? "russell" : "guest"}
-            theme={resolvedTheme === "dark" ? "dark" : "light"}
             pages={PAGES.length}
             essays={posts.filter((p) => p.href).length}
           />
@@ -812,22 +798,17 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
 
   return (
     <footer
-      className="statusbar flex items-center justify-between gap-4 px-2 py-1.5 text-[11px] lowercase"
-      style={{ borderTop: "1px solid var(--line)", color: "var(--soft)" }}
+      className="statusbar flex items-center justify-between gap-4 lowercase"
     >
       <span className="flex items-center min-w-0 flex-1">
-        <span
-          className="seg inline-flex shrink-0"
-          style={{
-            background: inCommand ? "var(--accent)" : "var(--rose)",
-            color: "var(--bg)",
-          }}
-        >
+        <span className="seg w98-start inline-flex shrink-0" lang="ja" aria-hidden="true">
+          スタート
+        </span>
+        <span className="seg seg-mode inline-flex shrink-0">
           {c.mode === "pw" ? "login" : inCommand ? "command" : "normal"}
         </span>
         <span
           className="seg hidden sm:inline-flex shrink-0"
-          style={{ background: "var(--line)", color: "var(--ink)" }}
         >
           ~/{crumb}
         </span>
@@ -846,7 +827,6 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
         {clock && (
           <span
             className="seg-r hidden sm:inline-flex"
-            style={{ background: "color-mix(in srgb, var(--line) 55%, transparent)" }}
             title="sydney"
           >
             syd {clock}
@@ -854,17 +834,12 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
         )}
         <span
           className="seg-r hidden sm:inline-flex"
-          style={{ background: "var(--line)", color: "var(--ink)" }}
           title="deployed commit"
         >
           ⎇ {commit}
         </span>
         <span
           className="seg-r inline-flex"
-          style={{
-            background: "var(--accent)",
-            color: "var(--bg)",
-          }}
         >
           <span className="inline-block min-w-[3ch] text-right">{c.ruler}</span>
         </span>

@@ -78,7 +78,7 @@ export default function ProjectsPage() {
       >
         projects
       </h1>
-      <p className="mt-2 text-[12px] lowercase" style={{ color: "var(--soft)" }}>
+      <p className="mt-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
         things i build and maintain. small list, on purpose.
       </p>
 
@@ -87,31 +87,31 @@ export default function ProjectsPage() {
       {projects.map((project) => (
         <section key={project.id} id={project.id} className="mt-14 first:mt-0">
           <h2
-            className="text-[13px] lowercase tracking-[0.15em]"
+            className="text-[15px] lowercase tracking-[0.15em]"
             style={{ color: "var(--ink)" }}
           >
             <span style={{ color: "var(--faint)" }}>{project.index}</span>{" "}
             {project.name}
           </h2>
           <p
-            className="mt-3 text-[14px] leading-[1.9]"
+            className="mt-3 text-[16px] leading-[1.9]"
             style={{ color: "var(--soft)" }}
           >
             {project.claim}
           </p>
           <dl
-            className="mt-4 text-[13px] grid grid-cols-[70px_1fr] gap-y-1"
+            className="mt-4 text-[15px] grid grid-cols-[70px_1fr] gap-y-1"
             style={{ color: "var(--soft)" }}
           >
-            <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+            <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
               role
             </dt>
             <dd className="lowercase">{project.role}</dd>
-            <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+            <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
               stack
             </dt>
             <dd>{project.stack}</dd>
-            <dt className="text-[12px]" style={{ color: "var(--soft)" }}>
+            <dt className="text-[14px]" style={{ color: "var(--soft)" }}>
               links
             </dt>
             <dd className="flex items-baseline gap-3">
@@ -129,7 +129,7 @@ export default function ProjectsPage() {
                 >
                   {link.label}
                   {link.href.startsWith("http") && (
-                    <span className="text-[11px]" style={{ color: "var(--faint)" }}>
+                    <span className="text-[13px]" style={{ color: "var(--faint)" }}>
                       {" "}
                       ↗
                     </span>
