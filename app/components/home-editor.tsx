@@ -145,12 +145,12 @@ export function HomeEditor({
 
   return (
     <>
-      {/* the cat left, who-am-i right. the ascii logos live on in `fastfetch` */}
+      {/* the globe left, who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
         id="introduction"
         className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10"
       >
-        <Gif name="cat" width={176} height={88} alt="a small black pixel cat, walking" animated />
+        <Gif name="globe" width={120} height={120} alt="a spinning globe" animated />
         <div className="min-w-0 flex-1">
           {heading}
           <div

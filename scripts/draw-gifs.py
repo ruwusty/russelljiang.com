@@ -1,5 +1,5 @@
 # draws the site's gifs into public/gifs/. original pixel art, nothing
-# borrowed: the cat is the same sprite as app/components/lost-cat.tsx.
+# borrowed.
 # every animated gif also gets a still png, served to visitors who ask for
 # reduced motion (see the Gif component in app/components/gif.tsx).
 #
@@ -27,40 +27,6 @@ def save(name, frames, ms):
         frames[0].save(OUT / f"{name}.gif", save_all=True, append_images=frames[1:], duration=ms, loop=0)
         frames[0].save(OUT / f"{name}-still.png")
     print(name, frames[0].size, len(frames), "frame(s)")
-
-
-# ── the cat, walking ────────────────────────────────────────────────────
-CAT_A = [
-    ".X.........XX..XX.",
-    ".X.........XXXXXX.",
-    ".X.........XoXXoX.",
-    "..X........XXXXXX.",
-    "..XXXXXXXXXXcXXX..",
-    "..XXXXXXXXXXXXXX..",
-    "...XX..XX..XX.XX..",
-    "...XX..XX..XX.XX..",
-]
-CAT_B = CAT_A[:6] + ["..XX..XX...XX..XX.", "..XX..XX...XX..XX."]
-# the tail flicks on the off-beat
-CAT_C = ["X..........XX..XX.", "X..........XXXXXX.", ".X.........XoXXoX."] + CAT_A[3:]
-CAT_D = CAT_C[:6] + CAT_B[6:]
-
-
-def cat(frame, scale=8, pad=2):
-    w, h = 18 + pad * 2, 8 + pad + 1
-    img = Image.new("RGB", (w, h), WHITE)
-    px = img.load()
-    for y, row in enumerate(frame):
-        for x, ch in enumerate(row):
-            if ch != ".":
-                px[x + pad, y + pad] = {"X": BLACK, "o": WHITE, "c": PINK}[ch]
-    img = img.resize((w * scale, h * scale), Image.NEAREST)
-    # the ground it walks on: two real pixels, drawn after scaling
-    ImageDraw.Draw(img).rectangle([0, (8 + pad) * scale, w * scale - 1, (8 + pad) * scale + 1], fill=GREY)
-    return img
-
-
-save("cat", [cat(f) for f in (CAT_A, CAT_B, CAT_C, CAT_D)], 240)
 
 
 # ── 88x31 buttons ───────────────────────────────────────────────────────
@@ -109,3 +75,91 @@ def construction(shift):
 
 
 save("under-construction", [construction(s) for s in (0, 4, 8, 12)], 180)
+
+
+# ── the spinning globe ──────────────────────────────────────────────────
+# the 1997 clip-art kind: a shaded sphere, blue sea, green land, a white
+# highlight, too few colours. the world is a hand-drawn 60x30 grid (6 degrees
+# a cell, north at the top, 180W at the left), so the coastlines are wrong in
+# the way a low-quality gif's should be.
+import math
+
+WORLD = [
+    "............................................................",
+    "...............#####.######......#............#.............",
+    "..........########..#######............##....####...........",
+    "##.#################.######.....#########################...",
+    "...############...###..##..##..############################.",
+    "....#...#######..####........#.####################.....#...",
+    ".........############.......#####################.......#...",
+    ".........###########..........#######################.......",
+    ".........#########..........#########################.......",
+    "..........#######...........####################.##.........",
+    "...........###..#..........#######################..........",
+    "............##.#.##........##########.####.####.............",
+    "..............##...........##########.##..##..##..#.........",
+    "................####.......###########....#...#...#.........",
+    ".................#####.........#######........####..........",
+    "................########.......######.........#####.###.....",
+    ".................########.......#####..........##....##.....",
+    ".................#######........#####.##..........#####.....",
+    "..................######........####.#...........######.....",
+    "..................####..........####.............#######....",
+    "..................####...........##..............##.####....",
+    ".................###.................................##...#.",
+    ".................##...................................#..##.",
+    ".................##.........................................",
+    "............................................................",
+    "...................##.......................................",
+    ".................####.........###########################...",
+    "#####################.....##############################....",
+    "############################################################",
+    "############################################################",
+]
+assert all(len(row) == 60 for row in WORLD) and len(WORLD) == 30
+
+
+def land(lat, lon):
+    """how much land is at this point, 0..1: the grid, sampled smoothly so
+    the coast is a curve and not a staircase"""
+    x = (lon + 180) / 6 - 0.5
+    y = (90 - lat) / 6 - 0.5
+    x0, y0 = math.floor(x), math.floor(y)
+    fx, fy = x - x0, y - y0
+    total = 0.0
+    for dy, wy in ((0, 1 - fy), (1, fy)):
+        for dx, wx in ((0, 1 - fx), (1, fx)):
+            row = min(29, max(0, y0 + dy))
+            total += wx * wy * (WORLD[row][(x0 + dx) % 60] == "#")
+    return total
+
+
+def globe(turn, size=120, tilt=math.radians(18)):
+    img = Image.new("RGB", (size, size), WHITE)
+    px = img.load()
+    r = size / 2 - 2
+    light = (-0.45, 0.55, 0.70)  # from the upper left, like every 90s render
+    for py in range(size):
+        for qx in range(size):
+            x, y = (qx - size / 2 + 0.5) / r, (size / 2 - py - 0.5) / r
+            if x * x + y * y > 1:
+                continue
+            z = math.sqrt(1 - x * x - y * y)
+            shade = max(0.0, x * light[0] + y * light[1] + z * light[2])
+            # lean the axis back, then spin about it
+            y2, z2 = y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)
+            lat = math.degrees(math.asin(max(-1, min(1, y2))))
+            lon = (math.degrees(math.atan2(x, z2)) + turn + 180) % 360 - 180
+            if land(lat, lon) > 0.5:
+                base = (70, 190, 80) if abs(lat) < 66 else (235, 245, 245)
+            else:
+                base = (20, 110, 235)
+            k = 0.45 + 0.85 * shade
+            gloss = 255 * max(0.0, shade - 0.86) * 5.5  # the plastic highlight
+            edge = 0.55 + 0.45 * min(1.0, z * 2.2)  # darker toward the rim
+            px[qx, py] = tuple(min(255, int(c * k * edge + gloss)) for c in base)
+    return img
+
+
+FRAMES = 24
+save("globe", [globe(360 * i / FRAMES) for i in range(FRAMES)], 110)
