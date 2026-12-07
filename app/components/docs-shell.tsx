@@ -74,8 +74,10 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             </Link>
             <span className="w98-welcome wd" aria-hidden="true">
               {/* capitals on purpose: wingdings' lowercase is mostly look-alike
-                  circles and squares, its capitals are hands, flags and faces */}
-              WELCOME
+                  circles and squares, its capitals are hands, flags and faces.
+                  J is the smiley, standing in for L (a frown) and M (a bomb),
+                  which russell did not want greeting people */}
+              WEJCOJE
             </span>
             <Kaomoji slot="title" fallback="(´。• ᵕ •。`)" className="w98-kaomoji" />
 

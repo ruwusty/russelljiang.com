@@ -1,5 +1,5 @@
-// the neofetch logos. the home hero picks one per request (server side, so
-// ssr and hydration agree) and the `fastfetch` command picks one per run, or
+// the neofetch logos. the home hero picks one of HERO_LOGOS per request
+// (server side, so ssr and hydration agree) and the `fastfetch` command picks one per run, or
 // the one you name (`fastfetch sakura`; `fastfetch -l` lists them). symbols
 // like ✿ ★ ♪ come from the RJ Glyphs font (globals.css), one cell wide.
 // every line of a logo is the same width; .fetch-art lights them wisteria
@@ -162,6 +162,45 @@ export const LOGOS = {
     "      ┃                      ",
     "      ◉                      ",
   ],
+  // a beige box and its monitor, mid-prompt
+  pc: [
+    "╭────────────────╮",
+    "│ ╭────────────╮ │",
+    "│ │ C:\\> _     │ │",
+    "│ │            │ │",
+    "│ │            │ │",
+    "│ ╰────────────╯ │",
+    "│            ▫ ▫ │",
+    "╰──────┬──┬──────╯",
+    "╭──────┴──┴──────╮",
+    "│ ▭▭▭▭▭▭▭▭▭▭▭▭▭▭ │",
+    "╰────────────────╯",
+  ],
+  // 1.44mb, and somehow still the save icon
+  floppy: [
+    "╭──────────────╮",
+    "│ ┌────────┐ ▪ │",
+    "│ │        │   │",
+    "│ │        │   │",
+    "│ └────────┘   │",
+    "│  ╭────────╮  │",
+    "│  │ rj.txt │  │",
+    "│  │ 1.44mb │  │",
+    "╰──┴────────┴──╯",
+  ],
+  // a window, with the three buttons that do nothing here either
+  window: [
+    "┌──────────────────────┐",
+    "│█ russell.exe   _ □ × │",
+    "├──────────────────────┤",
+    "│                      │",
+    "│    hello, world.     │",
+    "│                      │",
+    "│        ┌────┐        │",
+    "│        │ ok │        │",
+    "│        └────┘        │",
+    "└──────────────────────┘",
+  ],
 } as const;
 
 export type LogoName = keyof typeof LOGOS;
@@ -172,6 +211,15 @@ export const LOGO_NAMES = Object.keys(LOGOS) as LogoName[];
 export function pickLogo(not?: LogoName): LogoName {
   const pool = not ? LOGO_NAMES.filter((n) => n !== not) : LOGO_NAMES;
   return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// the home page's picture: only the drawings that belong to the windows 98
+// look (russell: "ascii art but more on brand with the theme"). fastfetch
+// still draws from every logo.
+export const HERO_LOGOS: LogoName[] = ["pc", "floppy", "window"];
+
+export function pickHeroLogo(): LogoName {
+  return HERO_LOGOS[Math.floor(Math.random() * HERO_LOGOS.length)];
 }
 
 export function logoText(name: LogoName): string {

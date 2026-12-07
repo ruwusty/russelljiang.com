@@ -6,7 +6,9 @@ import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import type { HomeContent } from "../lib/home-content";
 import { Gif } from "./gif";
-import { HitCounter, Marquee, RandomGif } from "./old-web";
+import { HitCounter, Marquee } from "./old-web";
+import { type LogoName } from "../lib/fetch-logos";
+import { FetchArt } from "./fetch-art";
 import { SWATCHES } from "./fetch-output";
 
 type Section = "bio" | "background" | "interests";
@@ -35,9 +37,12 @@ const LAST_UPDATED = new Date(process.env.BUILD_DATE ?? Date.now())
 export function HomeEditor({
   initial,
   heading,
+  logo,
 }: {
   initial: HomeContent;
   heading: React.ReactNode;
+  /** picked per request by the page, so ssr and hydration agree */
+  logo: LogoName;
 }) {
   const { password } = useSiteAuth();
   const [content, setContent] = useState(initial);
@@ -153,17 +158,17 @@ export function HomeEditor({
     <>
       <div className="mb-8">
         <Marquee>
-          welcome to russell&apos;s homepage · sign the guestbook · try the paint program · minesweeper is free ·
+          welcome to russell&apos;s homepage · sign the guestbook · say hi to the cat · minesweeper is free ·
           this page is best viewed with your eyes
         </Marquee>
       </div>
 
-      {/* a gif from the pool left (a different one each visit), who-am-i right. the ascii logos live on in `fastfetch` */}
+      {/* an ascii drawing left (one of HERO_LOGOS, a different one each visit), who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
         id="introduction"
         className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10"
       >
-        <RandomGif className="hero-gif" />
+        <FetchArt name={logo} className="m-0 pt-1" />
         <div className="min-w-0 flex-1">
           {heading}
           <div
@@ -261,7 +266,10 @@ export function HomeEditor({
         </Link>
         <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
         <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
-        <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
+        {/* the cat lives on the 404 */}
+        <Link href="/404" className="tui-item">
+          <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
+        </Link>
       </p>
 
       {/* a real count (the site's own pageviews) and a real date (the last deploy) */}

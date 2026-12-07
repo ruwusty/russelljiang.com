@@ -76,8 +76,8 @@ changing anything visual or touching content.
 - animations, the complete list: the blinking cursors (`.cursor-block` in
   currently, `.caret-cell` in the prompt), the currently typewriter, the
   library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
-  is FIVE, plus the gifs: the spinning globe, the under-construction banner
-  and the blinking guestbook badge on the home page (`public/gifs/`, drawn
+  is FIVE, plus the gifs: the under-construction banner and the blinking
+  guestbook badge on the home page, the spinning globe in the gifs window (`public/gifs/`, drawn
   by `python scripts/draw-gifs.py`), and the found gifs in
   `public/gifs/found/`, taken from the internet archive's geocities
   collection (gifcities.org) or supplied by russell. any gif dropped in that

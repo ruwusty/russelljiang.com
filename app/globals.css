@@ -101,6 +101,13 @@ textarea {
   caret-color: var(--rose);
 }
 
+/* a textarea grows downward only: dragged sideways it pushed its form out
+   through the side of the window */
+textarea {
+  resize: vertical;
+  max-width: 100%;
+}
+
 /* list rows that open something: hover is the same reverse-video bar as
    the current nav row */
 .list-row {

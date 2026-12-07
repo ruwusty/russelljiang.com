@@ -94,7 +94,9 @@ export function DragWindows() {
       win = target;
       const at = moved.get(win) ?? { x: 0, y: 0 };
       from = { x: at.x, y: at.y, px: e.clientX, py: e.clientY };
-      win.style.zIndex = String(++top);
+      // the main window never comes to the front: it is the desk the small
+      // ones sit on (win98.css keeps it at z-index 0)
+      if (!win.classList.contains("w98-main")) win.style.zIndex = String(++top);
       e.preventDefault(); // no text selection while dragging
     };
     const move = (e: PointerEvent) => {

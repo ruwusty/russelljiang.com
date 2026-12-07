@@ -120,6 +120,18 @@
   }
 }
 
+/* the big window is always at the bottom of the pile; the small ones (and
+   the sticky columns that hold them at lg) sit above it and the taskbar */
+.w98-main {
+  z-index: 0;
+}
+
+.w98-side,
+.w98-outline,
+.w98-desk > .window:not(.w98-main) {
+  z-index: 21;
+}
+
 .window {
   position: relative;
   min-width: 0;
@@ -739,20 +751,4 @@ input[type="checkbox"],
     padding-left: 0;
     animation: none;
   }
-}
-
-/* the home page's picture: the same random gif as the gifs window, without
-   the sunken stage. a fixed box, so the heading beside it never jumps */
-.hero-gif {
-  all: unset;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 150px;
-  height: 140px;
-}
-
-.hero-gif:focus-visible {
-  outline: 1px dotted #000;
 }
