@@ -23,6 +23,14 @@ export const posts: Post[] = [
     href: "/writing/the-wrong-side-of-the-black-box",
   },
   {
+    title: "The Ladder Builds the Belief",
+    description: "On self-efficacy, starting problems, and two kinds of ladders.",
+    date: "2026-08-24",
+    tags: ["learning", "maths"],
+    published: "personal",
+    href: "/writing/the-ladder-builds-the-belief",
+  },
+  {
     title: "The Tutor That Refuses to Answer",
     description:
       "On AI tutors, the outsourcing trap, and a learning system whose one unbreakable rule is that the struggle stays mine.",

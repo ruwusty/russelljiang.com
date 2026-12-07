@@ -92,11 +92,11 @@ export default function SameShapePost() {
         detour.
       </P>
       <P>
-        here is the path, roughly. it started with a question about whether a regression
+        here’s the path, roughly. it started with a question about whether a regression
         coefficient actually means anything, and ended with the suspicion that the universe is just
         doing constrained optimisation in every direction at once. nothing in between felt like a
         leap. each step was just the previous idea wearing different clothes. this is an attempt to
-        write down why that happens, and why i think noticing it is the most valuable thing you can
+        write down why that happens, and why i think noticing it’s the most valuable thing you can
         learn to do while learning anything.
       </P>
 
@@ -122,7 +122,7 @@ export default function SameShapePost() {
       </P>
       <P>
         so the demand elasticity in an economics course, the regression slope in a statistics
-        course, and the correlation coefficient in a probability course are not three facts but <Em>one</Em>{" "}
+        course, and the correlation coefficient in a probability course aren’t three facts but <Em>one</Em>{" "}
         fact, projected onto three different walls. the covariance is the object. everything else is
         a choice of lighting.
       </P>
@@ -144,7 +144,7 @@ export default function SameShapePost() {
         is just three numbers, the coefficients of one, x, and x squared. so the space of those
         polynomials is secretly just three-dimensional space with the axes relabelled. add two
         polynomials, you add their coefficient vectors. scale a polynomial, you scale the vector.
-        every operation matches. they are the same space.
+        every operation matches. they’re the same space.
       </P>
       <P>
         and the observation does actual work. you can solve a question about polynomials being
@@ -154,7 +154,7 @@ export default function SameShapePost() {
         any toll.
       </P>
       <P>
-        and it generalises in a way that is almost unsettling: every finite-dimensional real vector
+        and it generalises in a way that’s almost unsettling: every finite-dimensional real vector
         space of dimension n is isomorphic to ordinary n-dimensional space. there is, in a deep
         sense, only one vector space of each size. polynomials, matrices, lists of numbers,
         solutions to certain differential equations. all the same skeleton, different skin.
@@ -164,11 +164,11 @@ export default function SameShapePost() {
         two subjects, one skeleton
       </Section>
       <P>
-        that is isomorphism between objects. the version that rearranged how i think about all of
+        that’s isomorphism between objects. the version that rearranged how i think about all of
         this is isomorphism between entire subjects.
       </P>
       <P>
-        it is called the Curry-Howard correspondence. take a statement like “if p and q, then q
+        it’s called the Curry-Howard correspondence. take a statement like “if p and q, then q
         and p.” now take a function that accepts a pair of values and hands them back in the
         opposite order. these line up exactly. a proposition is a type. a proof is a program of that
         type. to prove a statement is to write code whose output has the right type, and if you can
@@ -187,15 +187,15 @@ export default function SameShapePost() {
         proof that builds its answer is a program that computes it.
       </P>
       <P>
-        and like the polynomials, this one does actual work. there is a programming language called
+        and like the polynomials, this one does actual work. there’s a programming language called
         Lean where the compiler is a proof checker, because checking that a proof is valid and
         checking that a program has the right type are the same job. mathematicians use it to verify
-        research. ai labs use it to train models on maths, because a proof that compiles cannot be
+        research. ai labs use it to train models on maths, because a proof that compiles can’t be
         faked.
       </P>
       <P>
-        what gets me is how much this compresses. learn to program and you have quietly learned a
-        great deal of logic. learn to prove things and you have learned to program. the two get
+        what gets me is how much this compresses. learn to program and you’ve quietly learned a
+        great deal of logic. learn to prove things and you’ve learned to program. the two get
         taught in different faculties, with different notation and different textbooks, and they
         were one skeleton the whole time.
       </P>
@@ -203,25 +203,25 @@ export default function SameShapePost() {
       <Section id="compression" index="04">
         learning as compression
       </Section>
-      <P>here is what i think is actually going on when something “clicks.”</P>
+      <P>here’s what i think is actually going on when something “clicks.”</P>
       <P>
         learning a subject in isolation means storing it as its own block of facts. ten subjects,
-        ten blocks, no shared structure. it is expensive to hold and it does not transfer.
+        ten blocks, no shared structure. it’s expensive to hold and it doesn’t transfer.
       </P>
       <P>
-        but if you have already internalised the shape of, say, linear independence, then the first
-        time you meet orthogonal functions, or feedback loops, or causal graphs, you do not store a
+        but if you’ve already internalised the shape of, say, linear independence, then the first
+        time you meet orthogonal functions, or feedback loops, or causal graphs, you don’t store a
         new block. you recognise an old shape and inherit all its intuition for free. the new thing
-        costs almost nothing because you are not learning it, you are <Em>relabelling</Em> something you
+        costs almost nothing because you aren’t learning it, you’re <Em>relabelling</Em> something you
         already own.
       </P>
       <P>
-        this is why the returns to deep foundations are not linear. each foundation you lay does not
+        this is why the returns to deep foundations aren’t linear. each foundation you lay doesn’t
         just add itself. it makes every future subject cheaper to learn, because more and more of
-        the new material turns out to be structure you have already seen. discrete maths felt
+        the new material turns out to be structure you’ve already seen. discrete maths felt
         abstract and disconnected while i was doing it. then it turned out that causal inference is
         graph theory, that induction is the engine behind why triangular matrices are easy, that
-        modular arithmetic is a doorway into ring theory. the foundation was not a prerequisite to
+        modular arithmetic is a doorway into ring theory. the foundation wasn’t a prerequisite to
         get past. it was the language everything else gets written in.
       </P>
       <P>
@@ -235,7 +235,7 @@ export default function SameShapePost() {
         the shape that kept reappearing
       </Section>
       <P>
-        covariance was the small version of this, one object showing up in three subjects. here is
+        covariance was the small version of this, one object showing up in three subjects. here’s
         the largest version i know, the one that kept pulling me further out the longer i looked at
         it. it starts somewhere harmless.
       </P>
@@ -265,8 +265,8 @@ export default function SameShapePost() {
         rolling downhill.
       </P>
       <P>
-        these are not analogies. they are, mathematically, the same move: define a quantity, then
-        find where it is stationary. the calculus of variations is the one tool underneath all of
+        these aren’t analogies. they are, mathematically, the same move: define a quantity, then
+        find where it’s stationary. the calculus of variations is the one tool underneath all of
         them, and the Euler-Lagrange equation is just the infinite-dimensional version of setting a
         derivative to zero to find a minimum. physics, chemistry, statistics, machine learning. one
         verb, conjugated differently.
@@ -282,26 +282,26 @@ export default function SameShapePost() {
         the word that gets it wrong
       </Section>
       <P>
-        it is tempting, once you have noticed all this, to draw a tidy life lesson from it. nature
+        it’s tempting, once you’ve noticed all this, to draw a tidy life lesson from it. nature
         takes the path of least action, so maybe we should too. stop straining. take the path of
         least resistance. go where the current carries you and let things happen.
       </P>
       <P>
-        i believed that for about an hour, and then i realised it is a misreading, and the
+        i believed that for about an hour, and then i realised it’s a misreading, and the
         misreading is instructive.
       </P>
       <P>
-        least action does not mean laziness. the word “least” is doing something more specific than
-        it sounds. the path a particle takes is not the one that costs the least effort. it is the
+        least action doesn’t mean laziness. the word “least” is doing something more specific than
+        it sounds. the path a particle takes isn’t the one that costs the least effort. it’s the
         one where the action is <Em>stationary</Em>, the path where nudging slightly to either side
-        does not make things any better or worse. and in Feynman’s picture it only gets selected
+        doesn’t make things any better or worse. and in Feynman’s picture it only gets selected
         because every other path was secretly explored too, and this is the one that survived once
         all the alternatives interfered and cancelled. the straight line looks effortless. but it
         was chosen out of an enormous invisible space of paths not taken.
       </P>
       <P>
-        so the thing that looks like surrender is actually the opposite. it is not the absence of
-        forces. it is their <Em>balance</Em>.
+        so the thing that looks like surrender is the opposite. the forces haven’t gone anywhere,
+        they <Em>balance</Em>.
       </P>
 
       <Section id="equilibrium" index="07">
@@ -311,7 +311,7 @@ export default function SameShapePost() {
         the better word, the one that survives contact with the actual mathematics, is equilibrium.
       </P>
       <P>
-        think about the free energy again. there is an equation for it, and it is one of those rare
+        think about the free energy again. there’s an equation for it, and it’s one of those rare
         equations that says something true about more than what it was written for:
       </P>
       <Equation>ΔG = ΔH − TΔS</Equation>
@@ -324,44 +324,41 @@ export default function SameShapePost() {
         disorder but at the exact point where the two stop fighting.
       </P>
       <P>
-        that is the whole push and pull of a life in one line. the part of you that wants to rest,
-        set against the part of you that wants to move, with the conditions you happen to be living
-        under deciding how much each one wins. and the resting point is not either extreme. it is
-        the negotiated middle, the place where the tension resolves. nothing about it is drift.
+        that reads like a life to me. the part of you that wants to rest, set against the part
+        that wants to move, with the conditions you happen to be living
+        under deciding how much each one wins. the resting point isn’t either extreme. it’s the negotiated middle, where the tension
+        resolves, and nothing about it’s drift.
       </P>
       <P>
-        equilibrium in general is like this: not the place where no forces act on you, but the
-        place where they <Em>cancel</Em>. the difference between those two is the whole difference between a
-        life lived well and a life merely allowed to happen.
+        equilibrium in general is like this. forces still act on you there, they just <Em>cancel</Em>.
+        i think that’s the difference between a life lived well and one you just let happen.
       </P>
       <P>
-        the pure go-with-the-flow philosophy has a quiet trap in it. let it happen can slide,
-        without you noticing, into never choosing anything, calling your avoidance peace. but
-        equilibrium does not let you off that easily. to find the balance point you have to actually
-        move through the space. you have to try directions, feel where the tension pulls, lean into
-        things and notice what pushes back, and settle only where the pushing resolves. you cannot
-        find a stationary point without first exploring the paths around it. the stillness is real,
-        but it is earned, and it sits at the end of a search rather than at the start of a surrender.
+        pure go-with-the-flow has a trap in it. “let it happen” can slide, without you noticing,
+        into never choosing anything and calling your avoidance peace. equilibrium doesn’t let you
+        off that easily. to find the balance point you have to actually move through the space: try directions, feel where the tension pulls, lean into
+        things and notice what pushes back, and settle only where the pushing resolves. you can’t find a stationary point without exploring the paths around it first. the stillness
+        is real, but you get it at the end of a search.
       </P>
       <P>
-        and your temperature changes. the conditions you are in shift where your balance point sits,
+        and your temperature changes. the conditions you’re in shift where your balance point sits,
         the same way heating a reaction moves where it settles. the equilibrium you find at nineteen
-        is not the one you will find at forty, and that is not failure, it is just the terms of the
-        negotiation changing. the work is not to find the resting place once. it is to keep finding
+        isn’t the one you will find at forty, and that isn’t failure, it’s just the terms of the
+        negotiation changing. the work isn’t to find the resting place once. it’s to keep finding
         it as the temperature moves.
       </P>
       <P>
-        so when something in your life feels effortless, it is worth asking <Em>which kind</Em> of effortless
-        it is. the empty kind, where you have stopped moving because moving is hard. or the balanced
-        kind, where you have moved enough, in enough directions, that nothing is pulling at you
-        anymore. they look identical from the outside. they are opposites from the inside.
+        so when something in your life feels effortless, it’s worth asking <Em>which kind</Em> of effortless
+        it is. the empty kind, where you’ve stopped moving because moving is hard. or the balanced
+        kind, where you’ve moved enough, in enough directions, that nothing is pulling at you
+        anymore. from the outside they look the same.
       </P>
 
       <Section id="why" index="08">
         the point
       </Section>
       <P>
-        there is a version of going through life the way you can go through a degree: collecting
+        there’s a version of going through life the way you can go through a degree: collecting
         tricks. a method for this kind of problem, a method for that kind, each one its own isolated
         thing. it works, mostly. but a person who only has tricks is stuck the moment a tool breaks
         or a situation arrives that none of their methods quite fit, because they were never holding
@@ -376,17 +373,16 @@ export default function SameShapePost() {
         the habit that let me see least action and free energy and a settled life as one object too. i went looking for whether a
         regression coefficient means anything, and found a thread running from covariance through
         isomorphism through the calculus of variations all the way out to the principle that nature
-        settles wherever its forces come into balance. it is all connected, not in a vague
-        everything-is-one way but in a precise, provable, same-skeleton way. and then, almost by
+        settles wherever its forces come into balance. it’s all connected, and i mean that in the precise, provable, same-skeleton sense, not the
+        vague everything-is-one sense. and then, almost by
         accident, the same shape had something to say about how to live, which is far more than i
-        went looking for. you do not get that second kind of seeing without practising the first.
+        went looking for. you don’t get that second kind of seeing without practising the first.
         learning to recognise structure in the abstract is what makes you able to recognise it in
         your own life, where the stakes are higher and the labels are hidden.
       </P>
       <P>
         <Strong>
-          the still path is the balanced one, not the empty one. find where the forces cancel. that
-          is the equilibrium, and it is the one thing in all of this you actually have to go looking
+          the still path is the balanced one, not the empty one. find where the forces cancel. that’s the equilibrium, and it’s the one thing in all of this you actually have to go looking
           for yourself ■
         </Strong>
       </P>

@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { DocsShell } from "../../components/docs-shell";
-import { LadderDraft } from "./draft";
+import { EssayLayout } from "../../components/essay-layout";
+import Content from "./content.mdx";
 
-// unpublished draft: noindex, unlisted (not in nav / sitemap / writing index),
-// and the body is gated client-side so it never lands in the server html.
 export const metadata: Metadata = {
-  title: "draft — russell jiang",
-  robots: { index: false, follow: false },
+  title: "the ladder builds the belief — russell jiang",
+  description: "On self-efficacy, starting problems, and two kinds of ladders.",
 };
 
 export default function Page() {
   return (
-    <DocsShell crumb="writing/draft" toc={[]}>
-      <LadderDraft />
-    </DocsShell>
+    <EssayLayout
+      title="the ladder builds the belief"
+      subtitle="on self-efficacy, starting problems, and two kinds of ladders"
+      date="2026-08-24"
+      crumb="writing/the-ladder-builds-the-belief"
+    >
+      <Content />
+    </EssayLayout>
   );
 }
