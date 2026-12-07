@@ -198,11 +198,27 @@ export function HomeEditor({
         )}
       </div>
 
+      <p className="mt-6 mb-0">
+        <Gif name="found/welcome" width={280} height={150} alt="welcome" animated />
+      </p>
+
       {/* the welcome every 1998 homepage had. fixed copy, not part of the blob */}
       <p className="mt-6 text-[16px] leading-[1.85] lowercase" style={{ color: "var(--ink)" }}>
         welcome to my homepage. have a look around: the menus open, the address bar takes commands
         (try typing <code>help</code>), and there is a cat in here somewhere. before you go, please{" "}
         <Link href="/guestbook">sign the guestbook</Link>.
+      </p>
+
+      {/* found gifs, from the internet archive's geocities collection (see
+          public/gifs/found/README.txt). the envelope is the email link. */}
+      <p className="mt-6 mb-0 flex flex-wrap items-end gap-x-6 gap-y-3">
+        <Gif name="found/computer" width={120} height={83} alt="a computer" animated />
+        <Gif name="found/smiley" width={120} height={120} alt="a bouncing smiley" animated />
+        <Gif name="found/computer-face" width={125} height={125} alt="a computer with a face, typing" animated />
+        <a href="mailto:russelljiang@pm.me" className="tui-item">
+          <Gif name="found/email" width={90} height={60} alt="email me" animated />
+        </a>
+        <Gif name="found/cat" width={126} height={141} alt="a fluffy white cat pawing at the screen" animated />
       </p>
 
       <p className="mt-8 mb-0">

@@ -5,7 +5,7 @@
 
 /* site */
   stack: next.js · react · tailwind · vercel blob
-  aesthetic: windows 98, japanese edition, on a page from 1998
+  aesthetic: windows 98, labelled in wingdings, on a page from 1998
   type: times new roman, and a pixel font for the windows
   animations: a blinking cursor, a typewriter, and one restless cat
 

@@ -787,7 +787,8 @@ export function Prompt() {
 
 /* ----------------------------------------------------------- menu bar */
 
-// the main window's menu bar. the titles are the japanese edition's; every
+// the main window's menu bar. the titles are plain english set in wingdings
+// (see .wd in win98.css), so they read as symbols; every
 // item is a command the prompt already understands, shown as the command, so
 // the menus double as a way to learn the command line. native <details> does
 // the opening; `name` makes them exclusive, like a real menu bar.
@@ -795,11 +796,11 @@ export function Prompt() {
 const UNLISTED = ["plan", "presets", "stats"];
 
 const MENUS: { title: string; label: string; items: string[] }[] = [
-  { title: "ファイル(F)", label: "file", items: PAGES.filter((p) => !UNLISTED.includes(p)).map((p) => `cat ${p}`) },
-  { title: "編集(E)", label: "edit", items: ["login", "logout"] },
-  { title: "表示(V)", label: "view", items: ["ls", "fastfetch", "clear"] },
-  { title: "お気に入り(A)", label: "favourites", items: [] },
-  { title: "ヘルプ(H)", label: "help", items: ["help", "whoami"] },
+  { title: "File", label: "file", items: PAGES.filter((p) => !UNLISTED.includes(p)).map((p) => `cat ${p}`) },
+  { title: "Edit", label: "edit", items: ["login", "logout"] },
+  { title: "View", label: "view", items: ["ls", "fastfetch", "clear"] },
+  { title: "Favorites", label: "favourites", items: [] },
+  { title: "Help", label: "help", items: ["help", "whoami"] },
 ];
 
 export function MenuBar() {
@@ -832,7 +833,7 @@ export function MenuBar() {
       {MENUS.map((menu) => (
         <details key={menu.label} name="w98-menu" className="w98-menu">
           <summary aria-label={`${menu.label} menu`}>
-            <span lang="ja" aria-hidden="true">
+            <span className="wd" aria-hidden="true">
               {menu.title}
             </span>
           </summary>
@@ -897,8 +898,8 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
       className="statusbar flex items-center justify-between gap-4 lowercase"
     >
       <span className="flex items-center min-w-0 flex-1">
-        <span className="seg w98-start inline-flex shrink-0" lang="ja" aria-hidden="true">
-          スタート
+        <span className="seg w98-start wd inline-flex shrink-0" aria-hidden="true">
+          Start
         </span>
         <span className="seg seg-mode inline-flex shrink-0">
           {c.mode === "pw" ? "login" : inCommand ? "command" : "normal"}

@@ -11,7 +11,7 @@ export const alt = "russell jiang, in a windows 98 window";
 // the link preview is the site in miniature: one 98 window on a white page.
 // the font is the pixel one 98.css ships (satori reads woff, not woff2), read
 // from disk so the card never depends on a network fetch. it has latin only:
-// no japanese in here, satori would draw it as tofu.
+// no wingdings in here: the font cannot be bundled.
 const font = (name: string) => readFile(join(process.cwd(), "node_modules", "98.css", "dist", name));
 
 const SILVER = "#c0c0c0";

@@ -280,7 +280,7 @@ export function Paint() {
         </div>
       </div>
       <div className="status-bar">
-        <p className="status-bar-field">for help, there is no help</p>
+        <p className="status-bar-field">click and drag to draw</p>
         <p className="status-bar-field">
           {tool}
           {(tool === "brush" || tool === "eraser") && ` · ${size}px ${square ? "square" : "round"}`} · {W}x{H}

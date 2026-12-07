@@ -1,4 +1,4 @@
-/* the theme: a plain web 1.0 page with windows 98 (japanese edition) windows
+/* the theme: a plain web 1.0 page with windows 98 windows, labelled in wingdings,
    on it. imported after globals.css and 98.css. 98.css draws the windows,
    buttons, fields and scrollbars; this file lays them out and decides which
    of the three fonts each part speaks in (see :root in globals.css). */
@@ -10,8 +10,14 @@
   padding: 16px 16px 0;
 }
 
-[lang="ja"] {
-  font-feature-settings: "palt" 0;
+/* the chrome's labels are ordinary english words set in wingdings, so on
+   windows and macos (both ship the font) they come out as symbols, and
+   anywhere else they quietly fall back to readable text. never embed the
+   font: it is microsoft's. */
+.wd {
+  font-family: Wingdings, var(--font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: auto;
 }
 
 /* ── the page: a default-html masthead ───────────────────────────────── */
@@ -367,6 +373,18 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
   color: #fff !important;
 }
 
+/* ── buttons: keep the pixel font on whole pixels ──────────────────── */
+
+/* 98.css gives every button a 75px minimum width and centres the label. a
+   label an odd number of pixels wide then sits on a half pixel, and the
+   pixel font smears (some words sharp, some blurry, on the same screen).
+   sizing a button to its label, with whole-pixel padding, keeps the text on
+   the grid. :where() so any class below still wins. */
+:where(.window-body, .w98-doc) button {
+  min-width: 0;
+  padding: 0 12px;
+}
+
 /* ── /paint ─────────────────────────────────────────────────────────── */
 
 .paint-top {
@@ -388,9 +406,11 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
   flex: none;
 }
 
+/* a column of equal-width buttons would centre the labels again: these are
+   left-aligned so every one starts on the same whole pixel */
 .paint-tools button {
-  min-width: 56px;
-  padding: 0 6px;
+  padding: 0 8px;
+  text-align: left;
 }
 
 /* the tool or colour in hand stays pushed in */
@@ -603,4 +623,9 @@ input[type="checkbox"],
 /* minesweeper cells are buttons, but you sweep with the arrow */
 .mines-cell {
   cursor: var(--cur-arrow) !important;
+}
+
+/* .w98-welcome sets the whole font shorthand, which would undo .wd */
+.w98-welcome.wd {
+  font-family: Wingdings, var(--font-ui);
 }

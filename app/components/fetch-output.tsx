@@ -67,7 +67,7 @@ export function FetchOutput({
     ["shell", "ru.sh"],
     ["terminal", browserName(ua)],
     ["display", `${window.innerWidth}×${window.innerHeight}${dpr > 1 ? ` @${dpr}x` : ""}`],
-    ["theme", "windows 98 日本語版"],
+    ["theme", "windows 98, in wingdings"],
     ["font", "times new roman"],
     ["offset", "+0ms (calibrated)"],
     ["locale", `${navigator.language.toLowerCase()} · syd ${clock}`],

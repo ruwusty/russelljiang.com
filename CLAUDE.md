@@ -1,7 +1,7 @@
 # russelljiang.com — conventions
 
 personal site for Russell Jiang. a plain web 1.0 page with windows 98
-(japanese edition) windows sitting on it, after saus.gratis. redesigned from
+windows sitting on it, their labels set in wingdings, after saus.gratis. redesigned from
 a terminal look on 6 dec 2026, at russell's request; read this before
 changing anything visual or touching content.
 
@@ -42,13 +42,16 @@ changing anything visual or touching content.
   vim buffer). "RJ Glyphs" in `public/fonts/` still backs the mono stack for
   symbols. maple mono is gone. body 16px; page text sizes are tailwind
   `text-[Npx]` utilities.
-- the japanese twist: the CHROME is the japanese edition, the CONTENT stays
-  english. window titles (エクスプローラ, ステータス, 目次), the menu bar
-  (ファイル(F) 編集(E) …), アドレス(D), スタート, ようこそ by the name. every
-  japanese label is decoration: it carries `lang="ja"` and `aria-hidden`,
-  and the window has an english `aria-label`. the chrome font stack falls
-  back to the system gothic (ms ui gothic on windows). keep japanese out of
-  `opengraph-image.tsx`: its font has latin only.
+- the wingdings twist: the CHROME's labels are plain english words (File,
+  Edit, Address, Start, Explorer, Status, Contents, welcome) set in
+  wingdings via the `.wd` class, so they read as symbols; the CONTENT stays
+  readable english. the chrome was japanese for a day, then nearly chinese;
+  russell: "maybe not japanese or chinese", "what if it was like wingdings"
+  (7 dec 2026). every such label is decoration: `aria-hidden`, with an
+  english `aria-label` on the window or control. windows and macos ship the
+  font; elsewhere `.wd` falls back to the pixel ui font and the words are
+  simply readable. never embed wingdings (it is microsoft's), and keep it
+  out of `opengraph-image.tsx`.
 - layout: `app/components/docs-shell.tsx`. a masthead (name + linkedin +
   email), then windows where the terminal panes used to be: the nav
   ("exploring c:\site"), status, the main window (decorative menu bar, the
@@ -71,8 +74,12 @@ changing anything visual or touching content.
   library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
   is FIVE, plus the gifs: the spinning globe, the under-construction banner
   and the blinking guestbook badge on the home page (`public/gifs/`, drawn
-  by `python scripts/draw-gifs.py`, original art only, never fetched from
-  the web). each animated gif has a `-still.png` that `<Gif animated>`
+  by `python scripts/draw-gifs.py`), and the found gifs in
+  `public/gifs/found/`: a welcome sign, two computers, a smiley, a walking
+  envelope and a cat, taken from the internet archive's geocities collection
+  (gifcities.org) at russell's request. their ownership is unknown; he
+  accepted that. watch every frame of a found gif before adding one: an
+  innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
   serves under reduced motion. the petals went with the redesign. always respect
   `prefers-reduced-motion`. adding one means adding it HERE. a first-visit
   boot intro was tried in oct 2026 and removed because russell found it

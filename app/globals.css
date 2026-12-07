@@ -32,7 +32,7 @@
 }
 
 :root {
-  /* windows 98, japanese edition. the page is white and plain; the windows
+  /* windows 98, labelled in wingdings. the page is white and plain; the windows
      on it are silver. text colours are checked against BOTH: ink and soft
      on white and on silver, faint on silver (5.6:1) */
   --bg: #ffffff;
@@ -47,11 +47,9 @@
   --ok: #006400;
 
   /* three voices. serif: the document, like an unstyled 1998 page. ui: the
-     window chrome (98.css's pixel font, with a pixel gothic behind it for
-     the japanese labels). mono: anything that lines up in columns */
+     window chrome (98.css's pixel font). mono: anything that lines up in columns */
   --font-serif: "Times New Roman", Times, serif;
-  --font-ui: "Pixelated MS Sans Serif", "MS UI Gothic", "MS PGothic", "Hiragino Kaku Gothic ProN",
-    "Noto Sans JP", Arial, sans-serif;
+  --font-ui: "Pixelated MS Sans Serif", Arial, sans-serif;
   --font-mono: "RJ Glyphs", "Courier New", Courier, monospace;
 }
 

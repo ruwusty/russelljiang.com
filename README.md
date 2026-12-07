@@ -1,7 +1,7 @@
 # russelljiang.com
 
 a personal site that looks like 1998: a plain white page in times new roman,
-with windows 98 windows on it, the japanese edition. a working command line
+with windows 98 windows on it, with the window labels set in wingdings. a working command line
 lives in the address bar. every piece of content is editable on the live
 site, so it never needs a redeploy to change.
 
@@ -10,8 +10,7 @@ site, so it never needs a redeploy to change.
 - two layers. the page is unstyled html: default blue links, a bold italic
   name. the windows on it are [98.css](https://jdan.github.io/98.css/):
   silver, bevelled, navy title bars, pixel font.
-- the chrome is in japanese (スタート, ファイル(F), アドレス(D)); the content
-  is in english.
+- the chrome's labels are set in wingdings; the content is in plain english.
 - times new roman for reading, the 98 pixel font for chrome, courier new for
   anything that has to line up. no dark mode: 98 didn't have one.
 - inspired by [saus.gratis](https://saus.gratis/), with less chaos.

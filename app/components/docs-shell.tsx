@@ -24,7 +24,7 @@ const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 // a windows 98 window (98.css). the three title-bar buttons are set dressing:
 // hidden from assistive tech and out of the tab order, so nobody is
 // offered a close button that closes nothing. `label` is the english name a
-// screen reader gets when the visible title is japanese.
+// screen reader gets when the visible title is set in wingdings.
 function Win({
   title,
   label,
@@ -39,7 +39,7 @@ function Win({
   return (
     <section className={`window ${className}`} aria-label={label ?? title}>
       <div className="title-bar">
-        <div className="title-bar-text" lang={label ? "ja" : undefined} aria-hidden={label ? "true" : undefined}>
+        <div className={`title-bar-text ${label ? "wd" : ""}`} aria-hidden={label ? "true" : undefined}>
           {title}
         </div>
         <div className="title-bar-controls" aria-hidden="true">
@@ -71,8 +71,8 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             <Link href="/" className="w98-name">
               russell jiang
             </Link>
-            <span className="w98-welcome" lang="ja" aria-hidden="true">
-              ようこそ
+            <span className="w98-welcome wd" aria-hidden="true">
+              welcome
             </span>
             <Kaomoji slot="title" fallback="(´。• ᵕ •。`)" className="w98-kaomoji" />
 
@@ -87,10 +87,10 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
         <div className={`w98-desk ${outline ? "w98-desk-outline" : ""}`}>
           <div className="w98-side">
-            <Win title="エクスプローラ - c:\site" label="site navigation" className="w98-nav">
+            <Win title="Explorer" label="site navigation" className="w98-nav">
               <Sidebar />
             </Win>
-            <Win title="ステータス" label="status" className="w98-status">
+            <Win title="Status" label="status" className="w98-status">
               <StatusStrip />
             </Win>
           </div>
@@ -99,8 +99,8 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             <MenuBar />
             {/* the command line, dressed as the address bar */}
             <div className="w98-address">
-              <span className="w98-address-label" lang="ja" aria-hidden="true">
-                アドレス(D)
+              <span className="w98-address-label wd" aria-hidden="true">
+                Address
               </span>
               <div className="w98-address-field">
                 <Prompt />
@@ -117,7 +117,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
 
           {outline && (
             <div className="w98-outline">
-              <Win title="目次" label="on this page">
+              <Win title="Contents" label="on this page">
                 <ul className="tree-view">
                   {toc.map((item) => (
                     <li key={item.href}>
