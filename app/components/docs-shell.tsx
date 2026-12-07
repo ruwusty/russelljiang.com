@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CatCameo } from "./cat-cameo";
 import { CommandProvider, MenuBar, Prompt, StatusBar } from "./command-bar";
+import { Gif } from "./gif";
 import { Kaomoji } from "./kaomoji";
 import { RmTheater } from "./rm-theater";
 import { Sidebar } from "./sidebar";
@@ -92,6 +93,15 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             </Win>
             <Win title="Status" label="status" className="w98-status">
               <StatusStrip />
+            </Win>
+            {/* forever connecting. set dressing: desktop only, and silent to
+                screen readers apart from its name */}
+            <Win title="dialing progress" className="w98-dial">
+              <div className="w98-dial-body" aria-hidden="true">
+                <Gif name="dial-globe" width={56} height={56} alt="" animated />
+                <Gif name="dial-dots" width={34} height={8} alt="" animated />
+                <Gif name="found/computer" width={72} height={50} alt="" animated />
+              </div>
             </Win>
           </div>
 

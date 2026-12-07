@@ -629,3 +629,29 @@ input[type="checkbox"],
 .w98-welcome.wd {
   font-family: Wingdings, var(--font-ui);
 }
+
+/* ── the dialing progress window ────────────────────────────────────── */
+
+/* below lg the side windows fold around the main one; this one is only
+   decoration, so it stays home */
+.w98-dial {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .w98-dial {
+    display: block;
+  }
+}
+
+.w98-dial .window-body {
+  margin: 0;
+}
+
+.w98-dial-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px;
+  background: #008080;
+}

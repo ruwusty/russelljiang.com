@@ -54,7 +54,9 @@ changing anything visual or touching content.
   out of `opengraph-image.tsx`.
 - layout: `app/components/docs-shell.tsx`. a masthead (name + linkedin +
   email), then windows where the terminal panes used to be: the nav
-  ("exploring c:\site"), status, the main window (decorative menu bar, the
+  ("exploring c:\site"), status, a decorative "dialing progress" window (desktop only; a teal dialog
+  with a globe, crawling dots and a computer, after a picture russell sent),
+  the main window (decorative menu bar, the
   command line dressed as the address bar, then `.w98-doc`, a white sunken
   document capped at 720px), and a contents window at xl when the page's toc
   has 2+ entries. the nav + status column is sticky at lg; below lg the nav
