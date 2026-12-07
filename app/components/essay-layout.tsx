@@ -34,7 +34,7 @@ export function EssayLayout({
   date,
   byline = "russell jiang",
   crumb,
-  colophon = "a dialogue distillate: my thoughts, drafted with fable.",
+  colophon = "a dialogue distillate: my thoughts, drafted with claude.",
   children,
 }: EssayLayoutProps) {
   return (
