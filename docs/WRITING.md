@@ -65,7 +65,7 @@ export default function Page() {
 1. **the post list** — add to `posts` in `app/lib/posts.ts` (newest first):
    title (Title Case), description, date, tags (2–3 lowercase words), and
    `href: "/writing/my-essay"`. `published: "personal"` unless it ran elsewhere.
-   this one list feeds the writing index, the sitemap, and the prompt's
+   this one list feeds the writing index, and the prompt's
    `grep` — there is nothing to add to `app/writing/page.tsx` or
    `app/sitemap.ts` any more (moved 15 sep 2026; this step used to point at
    the index page, and the sitemap used to be a second hand-kept copy).

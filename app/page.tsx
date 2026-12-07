@@ -1,7 +1,11 @@
 import { DocsShell } from "./components/docs-shell";
 import { HomeEditor } from "./components/home-editor";
 import { readHomeContent } from "./lib/home-store";
+import type { Metadata } from "next";
 import { pickHeroLogo } from "./lib/fetch-logos";
+
+// the one page search engines may list; the root layout says noindex for the rest
+export const metadata: Metadata = { robots: { index: true, follow: true } };
 
 export const dynamic = "force-dynamic";
 

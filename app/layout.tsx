@@ -58,7 +58,10 @@ export const metadata: Metadata = {
     description:
       "Data Science student at UNSW Sydney. AmusA musician.",
   },
-  robots: { index: true, follow: true },
+  // the site is niche on purpose (russell, 8 dec 2026): only the home page
+  // is offered to search engines, and it opts back in in app/page.tsx.
+  // everything else travels by link.
+  robots: { index: false, follow: true },
 };
 
 export default function RootLayout({

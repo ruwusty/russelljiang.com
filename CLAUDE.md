@@ -160,6 +160,11 @@ changing anything visual or touching content.
 
 ## routes
 
+only `/` is indexable. the root layout sets `robots: noindex` for every page
+and `app/page.tsx` opts the home page back in; the sitemap lists the home
+page alone. russell wants the site niche: found by his name, the rest by
+link (8 dec 2026). a new page needs nothing to stay hidden.
+
 public: `/` `/writing` `/writing/vibe-coding-wont-save-you`
 `/writing/the-same-shape-everywhere` `/writing/the-boulder-and-the-ladder`
 `/writing/the-tutor-that-refuses-to-answer`
