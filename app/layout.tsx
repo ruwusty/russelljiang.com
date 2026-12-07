@@ -41,9 +41,8 @@ export const metadata: Metadata = {
     "machine learning",
   ],
   metadataBase: new URL("https://russelljiang.com"),
-  alternates: {
-    canonical: "https://russelljiang.com",
-  },
+  // no canonical here on purpose: set in the root layout it is inherited by
+  // every page, which told google each essay was a copy of the home page
   openGraph: {
     title: "russell jiang",
     description:
