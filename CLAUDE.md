@@ -54,15 +54,17 @@ changing anything visual or touching content.
   out of `opengraph-image.tsx`.
 - layout: `app/components/docs-shell.tsx`. a masthead (name + linkedin +
   email), then windows where the terminal panes used to be: the nav
-  ("exploring c:\site"), status, a decorative "dialing progress" window (desktop only; a teal dialog
-  with a globe, crawling dots and a computer, after a picture russell sent),
+  ("exploring c:\site"), status, a "gifs" window (desktop only; shows one gif from a small pool,
+  a different one each visit, click for another: `RandomGif` in `old-web.tsx`),
   the main window (decorative menu bar, the
   command line dressed as the address bar, then `.w98-doc`, a white sunken
   document capped at 720px), and a contents window at xl when the page's toc
   has 2+ entries. the nav + status column is sticky at lg; below lg the nav
   is one sideways-scrolling row above main and status drops below it. the
   `StatusBar` is the taskbar, pinned to the bottom of the viewport. title-bar
-  buttons are set dressing: `aria-hidden`, out of the tab order.
+  buttons are set dressing: `aria-hidden`, out of the tab order. every window
+  drags by its title bar and a double-click on the bar puts it back
+  (`DragWindows` in `old-web.tsx`; mouse and pen only, nothing remembered).
 - selection is the navy bar with white text (current nav row, hovered list
   rows via `.list-row`/`.list-head`). text buttons like [login] use
   `.tui-btn` and read as hyperlinks; a real `<button>` without that class
@@ -77,12 +79,21 @@ changing anything visual or touching content.
   is FIVE, plus the gifs: the spinning globe, the under-construction banner
   and the blinking guestbook badge on the home page (`public/gifs/`, drawn
   by `python scripts/draw-gifs.py`), and the found gifs in
-  `public/gifs/found/`: a welcome sign, two computers, a smiley, a walking
-  envelope and a cat, taken from the internet archive's geocities collection
-  (gifcities.org) at russell's request. their ownership is unknown; he
+  `public/gifs/found/`, taken from the internet archive's geocities
+  collection (gifcities.org) or supplied by russell. any gif dropped in that
+  folder joins the side column's gifs window automatically (the list is
+  built in `next.config.ts`). russell rejected the first five picks (two
+  computers, a smiley, an envelope, a cat): let him choose these, do not
+  pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. the petals went with the redesign. always respect
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the home
+  page's marquee and the sitewide cursor trail (stars falling off the
+  pointer; mouse only), both off under reduced motion. the hit counter on
+  the home page is real: `/api/hits` counts the site's own pageview blobs,
+  cached for an hour. the ideas come from retrostrap's widget list; russell
+  chose to take inspiration, not the library ("all those small things are
+  what give it that quirk"). the petals went with the redesign. always respect
   `prefers-reduced-motion`. adding one means adding it HERE. a first-visit
   boot intro was tried in oct 2026 and removed because russell found it
   wack; don't bring it back without asking.

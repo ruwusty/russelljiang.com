@@ -40,6 +40,12 @@ function signedOn(ts: string): string {
     .toLowerCase();
 }
 
+// seconds since 1970, the way a log would stamp it
+function unixTime(ts: string): string {
+  const ms = new Date(ts).getTime();
+  return Number.isNaN(ms) ? ts : String(Math.floor(ms / 1000));
+}
+
 export function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [name, setName] = useState("");
@@ -200,10 +206,17 @@ export function Guestbook() {
           entries.map((entry, i) => (
             <div key={entry.id} className="mt-4">
               <div className="hrule" />
-              <p className="mt-4 text-[16px] leading-[1.5]">
-                <span style={{ color: "var(--soft)" }}>no. {entries.length - i}</span>{" "}
-                <b style={{ color: nameColor(entry.name) }}>{entry.name}</b>{" "}
-                <span style={{ color: "var(--soft)" }}>wrote on {signedOn(entry.ts)}:</span>
+              <p className="mt-4 flex items-baseline gap-3 text-[16px] leading-[1.5]">
+                <span className="min-w-0">
+                  <b style={{ color: nameColor(entry.name) }}>{entry.name}</b>{" "}
+                  {/* unix time, because of course; hover for the date a person would read */}
+                  <span style={{ color: "var(--soft)" }}>
+                    wrote at{" "}
+                    <time dateTime={entry.ts} title={signedOn(entry.ts)}>
+                      {unixTime(entry.ts)}
+                    </time>
+                    :
+                  </span>
                 {password && (
                   <>
                     {" "}
@@ -216,6 +229,10 @@ export function Guestbook() {
                     </button>
                   </>
                 )}
+                </span>
+                <span className="ml-auto shrink-0" style={{ color: "var(--soft)" }}>
+                  #{entries.length - i}
+                </span>
               </p>
               <blockquote className="mt-1 ml-8 text-[16px] leading-[1.6]" style={{ color: "var(--ink)" }}>
                 {entry.message}

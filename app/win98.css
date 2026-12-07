@@ -160,8 +160,8 @@
 .w98-menubar {
   display: flex;
   flex-wrap: wrap;
-  margin: -4px 0 6px;
-  padding: 0 0 2px;
+  margin: -2px 0 6px;
+  padding: 0 0 5px;
   border-bottom: 1px solid #808080;
   box-shadow: 0 1px #fff;
   user-select: none;
@@ -171,20 +171,30 @@
   position: relative;
 }
 
+/* each menu title is a small raised 98 button; open, it stays pushed in */
 .w98-menu > summary {
   list-style: none;
-  padding: 2px 6px;
-  cursor: var(--cur-arrow);
+  margin-right: 3px;
+  padding: 2px 8px;
   white-space: nowrap;
+  background: silver;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+}
+
+.w98-menu[open] > summary {
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+}
+
+.w98-menu > summary:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
 }
 
 .w98-menu > summary::-webkit-details-marker {
   display: none;
 }
 
-/* an open or hovered menu title is the navy selection bar */
-.w98-menu[open] > summary,
-.w98-menu > summary:hover,
+/* a hovered menu item is the navy selection bar */
 .w98-menu-item:hover,
 .w98-menu-item:focus-visible {
   background: #000080;
@@ -511,11 +521,9 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 }
 
 .mines-face {
-  min-width: 32px;
-  width: 32px;
+  min-width: 52px;
   height: 28px;
-  padding: 0;
-  font: 700 13px/1 var(--font-mono);
+  padding: 0 8px;
 }
 
 .mines-grid {
@@ -528,10 +536,10 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 .mines-cell {
   all: unset;
   box-sizing: border-box;
-  width: 26px;
-  height: 26px;
+  width: var(--cell, 26px);
+  height: var(--cell, 26px);
   text-align: center;
-  font: 700 15px/26px var(--font-mono);
+  font: 700 15px / var(--cell, 26px) var(--font-mono);
   background: silver;
   cursor: var(--cur-arrow);
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
@@ -630,28 +638,121 @@ input[type="checkbox"],
   font-family: Wingdings, var(--font-ui);
 }
 
-/* ── the dialing progress window ────────────────────────────────────── */
+/* ── the gifs window ────────────────────────────────────────────────── */
 
 /* below lg the side windows fold around the main one; this one is only
    decoration, so it stays home */
-.w98-dial {
+.w98-gifs {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .w98-dial {
+  .w98-gifs {
     display: block;
   }
 }
 
-.w98-dial .window-body {
-  margin: 0;
-}
-
-.w98-dial-body {
+/* a fixed stage, so the window does not jump as the gifs change size */
+.w98-gifs-stage {
+  all: unset;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px 10px;
-  background: #008080;
+  justify-content: center;
+  width: 100%;
+  height: 150px;
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+}
+
+.w98-gifs-stage:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+/* ── old-web furniture (app/components/old-web.tsx) ─────────────────── */
+
+.hit-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* an odometer: one black cell per digit */
+.hit-digits {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  background: #808080;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a;
+}
+
+.hit-digits span {
+  width: 13px;
+  background: #000;
+  color: #00ff00;
+  font: 700 16px/20px var(--font-mono);
+  text-align: center;
+}
+
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  background: #000080;
+  color: #fff;
+  font: 14px/24px var(--font-serif);
+}
+
+.marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 22s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.trail-star {
+  position: fixed;
+  z-index: 200;
+  pointer-events: none;
+  font: 12px/1 var(--font-mono);
+  animation: trail-fall 0.6s steps(6) forwards;
+}
+
+@keyframes trail-fall {
+  to {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    white-space: normal;
+    padding: 0 8px;
+  }
+  .marquee span {
+    padding-left: 0;
+    animation: none;
+  }
+}
+
+/* the home page's picture: the same random gif as the gifs window, without
+   the sunken stage. a fixed box, so the heading beside it never jumps */
+.hero-gif {
+  all: unset;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 140px;
+}
+
+.hero-gif:focus-visible {
+  outline: 1px dotted #000;
 }

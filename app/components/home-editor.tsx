@@ -6,6 +6,7 @@ import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import type { HomeContent } from "../lib/home-content";
 import { Gif } from "./gif";
+import { HitCounter, Marquee, RandomGif } from "./old-web";
 import { SWATCHES } from "./fetch-output";
 
 type Section = "bio" | "background" | "interests";
@@ -25,6 +26,11 @@ const SECTION_HINT: Record<Section, string> = {
 };
 
 // neofetch ends on the terminal's colour row; this one ends on the palette
+
+// when this build was made, in sydney's date
+const LAST_UPDATED = new Date(process.env.BUILD_DATE ?? Date.now())
+  .toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney" })
+  .toLowerCase();
 
 export function HomeEditor({
   initial,
@@ -145,12 +151,19 @@ export function HomeEditor({
 
   return (
     <>
-      {/* the globe left, who-am-i right. the ascii logos live on in `fastfetch` */}
+      <div className="mb-8">
+        <Marquee>
+          welcome to russell&apos;s homepage · sign the guestbook · try the paint program · minesweeper is free ·
+          this page is best viewed with your eyes
+        </Marquee>
+      </div>
+
+      {/* a gif from the pool left (a different one each visit), who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
         id="introduction"
         className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10"
       >
-        <Gif name="globe" width={120} height={120} alt="a spinning globe" animated />
+        <RandomGif className="hero-gif" />
         <div className="min-w-0 flex-1">
           {heading}
           <div
@@ -209,18 +222,6 @@ export function HomeEditor({
         <Link href="/guestbook">sign the guestbook</Link>.
       </p>
 
-      {/* found gifs, from the internet archive's geocities collection (see
-          public/gifs/found/README.txt). the envelope is the email link. */}
-      <p className="mt-6 mb-0 flex flex-wrap items-end gap-x-6 gap-y-3">
-        <Gif name="found/computer" width={120} height={83} alt="a computer" animated />
-        <Gif name="found/smiley" width={120} height={120} alt="a bouncing smiley" animated />
-        <Gif name="found/computer-face" width={125} height={125} alt="a computer with a face, typing" animated />
-        <a href="mailto:russelljiang@pm.me" className="tui-item">
-          <Gif name="found/email" width={90} height={60} alt="email me" animated />
-        </a>
-        <Gif name="found/cat" width={126} height={141} alt="a fluffy white cat pawing at the screen" animated />
-      </p>
-
       <p className="mt-8 mb-0">
         <Gif name="under-construction" width={176} height={34} alt="under construction" animated />
       </p>
@@ -261,6 +262,12 @@ export function HomeEditor({
         <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
         <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
         <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
+      </p>
+
+      {/* a real count (the site's own pageviews) and a real date (the last deploy) */}
+      <p className="mt-6 mb-0 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] lowercase" style={{ color: "var(--soft)" }}>
+        <HitCounter />
+        <span>last updated: {LAST_UPDATED}</span>
       </p>
     </>
   );

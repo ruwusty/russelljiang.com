@@ -164,23 +164,6 @@ def globe(turn, size=120, tilt=math.radians(18), bg=WHITE):
 FRAMES = 24
 save("globe", [globe(360 * i / FRAMES) for i in range(FRAMES)], 110)
 
-# ── the dial-up window (the "dialing progress" pane in the side column) ─
-# a small globe on the dialog's teal, and the dots that crawl from it to
-# the computer while the modem thinks about it.
-save("dial-globe", [globe(360 * i / FRAMES, size=56, bg=TEAL) for i in range(FRAMES)], 110)
-
-
-def dots(lit):
-    img = Image.new("RGB", (34, 8), TEAL)
-    d = ImageDraw.Draw(img)
-    for i in range(3):
-        if i < lit:
-            d.rectangle([i * 12 + 2, 2, i * 12 + 7, 5], fill=(0, 255, 255))
-            d.rectangle([i * 12 + 2, 2, i * 12 + 7, 2], fill=WHITE)
-    return img
-
-
-save("dial-dots", [dots(n) for n in (0, 1, 2, 3, 3)], 380)
 
 
 # ── cursors ─────────────────────────────────────────────────────────────

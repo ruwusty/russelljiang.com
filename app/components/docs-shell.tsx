@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { CatCameo } from "./cat-cameo";
 import { CommandProvider, MenuBar, Prompt, StatusBar } from "./command-bar";
-import { Gif } from "./gif";
 import { Kaomoji } from "./kaomoji";
+import { CursorTrail, DragWindows, RandomGif } from "./old-web";
 import { RmTheater } from "./rm-theater";
 import { Sidebar } from "./sidebar";
 import { StatusStrip } from "./status-strip";
@@ -73,7 +73,9 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
               russell jiang
             </Link>
             <span className="w98-welcome wd" aria-hidden="true">
-              welcome
+              {/* capitals on purpose: wingdings' lowercase is mostly look-alike
+                  circles and squares, its capitals are hands, flags and faces */}
+              WELCOME
             </span>
             <Kaomoji slot="title" fallback="(´。• ᵕ •。`)" className="w98-kaomoji" />
 
@@ -94,14 +96,9 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             <Win title="Status" label="status" className="w98-status">
               <StatusStrip />
             </Win>
-            {/* forever connecting. set dressing: desktop only, and silent to
-                screen readers apart from its name */}
-            <Win title="dialing progress" className="w98-dial">
-              <div className="w98-dial-body" aria-hidden="true">
-                <Gif name="dial-globe" width={56} height={56} alt="" animated />
-                <Gif name="dial-dots" width={34} height={8} alt="" animated />
-                <Gif name="found/computer" width={72} height={50} alt="" animated />
-              </div>
+            {/* a different gif every visit; click for another. desktop only */}
+            <Win title="gifs" className="w98-gifs">
+              <RandomGif />
             </Win>
           </div>
 
@@ -143,6 +140,8 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
         </div>
 
         <StatusBar crumb={crumb} commit={COMMIT} />
+        <CursorTrail />
+        <DragWindows />
       </div>
     </CommandProvider>
   );

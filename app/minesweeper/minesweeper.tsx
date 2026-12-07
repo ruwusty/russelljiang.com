@@ -116,11 +116,12 @@ export function Minesweeper() {
   };
 
   const left = lv.mines - cells.filter((c) => c.flag).length;
-  const face = state === "won" ? "B)" : state === "lost" ? ":(" : ":)";
+  // the button the smiley used to be: it says what pressing it gets you
+  const face = state === "won" ? "again" : state === "lost" ? "retry" : "new";
   const pad = (n: number) => String(Math.max(0, n)).padStart(3, "0");
 
   return (
-    // the expert board is wider than the page: it scrolls inside this box
+    // on a narrow screen a board can be wider than the page: it scrolls inside this box
     <div className="mines-scroll">
       <div className="window mines">
         <div className="title-bar">
@@ -154,7 +155,8 @@ export function Minesweeper() {
             className="mines-grid"
             role="grid"
             aria-label="minefield"
-            style={{ gridTemplateColumns: `repeat(${lv.w}, 26px)` }}
+            // expert is 30 across: smaller cells so the whole window fits the page
+            style={{ "--cell": lv.w > 16 ? "22px" : "26px", gridTemplateColumns: `repeat(${lv.w}, var(--cell))` } as React.CSSProperties}
             onContextMenu={(e) => e.preventDefault()}
           >
             {cells.map((c, i) => (
