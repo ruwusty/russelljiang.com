@@ -230,9 +230,10 @@ export function Guestbook() {
                 <p className="sticky-by">
                   <b style={{ color: "#000" }}>{entry.name}</b>
                   <br />
-                  {/* unix time, because of course; hover for the date a person would read */}
-                  <time dateTime={entry.ts} title={signedOn(entry.ts)}>
-                    {unixTime(entry.ts)}
+                  {/* the date a person would read; the unix time it used to show
+                      read as a mystery number, so it moved to the hover */}
+                  <time dateTime={entry.ts} title={`unix time ${unixTime(entry.ts)}`}>
+                    {signedOn(entry.ts)}
                   </time>
                   {password && (
                     <>
