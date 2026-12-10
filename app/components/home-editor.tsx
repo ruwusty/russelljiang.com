@@ -316,8 +316,12 @@ export function HomeEditor({
         <Link href="/404" className="tui-item">
           <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
         </Link>
-        {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py.
-            same pile as the badges, centred: as two left-aligned rows they read as a grid that didn't line up */}
+      </p>
+
+      {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py.
+          their own row under the badges, both centred: left-aligned, the two rows
+          read as a grid that didn't line up, and mixed they wrapped mid-set */}
+      <p className="mt-3 mb-0 flex flex-wrap items-center justify-center gap-2">
         {BLINKIES.map(([name, alt]) => (
           <Gif key={name} name={name} width={150} height={20} alt={alt} animated />
         ))}
