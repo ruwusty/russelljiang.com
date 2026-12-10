@@ -32,6 +32,12 @@ changing anything visual or touching content.
   before: guestbook name palette, library spines, discord song colours, the
   amp's slot leds, and the bonsai's sakura pinks (`SAKURA` in
   `app/bonsai/bonsai.tsx`; russell asked for a pink tree).
+- the guestbook's entries are sticky notes (`.sticky` in `win98.css`): four
+  paper colours and a fixed tilt, both picked from the entry's id, set in
+  comic sans, the one place a fourth font is allowed. the home page has a
+  `now.txt` notepad window: the `now` field of the home blob, edited on the
+  site while logged in, hidden from visitors while it is empty. never write
+  its text for him.
 - there is NO dark mode. windows 98 did not have one. `next-themes`, the
   toggle and the `theme` command's behaviour are gone (the command stays as
   a one-line joke). do not add a dark theme without asking.

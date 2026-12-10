@@ -46,6 +46,23 @@ function unixTime(ts: string): string {
   return Number.isNaN(ms) ? ts : String(Math.floor(ms / 1000));
 }
 
+// each note keeps its own paper, size, tilt and nudge, all picked from its id
+// so the board looks thrown together but never reshuffles between visits.
+// nothing here moves. (russell: "can u make it less grid based")
+const PAPER = ["#fff7a0", "#ffd9e6", "#d4ecff", "#dcf5c8"];
+function noteStyle(id: string): React.CSSProperties {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const pick = (shift: number, n: number) => (h >>> shift) % n;
+  return {
+    background: PAPER[pick(0, PAPER.length)],
+    width: 140 + pick(3, 6) * 10,
+    marginTop: pick(7, 5) * 9,
+    marginLeft: pick(11, 4) * 5 - 14,
+    transform: `rotate(${pick(15, 13) - 6}deg)`,
+  };
+}
+
 export function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [name, setName] = useState("");
@@ -183,7 +200,7 @@ export function Guestbook() {
         </fieldset>
       </form>
 
-      {/* entries: name, date, message, a rule between each */}
+      {/* entries: sticky notes on a board, newest first */}
       <div id="entries" className="mt-12">
         <h2 className="text-[19px] lowercase" style={{ color: "var(--ink)" }}>
           what people wrote
@@ -203,42 +220,36 @@ export function Guestbook() {
           // newest first, so the oldest entry is no. 1. the number is the
           // entry's place in the list, not stored: removing one renumbers
           // the ones after it.
-          entries.map((entry, i) => (
-            <div key={entry.id} className="mt-4">
-              <div className="hrule" />
-              <p className="mt-4 flex items-baseline gap-3 text-[16px] leading-[1.5]">
-                <span className="min-w-0">
-                  <b style={{ color: nameColor(entry.name) }}>{entry.name}</b>{" "}
+          <ul className="stickies">
+            {entries.map((entry, i) => (
+              <li key={entry.id} className="sticky" style={noteStyle(entry.id)}>
+                {/* the pin is the signer's colour from the name palette */}
+                <span className="sticky-pin" style={{ background: nameColor(entry.name) }} aria-hidden="true" />
+                <span className="sticky-no">#{entries.length - i}</span>
+                <p className="sticky-msg">{entry.message}</p>
+                <p className="sticky-by">
+                  <b style={{ color: "#000" }}>{entry.name}</b>
+                  <br />
                   {/* unix time, because of course; hover for the date a person would read */}
-                  <span style={{ color: "var(--soft)" }}>
-                    wrote at{" "}
-                    <time dateTime={entry.ts} title={signedOn(entry.ts)}>
-                      {unixTime(entry.ts)}
-                    </time>
-                    :
-                  </span>
-                {password && (
-                  <>
-                    {" "}
-                    <button
-                      onClick={() => remove(entry.id)}
-                      className="tui-btn text-[14px]"
-                      aria-label={`remove entry by ${entry.name}`}
-                    >
-                      [remove]
-                    </button>
-                  </>
-                )}
-                </span>
-                <span className="ml-auto shrink-0" style={{ color: "var(--soft)" }}>
-                  #{entries.length - i}
-                </span>
-              </p>
-              <blockquote className="mt-1 ml-8 text-[16px] leading-[1.6]" style={{ color: "var(--ink)" }}>
-                {entry.message}
-              </blockquote>
-            </div>
-          ))
+                  <time dateTime={entry.ts} title={signedOn(entry.ts)}>
+                    {unixTime(entry.ts)}
+                  </time>
+                  {password && (
+                    <>
+                      {" "}
+                      <button
+                        onClick={() => remove(entry.id)}
+                        className="tui-btn"
+                        aria-label={`remove entry by ${entry.name}`}
+                      >
+                        [remove]
+                      </button>
+                    </>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </>

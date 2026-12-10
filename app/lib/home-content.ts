@@ -7,6 +7,10 @@ export interface HomeContent {
   bio: string;
   background: BackgroundRow[];
   interests: string[];
+  /** now.txt: what russell is up to this week. absent until he writes one */
+  now?: string;
+  /** iso time now.txt was last saved */
+  nowDate?: string;
 }
 
 export const DEFAULT_HOME: HomeContent = {
@@ -32,6 +36,8 @@ export const DEFAULT_HOME: HomeContent = {
     "a properly constructed bowl of pho",
   ],
 };
+
+export const NOW_MAX = 800;
 
 export function isValidHomeContent(value: unknown): value is HomeContent {
   if (typeof value !== "object" || value === null) return false;
@@ -61,6 +67,10 @@ export function isValidHomeContent(value: unknown): value is HomeContent {
       (item) => typeof item === "string" && item.length > 0 && item.length <= 200
     )
   ) {
+    return false;
+  }
+  if (o.now !== undefined && (typeof o.now !== "string" || o.now.length > NOW_MAX)) return false;
+  if (o.nowDate !== undefined && (typeof o.nowDate !== "string" || Number.isNaN(Date.parse(o.nowDate)))) {
     return false;
   }
   return true;

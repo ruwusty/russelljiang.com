@@ -4,14 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
-import type { HomeContent } from "../lib/home-content";
+import { NOW_MAX, type HomeContent } from "../lib/home-content";
 import { Gif } from "./gif";
 import { HitCounter, Marquee } from "./old-web";
 import { type LogoName } from "../lib/fetch-logos";
 import { FetchArt } from "./fetch-art";
 import { SWATCHES } from "./fetch-output";
 
-type Section = "bio" | "background" | "interests";
+type Section = "bio" | "background" | "interests" | "now";
 type SaveState = "idle" | "saving" | "error";
 
 const textareaStyle = {
@@ -25,6 +25,7 @@ const SECTION_HINT: Record<Section, string> = {
   bio: "plain text",
   background: "one row per line, as label: value",
   interests: "one interest per line",
+  now: "plain text, line breaks kept. save it empty to take the window down",
 };
 
 // neofetch ends on the terminal's colour row; this one ends on the palette
@@ -56,7 +57,9 @@ export function HomeEditor({
         ? content.bio
         : section === "background"
           ? content.background.map((r) => `${r.label}: ${r.value}`).join("\n")
-          : content.interests.join("\n")
+          : section === "now"
+            ? (content.now ?? "")
+            : content.interests.join("\n")
     );
     setSaveState("idle");
     setEditing(section);
@@ -70,6 +73,11 @@ export function HomeEditor({
       const bio = draft.trim();
       if (!bio) return;
       next = { ...content, bio };
+    } else if (editing === "now") {
+      // empty is allowed here: it removes the file, and the window with it
+      const now = draft.trim().slice(0, NOW_MAX);
+      const { now: _now, nowDate: _nowDate, ...rest } = content;
+      next = now ? { ...rest, now, nowDate: new Date().toISOString() } : rest;
     } else if (editing === "background") {
       const background = draft
         .split("\n")
@@ -226,6 +234,36 @@ export function HomeEditor({
         (try typing <code>help</code>), and there is a cat in here somewhere. before you go, please{" "}
         <Link href="/guestbook">sign the guestbook</Link>.
       </p>
+
+      {/* now.txt: what i'm up to, in notepad. shown once there is something
+          to show; logged in, the empty window is there to write the first one */}
+      {(content.now || password) && (
+        <div className="window notepad mt-8" aria-label="now.txt">
+          <div className="title-bar">
+            <div className="title-bar-text">now.txt - notepad</div>
+          </div>
+          <div className="window-body">
+            {editing === "now" ? (
+              editor("now", 8)
+            ) : (
+              <>
+                <pre className="notepad-text">{content.now || "(empty. nothing is happening.)"}</pre>
+                {editButton("now")}
+              </>
+            )}
+          </div>
+          {content.nowDate && (
+            <div className="status-bar">
+              <p className="status-bar-field">
+                saved{" "}
+                {new Date(content.nowDate)
+                  .toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney" })
+                  .toLowerCase()}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       <p className="mt-8 mb-0">
         <Gif name="under-construction" width={176} height={34} alt="under construction" animated />
