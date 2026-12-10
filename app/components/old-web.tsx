@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// the small furniture of a 1998 homepage: a hit counter, a marquee, a cursor
+// the small furniture of a 1998 homepage: a hit counter, a cursor
 // trail. each is a few lines on purpose. the ideas are borrowed from
 // retrostrap's widget list; the code is this site's own.
 
@@ -27,15 +27,6 @@ export function HitCounter() {
       </span>
       <span aria-hidden="true"> hits</span>
     </span>
-  );
-}
-
-/** text that scrolls sideways, forever. stands still under reduced motion. */
-export function Marquee({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="marquee">
-      <span>{children}</span>
-    </div>
   );
 }
 

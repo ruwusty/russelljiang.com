@@ -22,6 +22,8 @@ interface DocsShellProps {
 // locally it is simply absent.
 const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 
+const PAGE_ICONS = ["overview", "writing", "digest", "library", "projects", "guestbook", "vim", "bonsai", "games", "paint", "minesweeper"];
+
 // a windows 98 window (98.css). the three title-bar buttons are set dressing:
 // hidden from assistive tech and out of the tab order, so nobody is
 // offered a close button that closes nothing. `label` is the english name a
@@ -29,11 +31,14 @@ const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 function Win({
   title,
   label,
+  icon,
   className = "",
   children,
 }: {
   title: string;
   label?: string;
+  /** a page icon from public/icons, shown at the left of the title bar */
+  icon?: string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -41,6 +46,8 @@ function Win({
     <section className={`window ${className}`} aria-label={label ?? title}>
       <div className="title-bar">
         <div className={`title-bar-text ${label ? "wd" : ""}`} aria-hidden={label ? "true" : undefined}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {icon && <img src={`/icons/${icon}.png`} width={16} height={16} alt="" className="title-icon" />}
           {title}
         </div>
         <div className="title-bar-controls" aria-hidden="true">
@@ -58,6 +65,10 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
   // a one-entry outline is a label, not a map; give main the room instead
   const outline = toc.length > 1;
   const path = `c:\\personal\\${crumb.replace(/\//g, "\\")}`;
+  // the page's own icon (public/icons, drawn by scripts/draw-gifs.py); pages
+  // outside the nav get the folder
+  const section = crumb.split("/")[0];
+  const icon = PAGE_ICONS.includes(section) ? section : "projects";
 
   return (
     <CommandProvider>
@@ -104,7 +115,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             </Win>
           </div>
 
-          <Win title={`${path} - russell explorer`} className="w98-main">
+          <Win title={`${path} - russell explorer`} icon={icon} className="w98-main">
             <MenuBar />
             {/* the command line, dressed as the address bar */}
             <div className="w98-address">

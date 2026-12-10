@@ -94,9 +94,12 @@ changing anything visual or touching content.
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the home
-  page's marquee and the sitewide cursor trail (stars falling off the
-  pointer; mouse only), both off under reduced motion. the hit counter on
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (stars falling off the
+  pointer; mouse only), off under reduced motion. the home page's marquee
+  was removed on 10 dec 2026 at russell's request. every page has a 16x16
+  pixel icon in `public/icons/`, drawn by the same script and named after
+  its nav label; it shows in the nav row and in the main window's title bar.
+  a new page needs one. the hit counter on
   the home page is real: `/api/hits` counts the site's own pageview blobs,
   cached for an hour. the ideas come from retrostrap's widget list; russell
   chose to take inspiration, not the library ("all those small things are

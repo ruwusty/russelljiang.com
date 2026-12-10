@@ -129,7 +129,7 @@ export function Sidebar() {
             <li key={item.label} className={item.group ? "lg:!mt-3" : undefined}>
               <LinkTag
                 href={item.href}
-                className="tui-item nav-row flex items-baseline gap-3 py-1 lg:py-0"
+                className="tui-item nav-row flex items-center gap-2 py-1 lg:py-0"
                 data-selected={selectedHere ? "true" : "false"}
                 aria-current={active ? "page" : undefined}
                 {...(item.external && !item.href.startsWith("mailto:")
@@ -146,6 +146,9 @@ export function Sidebar() {
                 </span>
                 <span className="marker hidden lg:inline" aria-hidden="true">▸</span>
                 <span className="marker-hover" aria-hidden="true">▹</span>
+                {/* 16x16, drawn by scripts/draw-gifs.py and named after the label */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/icons/${item.label}.png`} width={16} height={16} alt="" className="nav-icon" />
                 <span
                   className="tui-label"
                   style={{ color: active ? "var(--ink)" : "var(--soft)" }}

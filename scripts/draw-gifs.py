@@ -448,3 +448,150 @@ def cursor(name, rows):
 
 cursor("arrow", ARROW)
 cursor("hand", HAND)
+
+
+# ── page icons ──────────────────────────────────────────────────────────
+# 16x16, one per page: the small icons of a 98 file list, in the badges'
+# style (flat colour, black outline). they sit in the nav rows and in the
+# main window's title bar. the outline is added afterwards, round whatever
+# was painted. a new page needs one here, named after its nav label.
+ICONS = Path(__file__).resolve().parent.parent / "public" / "icons"
+ICONS.mkdir(parents=True, exist_ok=True)
+RED, CREAM, BROWN, SKY, GREEN = (210, 50, 50), (255, 240, 200), (140, 85, 45), (60, 110, 220), (0, 150, 70)
+GOLD, PALE, LIME, HOT = (255, 210, 70), (245, 245, 235), (0, 255, 0), (255, 160, 200)
+
+
+def icon(name, paint, outline=True):
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    def r(x0, y0, x1, y1, c):
+        d.rectangle([x0, y0, x1, y1], fill=c)
+
+    def p(c, *pts):
+        for pt in pts:
+            d.point(pt, fill=c)
+
+    paint(r, p, d)
+    if outline:
+        src = img.copy().load()
+        for y in range(16):
+            for x in range(16):
+                if src[x, y][3] == 0 and any(
+                    0 <= x + dx < 16 and 0 <= y + dy < 16 and src[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                ):
+                    img.putpixel((x, y), BLACK + (255,))
+    img.save(ICONS / f"{name}.png")
+    print("icon", name)
+
+
+def overview(r, p, d):  # a house: it is the home page
+    for i in range(6):
+        r(7 - i, 2 + i, 8 + i, 2 + i, RED)
+    r(3, 8, 12, 13, CREAM)
+    r(7, 10, 8, 13, BROWN)
+    r(4, 9, 5, 10, SKY)
+    r(10, 9, 11, 10, SKY)
+
+
+def writing(r, p, d):  # a page and a pencil
+    r(2, 1, 10, 13, WHITE)
+    for y in (4, 6, 8, 10):
+        r(4, y, 8, y, GREY)
+    for i in range(6):
+        p(YELLOW, (8 + i, 12 - i), (9 + i, 12 - i))
+    p(PINK, (13, 6), (14, 6), (14, 7))
+    p(BROWN, (7, 13))
+
+
+def digest(r, p, d):  # a newspaper
+    r(2, 3, 13, 12, PALE)
+    r(3, 4, 12, 5, (60, 60, 60))
+    r(3, 7, 6, 10, SKY)
+    for y in (7, 9):
+        r(8, y, 12, y, GREY)
+    r(3, 12, 12, 12, PALE)
+    r(8, 11, 12, 11, GREY)
+
+
+def library(r, p, d):  # three spines
+    r(2, 2, 5, 13, RED)
+    r(6, 4, 9, 13, SKY)
+    r(10, 3, 13, 13, GREEN)
+    r(2, 5, 5, 5, WHITE)
+    r(6, 7, 9, 7, WHITE)
+    r(10, 6, 13, 6, WHITE)
+    r(5, 2, 5, 13, (150, 30, 30))
+    r(9, 4, 9, 13, (40, 70, 160))
+
+
+def projects(r, p, d):  # a folder
+    r(2, 3, 6, 4, (225, 170, 40))
+    r(2, 5, 13, 12, GOLD)
+    r(3, 6, 12, 6, (255, 240, 170))
+    r(2, 12, 13, 12, (225, 170, 40))
+
+
+def guestbook(r, p, d):  # the open book from its badge
+    sprite(d, 0, 3, BOOK, ICON_PAL)
+
+
+def vim(r, p, d):  # a terminal
+    r(1, 2, 14, 13, SILVER)
+    r(1, 2, 14, 3, NAVY)
+    r(2, 5, 13, 12, BLACK)
+    p(LIME, (4, 7), (5, 8), (4, 9), (7, 10), (8, 10), (9, 10))
+
+
+def bonsai(r, p, d):  # the pink tree
+    r(4, 2, 11, 6, HOT)
+    r(3, 3, 12, 5, HOT)
+    p((255, 215, 232), (5, 3), (9, 4), (7, 2), (11, 4))
+    r(7, 7, 8, 10, BROWN)
+    r(5, 11, 10, 13, (190, 110, 60))
+
+
+def games(r, p, d):  # a gamepad
+    grey = (95, 95, 115)
+    r(2, 5, 13, 11, grey)
+    r(1, 6, 14, 10, grey)
+    p(WHITE, (4, 8), (5, 8), (6, 8), (5, 7), (5, 9))
+    p((255, 80, 80), (11, 7), (12, 7))
+    p((80, 200, 255), (9, 9), (10, 9))
+
+
+def paint(r, p, d):  # a brush, loaded
+    for i in range(6):
+        p(BROWN, (11 - i, 2 + i), (12 - i, 2 + i))
+    p(SILVER, (5, 8), (6, 8), (5, 7))
+    r(3, 9, 5, 11, (220, 40, 120))
+    p((220, 40, 120), (2, 12), (3, 12), (2, 11))
+
+
+def minesweeper(r, p, d):  # a mine
+    r(1, 1, 14, 14, SILVER)
+    r(1, 1, 14, 1, WHITE)
+    r(1, 1, 1, 14, WHITE)
+    d.ellipse([5, 5, 10, 10], fill=BLACK)
+    r(7, 3, 8, 12, BLACK)
+    r(3, 7, 12, 8, BLACK)
+    p(BLACK, (5, 5), (10, 5), (5, 10), (10, 10))
+    p(WHITE, (6, 6), (7, 6), (6, 7))
+
+
+def linkedin(r, p, d):
+    r(2, 2, 13, 13, (10, 102, 194))
+    p(WHITE, (5, 5), (8, 7), (9, 7))
+    r(5, 7, 5, 11, WHITE)
+    r(7, 7, 7, 11, WHITE)
+    r(10, 8, 10, 11, WHITE)
+
+
+def email(r, p, d):  # an envelope
+    r(2, 4, 13, 11, WHITE)
+    p(GREY, (3, 5), (4, 6), (5, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 7), (11, 6), (12, 5))
+
+
+for paint_fn in (overview, writing, digest, library, projects, vim, bonsai, games, paint, minesweeper, linkedin, email):
+    icon(paint_fn.__name__, paint_fn)
+icon("guestbook", guestbook, outline=False)

@@ -707,26 +707,6 @@ input[type="checkbox"],
   text-align: center;
 }
 
-.marquee {
-  overflow: hidden;
-  white-space: nowrap;
-  background: #000080;
-  color: #fff;
-  font: 14px/24px var(--font-serif);
-}
-
-.marquee span {
-  display: inline-block;
-  padding-left: 100%;
-  animation: marquee 22s linear infinite;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
 .trail-star {
   position: fixed;
   z-index: 200;
@@ -739,17 +719,6 @@ input[type="checkbox"],
   to {
     transform: translateY(16px);
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    white-space: normal;
-    padding: 0 8px;
-  }
-  .marquee span {
-    padding-left: 0;
-    animation: none;
   }
 }
 
@@ -839,4 +808,41 @@ input[type="checkbox"],
   line-height: 1.4;
   color: #404040;
   overflow-wrap: anywhere;
+}
+
+/* ── page icons ──────────────────────────────────────────────────────── */
+
+/* 16x16 pngs at their own size: never smoothed, never squeezed by flex */
+.nav-icon,
+.title-icon {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.title-icon {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: -4px;
+}
+
+/* ── sharp chrome text at 125% and 150% display scaling ──────────────── */
+
+/* 98.css's pixel font is drawn on an 11px grid: sharp at 100% and 200%, but
+   at windows' 125%/150% scaling its pixels land between screen pixels and
+   every other row smears (russell saw it, 10 dec 2026). on those screens the
+   same family name points at tahoma instead, the hinted font windows 2000
+   used for exactly this chrome. */
+@media (min-resolution: 1.01dppx) and (max-resolution: 1.99dppx) {
+  @font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: local("Tahoma"), local("Segoe UI"), local("Arial");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Pixelated MS Sans Serif";
+    src: local("Tahoma Bold"), local("Segoe UI Bold"), local("Arial Bold");
+    font-weight: 700;
+    font-style: normal;
+  }
 }

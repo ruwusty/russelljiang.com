@@ -6,7 +6,7 @@ import { Kaomoji } from "./kaomoji";
 import { useSiteAuth } from "./site-auth";
 import { NOW_MAX, type HomeContent } from "../lib/home-content";
 import { Gif } from "./gif";
-import { HitCounter, Marquee } from "./old-web";
+import { HitCounter } from "./old-web";
 import { type LogoName } from "../lib/fetch-logos";
 import { FetchArt } from "./fetch-art";
 import { SWATCHES } from "./fetch-output";
@@ -184,13 +184,6 @@ export function HomeEditor({
           <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
         </Link>
       </p>
-
-      <div className="mb-8">
-        <Marquee>
-          welcome to russell&apos;s homepage · sign the guestbook · say hi to the cat · minesweeper is free ·
-          this page is best viewed with your eyes
-        </Marquee>
-      </div>
 
       {/* an ascii drawing left (one of HERO_LOGOS, a different one each visit), who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
