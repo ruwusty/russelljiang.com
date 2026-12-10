@@ -2,52 +2,71 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// 30x19 pixel cat, facing right, drawn like the badge cat on the home page:
+// 45x28 pixel cat, facing right, drawn like the badge cat on the home page:
 // black outline, orange fur. k = outline, o = fur, d = stripes, w = pale
-// belly, muzzle and feet, p = nose and ears. small pixels but not many of
-// them (russell: "more smaller pixels", "i dont want it to be too high quality").
+// belly, muzzle and feet, p = nose and ears, e = the glint in each eye.
+// third size tried: 18 wide was too blocky, 30 still was (russell: "smaller
+// individual pixels", but "i dont want it to be too high quality").
 export const FRAME_A = [
-  "..............................",
-  "...................kk.....kk..",
-  "..................kook...kook.",
-  "...kkk............kopokkkopok.",
-  "..koddk...........koooodoook..",
-  ".kookdk..........kooooodooook.",
-  ".kookk...........kooooooooook.",
-  ".kddk............koookoookook.",
-  ".kook..kkkkkkkkkkkoookoookook.",
-  ".kddkkkoodoodoodoooooowpwoook.",
-  ".kooooooodoodoodoooooowkwoook.",
-  ".kooooooooooooooookooooooook..",
-  "..kkkkooooooooooooooookkkkk...",
-  ".....kooooooooooooooook.......",
-  "......koowwwwwwwwwooook.......",
-  "......kookookkkkkookook.......",
-  "......kookook...kookook.......",
-  "......kwwkwwk...kwwkwwk.......",
-  ".......kk.kk.....kk.kk........",
+  ".............................................",
+  ".............................k..........k....",
+  "............................kok........kok...",
+  "......kkkkk.................kook......kook...",
+  ".....koodddk................koook....koook...",
+  "....kooodddk................kopookkkkoopok...",
+  "....kooodddk...............kooodooddoodpook..",
+  "...koookkkk................kooodooddoodoook..",
+  "...kook....................kooooooddooooook..",
+  "..koook...................koooooooooooooook..",
+  "..koook...................koooekoooooekoook..",
+  "..kddddk..................koookkoooookkoook..",
+  "...kook....kkkkkkkkkkkkkkkkoookkoooookkoook..",
+  "...koook..koooddooddooddooooooooowwwwoooook..",
+  "...kddddkkooooddooddooddoooooooowwppwwooook..",
+  "...kooookoooooddooddooddooooooowwwwwwwwoook..",
+  "....koooooooooddooddooddoooooooowwkkwwoook...",
+  ".....kkkooooooooooooooooooooooooowwwwooook...",
+  ".......koooooooooooooooooooooooooooooookk....",
+  ".......kooooooooooooooooooooooooookkkkk......",
+  "........kooooowwwwwwwwwwwwoooooook...........",
+  ".........kooowwwwwwwwwwwwwwooooook...........",
+  "..........kooowwwwwwwwwwwwoooooook...........",
+  "..........koookoookkkkkkkkoookoook...........",
+  "..........koookoook......koookoook...........",
+  "..........koookoook......koookoook...........",
+  "..........kwwwkwwwk......kwwwkwwwk...........",
+  "...........kkk.kkk........kkk.kkk............",
 ];
 
 export const FRAME_B = [
-  "..............................",
-  "...................kk.....kk..",
-  "..................kook...kook.",
-  "...kkk............kopokkkopok.",
-  "..koddk...........koooodoook..",
-  ".kookdk..........kooooodooook.",
-  ".kookk...........kooooooooook.",
-  ".kddk............koookoookook.",
-  ".kook..kkkkkkkkkkkoookoookook.",
-  ".kddkkkoodoodoodoooooowpwoook.",
-  ".kooooooodoodoodoooooowkwoook.",
-  ".kooooooooooooooookooooooook..",
-  "..kkkkooooooooooooooookkkkk...",
-  ".....kooooooooooooooook.......",
-  "......koowwwwwwwwwooook.......",
-  ".....kookkkookkkookkkook......",
-  ".....kook.kook.kook.kook......",
-  ".....kwwk.kwwk.kwwk.kwwk......",
-  "......kk...kk...kk...kk.......",
+  ".............................................",
+  ".............................k..........k....",
+  "............................kok........kok...",
+  "......kkkkk.................kook......kook...",
+  ".....koodddk................koook....koook...",
+  "....kooodddk................kopookkkkoopok...",
+  "....kooodddk...............kooodooddoodpook..",
+  "...koookkkk................kooodooddoodoook..",
+  "...kook....................kooooooddooooook..",
+  "..koook...................koooooooooooooook..",
+  "..koook...................koooekoooooekoook..",
+  "..kddddk..................koookkoooookkoook..",
+  "...kook....kkkkkkkkkkkkkkkkoookkoooookkoook..",
+  "...koook..koooddooddooddooooooooowwwwoooook..",
+  "...kddddkkooooddooddooddoooooooowwppwwooook..",
+  "...kooookoooooddooddooddooooooowwwwwwwwoook..",
+  "....koooooooooddooddooddoooooooowwkkwwoook...",
+  ".....kkkooooooooooooooooooooooooowwwwooook...",
+  ".......koooooooooooooooooooooooooooooookk....",
+  ".......kooooooooooooooooooooooooookkkkk......",
+  "........kooooowwwwwwwwwwwwoooooook...........",
+  ".........kooowwwwwwwwwwwwwwoooooook..........",
+  ".........koooowwwwwwwwwwwwooooooook..........",
+  ".........koookkkoookkkkkkoookkkoook..........",
+  ".........koook.koook....koook.koook..........",
+  ".........koook.koook....koook.koook..........",
+  ".........kwwwk.kwwwk....kwwwk.kwwwk..........",
+  "..........kkk...kkk......kkk...kkk...........",
 ];
 
 const PIXEL_FILL: Record<string, string> = {
@@ -56,11 +75,12 @@ const PIXEL_FILL: Record<string, string> = {
   d: "#c87828",
   w: "#ffe1b4",
   p: "#e0789a",
+  e: "#ffffff",
 };
 
-// screen pixels per sprite pixel: 30 wide comes out at 90, the width the
+// screen pixels per sprite pixel: 45 wide comes out at 90, the width the
 // walking code assumes
-const PX = 3;
+const PX = 2;
 
 export function Sprite({ frame, flip }: { frame: string[]; flip: boolean }) {
   return (
