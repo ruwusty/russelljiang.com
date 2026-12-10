@@ -306,7 +306,7 @@ export function HomeEditor({
       )}
 
       {/* the badges every 1998 homepage collected. 88x31, as the law required */}
-      <p className="mt-12 mb-0 flex flex-wrap gap-2">
+      <p className="mt-12 mb-0 flex flex-wrap items-center justify-center gap-2">
         <Link href="/guestbook" className="tui-item">
           <Gif name="sign-guestbook" width={88} height={31} alt="sign my guestbook" animated />
         </Link>
@@ -316,10 +316,8 @@ export function HomeEditor({
         <Link href="/404" className="tui-item">
           <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
         </Link>
-      </p>
-
-      {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py */}
-      <p className="mt-3 mb-0 flex flex-wrap gap-2">
+        {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py.
+            same pile as the badges, centred: as two left-aligned rows they read as a grid that didn't line up */}
         {BLINKIES.map(([name, alt]) => (
           <Gif key={name} name={name} width={150} height={20} alt={alt} animated />
         ))}
