@@ -32,10 +32,9 @@ const SECTION_HINT: Record<Section, string> = {
 
 // [file under public/gifs, what it says]
 const BLINKIES = [
-  ["blinky-clarinet", "clarinet enjoyer"],
-  ["blinky-pho", "i love pho"],
-  ["blinky-osu", "osu! player"],
-  ["blinky-nvim", "nvim, still clueless"],
+  ["blinky-c", "i love c"],
+  ["blinky-osu", "click the circles!"],
+  ["blinky-vim", "how do i use vim again"],
   ["blinky-jpop", "jpop on repeat"],
 ] as const;
 

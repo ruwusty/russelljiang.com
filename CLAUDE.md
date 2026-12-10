@@ -83,7 +83,7 @@ changing anything visual or touching content.
   currently, `.caret-cell` in the prompt), the currently typewriter, the
   library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
   is FIVE, plus the gifs: the under-construction banner, the blinking
-  guestbook badge and a row of five blinkies (150x20, about russell: add or
+  guestbook badge and a row of four blinkies (150x20, about russell: add or
   reword them in `BLINKIES` in the script and in `home-editor.tsx`) on the home page, the spinning globe in the gifs window (`public/gifs/`, drawn
   by `python scripts/draw-gifs.py`), and the found gifs in
   `public/gifs/found/`, taken from the internet archive's geocities

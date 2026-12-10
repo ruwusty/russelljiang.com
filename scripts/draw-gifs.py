@@ -74,10 +74,9 @@ def blinky(text, bg, fg, a, b, phase):
 # russell's own, so they say things about him. 400ms a frame: a slow blink,
 # well under the three flashes a second that can hurt.
 BLINKIES = {
-    "blinky-clarinet": ("clarinet enjoyer", BLACK, WHITE, YELLOW, PINK),
-    "blinky-pho": ("i <3 pho", PINK, BLACK, WHITE, (200, 0, 0)),
-    "blinky-osu": ("osu! player", (200, 40, 130), WHITE, WHITE, NAVY),
-    "blinky-nvim": ("nvim, still clueless", (0, 100, 0), WHITE, YELLOW, BLACK),
+    "blinky-c": ("i <3 C", PINK, BLACK, WHITE, (200, 0, 0)),
+    "blinky-osu": ("click the circles!", (200, 40, 130), WHITE, WHITE, NAVY),
+    "blinky-vim": ("how do i use vim again", (0, 100, 0), WHITE, YELLOW, BLACK),
     "blinky-jpop": ("jpop on repeat", NAVY, WHITE, (0, 200, 255), PINK),
 }
 for name, (text, bg, fg, a, b) in BLINKIES.items():
