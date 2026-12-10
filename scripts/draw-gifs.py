@@ -29,58 +29,245 @@ def save(name, frames, ms):
     print(name, frames[0].size, len(frames), "frame(s)")
 
 
-# ── 88x31 buttons ───────────────────────────────────────────────────────
-def button(lines, bg, fg, flash=None):
-    """the classic badge: a bevelled 88x31 with one or two lines of text"""
-    img = Image.new("RGB", (88, 31), bg)
+# ── a pixel font ────────────────────────────────────────────────────────
+# 5 wide, 9 tall: two rows of ascender, five of x-height, two of descender.
+# pillow's built-in font reads as a terminal, and badges and blinkies were
+# lettered in something smaller and rounder. it lives inside the gifs only,
+# so it is not a fourth font on the site. each glyph: (first row, rows).
+# "*" is a heart.
+GLYPHS = {
+    " ": (0, "..."),
+    "a": (2, ".###./....#/.####/#...#/.####"),
+    "b": (0, "#..../#..../####./#...#/#...#/#...#/####."),
+    "c": (2, ".###./#...#/#..../#...#/.###."),
+    "d": (0, "....#/....#/.####/#...#/#...#/#...#/.####"),
+    "e": (2, ".###./#...#/#####/#..../.###."),
+    "f": (0, "..##/.#../###./.#../.#../.#../.#.."),
+    "g": (2, ".####/#...#/#...#/#...#/.####/....#/.###."),
+    "h": (0, "#..../#..../####./#...#/#...#/#...#/#...#"),
+    "i": (0, "#/./#/#/#/#/#"),
+    "j": (0, "..#/.../..#/..#/..#/..#/..#/..#/##."),
+    "k": (0, "#.../#.../#..#/#.#./##../#.#./#..#"),
+    "l": (0, "#/#/#/#/#/#/#"),
+    "m": (2, "##.#./#.#.#/#.#.#/#.#.#/#.#.#"),
+    "n": (2, "####./#...#/#...#/#...#/#...#"),
+    "o": (2, ".###./#...#/#...#/#...#/.###."),
+    "p": (2, "####./#...#/#...#/#...#/####./#..../#...."),
+    "q": (2, ".####/#...#/#...#/#...#/.####/....#/....#"),
+    "r": (2, "#.##/##../#.../#.../#..."),
+    "s": (2, ".####/#..../.###./....#/####."),
+    "t": (0, ".#../.#../####/.#../.#../.#../..##"),
+    "u": (2, "#...#/#...#/#...#/#...#/.####"),
+    "v": (2, "#...#/#...#/#...#/.#.#./..#.."),
+    "w": (2, "#...#/#.#.#/#.#.#/#.#.#/.#.#."),
+    "x": (2, "#...#/.#.#./..#../.#.#./#...#"),
+    "y": (2, "#...#/#...#/#...#/#...#/.####/....#/.###."),
+    "z": (2, "#####/...#./..#../.#.../#####"),
+    "C": (0, ".###./#...#/#..../#..../#..../#...#/.###."),
+    "!": (0, "#/#/#/#/#/./#"),
+    "*": (1, ".##.##./#######/#######/.#####./..###../...#..."),
+    "0": (0, ".###./#...#/#..##/#.#.#/##..#/#...#/.###."),
+    "1": (0, "..#../.##../..#../..#../..#../..#../.###."),
+    "2": (0, ".###./#...#/....#/...#./..#../.#.../#####"),
+    "3": (0, "####./....#/....#/.###./....#/....#/####."),
+    "4": (0, "...#./..##./.#.#./#..#./#####/...#./...#."),
+    "5": (0, "#####/#..../####./....#/....#/#...#/.###."),
+    "6": (0, ".###./#..../#..../####./#...#/#...#/.###."),
+    "7": (0, "#####/....#/...#./..#../..#../..#../..#.."),
+    "8": (0, ".###./#...#/#...#/.###./#...#/#...#/.###."),
+    "9": (0, ".###./#...#/#...#/.####/....#/....#/.###."),
+}
+for ch, (top, rows) in GLYPHS.items():
+    rows = rows.split("/")
+    assert len({len(r) for r in rows}) == 1 and top + len(rows) <= 9, ch
+
+
+def text_w(text):
+    return sum(len(GLYPHS[c][1].split("/")[0]) + 1 for c in text) - 1
+
+
+def draw_text(d, x, y, text, fill, shadow=None, heart=None):
+    if shadow:
+        draw_text(d, x + 1, y + 1, text, shadow, heart=shadow)
+    for c in text:
+        top, rows = GLYPHS[c]
+        rows = rows.split("/")
+        for dy, row in enumerate(rows):
+            for dx, bit in enumerate(row):
+                if bit == "#":
+                    d.point((x + dx, y + top + dy), fill=(heart or fill) if c == "*" else fill)
+        x += len(rows[0]) + 1
+
+
+def sprite(d, x, y, rows, pal):
+    """pixel art from strings: one character a pixel, '.' is see-through"""
+    assert len({len(r) for r in rows}) == 1, rows
+    for dy, row in enumerate(rows):
+        for dx, c in enumerate(row):
+            if c != ".":
+                d.point((x + dx, y + dy), fill=pal[c])
+
+
+def gradient(size, top, bottom, bands=4):
+    """top to bottom in a few hard bands, the way a 16-colour gif did it"""
+    img = Image.new("RGB", size, top)
     d = ImageDraw.Draw(img)
+    for y in range(size[1]):
+        t = int(y * bands / size[1]) / (bands - 1)
+        d.line([0, y, size[0], y], fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
+    return img, d
+
+
+# ── 88x31 buttons ───────────────────────────────────────────────────────
+BOOK = [
+    ".kkkkkk.kkkkkk.",
+    "kwwwwwwkwwwwwwk",
+    "kwbbbbwkwbbbbwk",
+    "kwwwwwwkwwwwwwk",
+    "kwbbbbwkwbbbbwk",
+    "kwwwwwwkwwwwwwk",
+    "kwbbbbwkwbbbwwk",
+    "kwwwwwwkwwwwwwk",
+    "kkkkkkkkkkkkkkk",
+]
+PAD = [
+    ".kkkkkkkkk.",
+    "kBBBBBBBBBk",
+    "kBBBBBBBBBk",
+    "kwwwwwwwwwk",
+    "kwgggggggwk",
+    "kwwwwwwwwwk",
+    "kwgggggggwk",
+    "kwwwwwwwwwk",
+    "kwgggggwwwk",
+    "kwwwwwwwwwk",
+    "kwwwwwwwwwk",
+    ".kkkkkkkkk.",
+]
+MONITOR = [
+    ".kkkkkkkkkkkkk.",
+    "ksssssssssssssk",
+    "ksTTTTTTTTTTTsk",
+    "ksTwTTTTTTTTTsk",
+    "ksTTTTTTTTTTTsk",
+    "ksTwTTTTTTTTTsk",
+    "ksTTTTTTTTTTTsk",
+    "ksssssssssssssk",
+    ".kkkkkkkkkkkkk.",
+    ".....ksssk.....",
+    "...kkkkkkkkk...",
+]
+CAT = [
+    "kk.........kk",
+    "kok.......kok",
+    "kookkkkkkkook",
+    "koooooooooook",
+    "kookoooookook",
+    "koooooooooook",
+    "kooooopoooook",
+    "kooookokooook",
+    ".koooooooook.",
+    "..kkkkkkkkk..",
+]
+ICON_PAL = {
+    "k": BLACK, "w": WHITE, "b": (120, 140, 200), "B": (60, 110, 220), "g": (150, 150, 150),
+    "s": SILVER, "T": TEAL, "o": (240, 160, 60), "p": PINK,
+}
+
+
+def button(lines, top, bottom, fg, icon, shadow=None, flash=None):
+    """the classic badge: a bevelled 88x31, an icon on the left, two lines of text"""
+    img, d = gradient((88, 31), top, bottom)
     d.rectangle([0, 0, 87, 30], outline=BLACK)
     d.line([1, 1, 86, 1], fill=WHITE)
     d.line([1, 1, 1, 29], fill=WHITE)
     d.line([1, 29, 86, 29], fill=GREY)
     d.line([86, 1, 86, 29], fill=GREY)
-    top = 10 if len(lines) == 1 else 4
+    sprite(d, 5, (31 - len(icon)) // 2, icon, ICON_PAL)
+    left = 5 + len(icon[0]) + 3
     for i, text in enumerate(lines):
-        w = d.textlength(text, font=FONT)
-        d.text(((88 - w) // 2, top + i * 11), text, font=FONT, fill=flash if (flash and i == len(lines) - 1) else fg)
+        w = text_w(text)
+        assert w <= 84 - left, (text, w)
+        draw_text(d, left + (84 - left - w) // 2, 5 + i * 11, text, flash if (flash and i == 1) else fg, shadow)
     return img
 
 
-save("made-with-notepad", [button(["made with", "notepad"], WHITE, BLACK)], 0)
-save("best-viewed", [button(["best viewed", "at 800x600"], NAVY, WHITE)], 0)
-save("cat-powered", [button(["powered by", "one cat"], TEAL, WHITE)], 0)
+save("made-with-notepad", [button(["made with", "notepad"], WHITE, (205, 215, 235), BLACK, PAD)], 0)
+save("best-viewed", [button(["best viewed", "at 800x600"], (0, 0, 170), (0, 0, 80), WHITE, MONITOR, BLACK)], 0)
+save("cat-powered", [button(["powered by", "one cat"], (0, 160, 160), (0, 96, 96), WHITE, CAT, BLACK)], 0)
 save(
     "sign-guestbook",
-    [button(["sign my", "guestbook!"], YELLOW, BLACK), button(["sign my", "guestbook!"], YELLOW, BLACK, flash=(200, 0, 0))],
+    [
+        button(["sign my", "guestbook!"], (255, 240, 120), (255, 190, 0), BLACK, BOOK),
+        button(["sign my", "guestbook!"], (255, 240, 120), (255, 190, 0), BLACK, BOOK, flash=(200, 0, 0)),
+    ],
     500,
 )
 
 
 # ── blinkies ────────────────────────────────────────────────────────────
-def blinky(text, bg, fg, a, b, phase):
-    """150x20, a line of text inside a border of lights that swap each frame"""
-    img = Image.new("RGB", (150, 20), bg)
-    d = ImageDraw.Draw(img)
+# 150x20. a ring of bulbs that chase round the edge, small pixel lettering
+# with a shadow, and one thing that moves besides the bulbs. three frames at
+# 300ms: nothing flashes faster than twice a second.
+RING = [(x, 2) for x in range(2, 147, 4)] + [(146, 7), (146, 11)] + [(x, 16) for x in range(146, 1, -4)] + [(2, 11), (2, 7)]
+SPARK = [
+    ["..w..", "..w..", "wwwww", "..w..", "..w.."],
+    [".....", "..w..", ".www.", "..w..", "....."],
+    [".....", ".....", "..w..", ".....", "....."],
+]
+NOTE = ["...nn..", "...n.n.", "...n..n", "...n...", "...n...", ".nnn...", "nnnn...", ".nn...."]
+
+
+def blinky(text, top, bottom, fg, shadow, bulbs, phase, heart=None):
+    """the frame every blinky shares; returns the text's left and right edge too"""
+    img, d = gradient((150, 20), top, bottom)
     d.rectangle([0, 0, 149, 19], outline=BLACK)
-    lights = [(x, y) for x in range(3, 147, 4) for y in (3, 16)] + [(x, y) for y in range(7, 16, 4) for x in (3, 146)]
-    for x, y in lights:
-        on = ((x + y) // 4 + phase) % 2 == 0
-        d.rectangle([x, y, x + 1, y + 1], fill=a if on else b)
-    w = d.textlength(text, font=FONT)
-    d.text(((150 - w) // 2, 4), text, font=FONT, fill=fg)
+    for i, (x, y) in enumerate(RING):
+        d.rectangle([x, y, x + 1, y + 1], fill=bulbs[(i - phase) % len(bulbs)])
+    w = text_w(text)
+    a = (150 - w) // 2
+    draw_text(d, a, 5, text, fg, shadow, heart)
+    return img, d, a, a + w
+
+
+def blinky_c(p):
+    hot = (230, 0, 60)
+    img, d, a, b = blinky("i * C", (255, 222, 236), (255, 150, 190), (130, 0, 70), WHITE,
+                          [WHITE, (255, 60, 120), (255, 170, 205)], p, heart=[hot, (255, 110, 150), hot][p])
+    for x, k in ((a - 50, 2), (a - 32, 0), (a - 14, 1), (b + 9, 2), (b + 27, 1), (b + 45, 0)):
+        sprite(d, x, 7, SPARK[(k + p) % 3], {"w": WHITE})
     return img
 
 
-# russell's own, so they say things about him. 400ms a frame: a slow blink,
-# well under the three flashes a second that can hurt.
-BLINKIES = {
-    "blinky-c": ("i <3 C", PINK, BLACK, WHITE, (200, 0, 0)),
-    "blinky-osu": ("click the circles!", (200, 40, 130), WHITE, WHITE, NAVY),
-    "blinky-vim": ("how do i use vim again", (0, 100, 0), WHITE, YELLOW, BLACK),
-    "blinky-jpop": ("jpop on repeat", NAVY, WHITE, (0, 200, 255), PINK),
-}
-for name, (text, bg, fg, a, b) in BLINKIES.items():
-    save(name, [blinky(text, bg, fg, a, b, p) for p in (0, 1)], 400)
+def blinky_osu(p):
+    img, d, a, b = blinky("click the circles!", (235, 70, 150), (175, 20, 100), WHITE, (90, 0, 50),
+                          [WHITE, (255, 225, 240), (120, 200, 255)], p)
+    fills = [(120, 200, 255), (255, 240, 120), (160, 240, 160)]
+    d.ellipse([a - 17, 6, a - 9, 14], fill=fills[p], outline=WHITE)
+    d.ellipse([b + 9, 6, b + 17, 14], fill=fills[(p + 1) % 3], outline=WHITE)
+    return img
+
+
+def blinky_vim(p):
+    green = (0, 255, 0)
+    img, d, a, b = blinky("how do i use vim again", BLACK, (0, 40, 0), green, None, [green, (0, 130, 0), (0, 60, 0)], p)
+    if p < 2:  # a block cursor: on for two frames, off for one
+        d.rectangle([b + 2, 5, b + 6, 11], fill=green)
+    return img
+
+
+def blinky_jpop(p):
+    img, d, a, b = blinky("jpop on repeat", (50, 30, 150), (130, 30, 140), WHITE, (20, 0, 70),
+                          [(0, 220, 255), (255, 130, 205), WHITE], p)
+    sprite(d, a - 14, 5 + (p == 1), NOTE, {"n": (0, 220, 255)})
+    sprite(d, b + 7, 5 + (p != 1), NOTE, {"n": (255, 130, 205)})
+    return img
+
+
+# russell's own, so they say things about him. reword them here and in
+# BLINKIES in app/components/home-editor.tsx.
+for name, draw in (("blinky-c", blinky_c), ("blinky-osu", blinky_osu), ("blinky-vim", blinky_vim), ("blinky-jpop", blinky_jpop)):
+    save(name, [draw(p) for p in range(3)], 300)
 
 
 # ── under construction ──────────────────────────────────────────────────
