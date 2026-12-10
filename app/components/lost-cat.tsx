@@ -2,41 +2,49 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// 18×8 pixel cat, facing right. X = ink, o = eye (bg), c = collar (accent)
+// 18x11 pixel cat, facing right, drawn like the badge cat on the home page:
+// black outline, orange fill, pink nose. k = outline, o = fur, p = nose.
+// (russell: "can u make the cat in the same artstyle as the badges")
 export const FRAME_A = [
-  ".X.........XX..XX.",
-  ".X.........XXXXXX.",
-  ".X.........XoXXoX.",
-  "..X........XXXXXX.",
-  "..XXXXXXXXXXcXXX..",
-  "..XXXXXXXXXXXXXX..",
-  "...XX..XX..XX.XX..",
-  "...XX..XX..XX.XX..",
+  "..........kk....kk",
+  ".kk.......kokkkkok",
+  "kook......kooooook",
+  "kok.......kokookok",
+  ".kok......kooppook",
+  ".kokkkkkkkoooooook",
+  "..koooooooooooookk",
+  "..koooooooooooook.",
+  "..koooooooooooook.",
+  "..kokkokkkkkokkok.",
+  "..kkkkkk...kkkkkk.",
 ];
 
 export const FRAME_B = [
-  ".X.........XX..XX.",
-  ".X.........XXXXXX.",
-  ".X.........XoXXoX.",
-  "..X........XXXXXX.",
-  "..XXXXXXXXXXcXXX..",
-  "..XXXXXXXXXXXXXX..",
-  "..XX..XX...XX..XX.",
-  "..XX..XX...XX..XX.",
+  "..........kk....kk",
+  ".kk.......kokkkkok",
+  "kook......kooooook",
+  "kok.......kokookok",
+  ".kok......kooppook",
+  ".kokkkkkkkoooooook",
+  "..koooooooooooookk",
+  "..koooooooooooook.",
+  "..koooooooooooook.",
+  "...kokokkkkkkokok.",
+  "...kkkkk....kkkkk.",
 ];
 
 const PIXEL_FILL: Record<string, string> = {
-  X: "var(--ink)",
-  o: "var(--bg)",
-  c: "var(--accent)",
+  k: "#000000",
+  o: "#f0a03c",
+  p: "#e0789a",
 };
 
 export function Sprite({ frame, flip }: { frame: string[]; flip: boolean }) {
   return (
     <svg
-      viewBox="0 0 18 8"
-      width="90"
-      height="40"
+      viewBox={`0 0 ${frame[0].length} ${frame.length}`}
+      width={frame[0].length * 5}
+      height={frame.length * 5}
       style={{
         shapeRendering: "crispEdges",
         transform: flip ? "scaleX(-1)" : undefined,
