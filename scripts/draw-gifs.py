@@ -67,6 +67,9 @@ GLYPHS = {
     "!": (0, "#/#/#/#/#/./#"),
     ",": (6, ".#/#."),
     "+": (3, ".#./###/.#."),
+    ":": (3, "#/././#"),
+    ">": (2, "#../.#./..#/.#./#.."),
+    "\\": (0, "#../#../.#./.#./.#./..#/..#"),
     "*": (1, ".##.##./#######/#######/.#####./..###../...#..."),
     "0": (0, ".###./#...#/#..##/#.#.#/##..#/#...#/.###."),
     "1": (0, "..#../.##../..#../..#../..#../..#../.###."),
@@ -273,24 +276,74 @@ for name, draw in (("blinky-c", blinky_c), ("blinky-osu", blinky_osu), ("blinky-
 
 
 # ── under construction ──────────────────────────────────────────────────
+WARN = [
+    "......kk......",
+    ".....kyyk.....",
+    ".....kyyk.....",
+    "....kykkyk....",
+    "....kykkyk....",
+    "...kyykkyyk...",
+    "...kyykkyyk...",
+    "..kyyykkyyyk..",
+    "..kyyyyyyyyk..",
+    ".kyyyykkyyyyk.",
+    ".kyyyyyyyyyyk.",
+    "kkkkkkkkkkkkkk",
+]
+
+
 def construction(shift):
+    """hazard stripes marching top and bottom, a warning sign either side"""
     w, h = 176, 34
-    img = Image.new("RGB", (w, h), YELLOW)
-    d = ImageDraw.Draw(img)
-    for band_top in (0, h - 8):  # hazard stripes, top and bottom, marching
+    img, d = gradient((w, h), (255, 236, 110), (255, 196, 0))
+    for band_top in (1, h - 8):
         for x in range(-16, w + 16, 16):
             d.polygon(
-                [(x + shift, band_top), (x + shift + 8, band_top), (x + shift, band_top + 8), (x + shift - 8, band_top + 8)],
+                [(x + shift, band_top), (x + shift + 7, band_top), (x + shift, band_top + 6), (x + shift - 7, band_top + 6)],
                 fill=BLACK,
             )
-    d.rectangle([0, 8, w - 1, h - 9], fill=YELLOW)
-    text = "UNDER CONSTRUCTION"
-    d.text(((w - d.textlength(text, font=FONT)) // 2, 12), text, font=FONT, fill=BLACK)
+    d.line([0, 8, w, 8], fill=BLACK)
+    d.line([0, h - 9, w, h - 9], fill=BLACK)
+    text = "under construction"
+    tw = text_w(text)
+    x = (w - tw) // 2
+    draw_text(d, x, 12, text, BLACK, WHITE)
+    pal = {"k": BLACK, "y": (255, 221, 0)}
+    sprite(d, x - 22, 11, WARN, pal)
+    sprite(d, x + tw + 8, 11, WARN, pal)
     d.rectangle([0, 0, w - 1, h - 1], outline=BLACK)
     return img
 
 
 save("under-construction", [construction(s) for s in (0, 4, 8, 12)], 180)
+
+
+# ── the home page's computer ────────────────────────────────────────────
+# stands where an ascii drawing used to: a beige tower-and-crt in the badges'
+# style, a prompt on its screen, the cursor blinking. 48x44, shown at 2x.
+def hero_pc(cursor):
+    beige, shade, dark = (226, 218, 196), (186, 176, 150), (120, 112, 92)
+    img = Image.new("RGB", (48, 44), WHITE)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([5, 1, 42, 28], radius=3, fill=beige, outline=BLACK)       # monitor
+    d.line([7, 26, 40, 26], fill=shade)
+    d.rectangle([9, 4, 38, 22], fill=(0, 0, 110), outline=BLACK)                    # screen
+    d.line([10, 5, 37, 5], fill=(40, 40, 170))
+    draw_text(d, 12, 8, "C:\\>", WHITE)
+    if cursor:
+        d.rectangle([12 + text_w("C:\\>") + 2, 15, 12 + text_w("C:\\>") + 6, 16], fill=WHITE)
+    d.point([(38, 25)], fill=(0, 220, 0))                                           # power light
+    d.rectangle([19, 29, 28, 31], fill=shade, outline=BLACK)                        # neck
+    d.rounded_rectangle([2, 32, 45, 42], radius=2, fill=beige, outline=BLACK)       # the box
+    d.line([4, 40, 43, 40], fill=shade)
+    d.rectangle([6, 35, 21, 37], fill=dark, outline=BLACK)                          # floppy slot
+    d.rectangle([24, 35, 33, 37], fill=shade, outline=BLACK)                        # cd tray
+    d.point([(38, 36), (39, 36)], fill=(0, 220, 0))
+    d.point([(41, 36), (42, 36)], fill=(255, 170, 0))
+    return img.resize((96, 88), Image.NEAREST)
+
+
+save("hero-pc", [hero_pc(True), hero_pc(False)], 500)
 
 
 # ── the spinning globe ──────────────────────────────────────────────────

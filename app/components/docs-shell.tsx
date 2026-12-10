@@ -127,7 +127,11 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
               </div>
             </div>
             <div className="w98-doc relative">
-              <main id="content" className="max-w-[720px]">
+              <main
+                id="content"
+                className={`max-w-[720px] ${section === "overview" ? "" : "page-iconed"}`}
+                style={{ "--page-icon": `url(/icons/${icon}.png)` } as React.CSSProperties}
+              >
                 {children}
               </main>
               <CatCameo />

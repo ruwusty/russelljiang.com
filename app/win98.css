@@ -846,3 +846,16 @@ input[type="checkbox"],
     font-style: normal;
   }
 }
+
+/* the page's icon again, at twice the size, in front of its first heading.
+   not on the home page: the computer is its picture. */
+.page-iconed h1:first-of-type::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  vertical-align: -5px;
+  background: var(--page-icon) center / 32px 32px no-repeat;
+  image-rendering: pixelated;
+}

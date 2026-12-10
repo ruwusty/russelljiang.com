@@ -216,11 +216,6 @@ export function pickLogo(not?: LogoName): LogoName {
 // the home page's picture: only the drawings that belong to the windows 98
 // look (russell: "ascii art but more on brand with the theme"). fastfetch
 // still draws from every logo.
-export const HERO_LOGOS: LogoName[] = ["pc", "floppy", "window"];
-
-export function pickHeroLogo(): LogoName {
-  return HERO_LOGOS[Math.floor(Math.random() * HERO_LOGOS.length)];
-}
 
 export function logoText(name: LogoName): string {
   return LOGOS[name].join("\n");

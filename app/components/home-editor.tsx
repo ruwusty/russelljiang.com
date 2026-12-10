@@ -7,8 +7,6 @@ import { useSiteAuth } from "./site-auth";
 import { NOW_MAX, type HomeContent } from "../lib/home-content";
 import { Gif } from "./gif";
 import { HitCounter } from "./old-web";
-import { type LogoName } from "../lib/fetch-logos";
-import { FetchArt } from "./fetch-art";
 import { SWATCHES } from "./fetch-output";
 
 type Section = "bio" | "background" | "interests" | "now";
@@ -46,12 +44,9 @@ const LAST_UPDATED = new Date(process.env.BUILD_DATE ?? Date.now())
 export function HomeEditor({
   initial,
   heading,
-  logo,
 }: {
   initial: HomeContent;
   heading: React.ReactNode;
-  /** picked per request by the page, so ssr and hydration agree */
-  logo: LogoName;
 }) {
   const { password } = useSiteAuth();
   const [content, setContent] = useState(initial);
@@ -185,12 +180,12 @@ export function HomeEditor({
         </Link>
       </p>
 
-      {/* an ascii drawing left (one of HERO_LOGOS, a different one each visit), who-am-i right. the ascii logos live on in `fastfetch` */}
+      {/* a pixel computer left (it was an ascii drawing until russell went off ascii art, 10 dec 2026), who-am-i right. the ascii logos live on in `fastfetch` */}
       <section
         id="introduction"
         className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10"
       >
-        <FetchArt name={logo} className="m-0 pt-1" />
+        <Gif name="hero-pc" width={96} height={88} alt="" animated />
         <div className="min-w-0 flex-1">
           {heading}
           <div

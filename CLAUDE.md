@@ -116,6 +116,16 @@ changing anything visual or touching content.
   russell asked for it sitewide.
 - kaomoji appear only through the `<Kaomoji>` slot component
   (`app/components/kaomoji.tsx`) — never hardcode new ones into pages.
+- pixel art is the second layer of personality (10 dec 2026; russell: "i dont
+  want it to be just windows 98", "it just needs flair and character"). all of
+  it is drawn by `scripts/draw-gifs.py` in one style: flat colour, black
+  outline, banded gradients, a small pixel font that exists only inside the
+  images. the badges, blinkies, page icons, the under-construction banner, the
+  home page's computer (`hero-pc.gif`, a blinking cursor: one more animation)
+  and the cat (`lost-cat.tsx`, orange, 45 pixels wide at 2px each; the cat's
+  colours are a curated exception to the palette). he likes SMALL pixels:
+  draw at 1x or 2x, never 3x or more. the home hero was ascii art until he
+  went off it; the ascii logos remain in `fastfetch` only.
 
 ## architecture
 
