@@ -56,6 +56,34 @@ save(
 )
 
 
+# ── blinkies ────────────────────────────────────────────────────────────
+def blinky(text, bg, fg, a, b, phase):
+    """150x20, a line of text inside a border of lights that swap each frame"""
+    img = Image.new("RGB", (150, 20), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 149, 19], outline=BLACK)
+    lights = [(x, y) for x in range(3, 147, 4) for y in (3, 16)] + [(x, y) for y in range(7, 16, 4) for x in (3, 146)]
+    for x, y in lights:
+        on = ((x + y) // 4 + phase) % 2 == 0
+        d.rectangle([x, y, x + 1, y + 1], fill=a if on else b)
+    w = d.textlength(text, font=FONT)
+    d.text(((150 - w) // 2, 4), text, font=FONT, fill=fg)
+    return img
+
+
+# russell's own, so they say things about him. 400ms a frame: a slow blink,
+# well under the three flashes a second that can hurt.
+BLINKIES = {
+    "blinky-clarinet": ("clarinet enjoyer", BLACK, WHITE, YELLOW, PINK),
+    "blinky-pho": ("i <3 pho", PINK, BLACK, WHITE, (200, 0, 0)),
+    "blinky-osu": ("osu! player", (200, 40, 130), WHITE, WHITE, NAVY),
+    "blinky-nvim": ("nvim, still clueless", (0, 100, 0), WHITE, YELLOW, BLACK),
+    "blinky-jpop": ("jpop on repeat", NAVY, WHITE, (0, 200, 255), PINK),
+}
+for name, (text, bg, fg, a, b) in BLINKIES.items():
+    save(name, [blinky(text, bg, fg, a, b, p) for p in (0, 1)], 400)
+
+
 # ── under construction ──────────────────────────────────────────────────
 def construction(shift):
     w, h = 176, 34

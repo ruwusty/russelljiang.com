@@ -30,6 +30,15 @@ const SECTION_HINT: Record<Section, string> = {
 
 // neofetch ends on the terminal's colour row; this one ends on the palette
 
+// [file under public/gifs, what it says]
+const BLINKIES = [
+  ["blinky-clarinet", "clarinet enjoyer"],
+  ["blinky-pho", "i love pho"],
+  ["blinky-osu", "osu! player"],
+  ["blinky-nvim", "nvim, still clueless"],
+  ["blinky-jpop", "jpop on repeat"],
+] as const;
+
 // when this build was made, in sydney's date
 const LAST_UPDATED = new Date(process.env.BUILD_DATE ?? Date.now())
   .toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "Australia/Sydney" })
@@ -308,6 +317,13 @@ export function HomeEditor({
         <Link href="/404" className="tui-item">
           <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
         </Link>
+      </p>
+
+      {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py */}
+      <p className="mt-3 mb-0 flex flex-wrap gap-2">
+        {BLINKIES.map(([name, alt]) => (
+          <Gif key={name} name={name} width={150} height={20} alt={alt} animated />
+        ))}
       </p>
 
       {/* a real count (the site's own pageviews) and a real date (the last deploy) */}
