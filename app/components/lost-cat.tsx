@@ -2,49 +2,72 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// 18x11 pixel cat, facing right, drawn like the badge cat on the home page:
-// black outline, orange fill, pink nose. k = outline, o = fur, p = nose.
-// (russell: "can u make the cat in the same artstyle as the badges")
+// 30x19 pixel cat, facing right, drawn like the badge cat on the home page:
+// black outline, orange fur. k = outline, o = fur, d = stripes, w = pale
+// belly, muzzle and feet, p = nose and ears. small pixels but not many of
+// them (russell: "more smaller pixels", "i dont want it to be too high quality").
 export const FRAME_A = [
-  "..........kk....kk",
-  ".kk.......kokkkkok",
-  "kook......kooooook",
-  "kok.......kokookok",
-  ".kok......kooppook",
-  ".kokkkkkkkoooooook",
-  "..koooooooooooookk",
-  "..koooooooooooook.",
-  "..koooooooooooook.",
-  "..kokkokkkkkokkok.",
-  "..kkkkkk...kkkkkk.",
+  "..............................",
+  "...................kk.....kk..",
+  "..................kook...kook.",
+  "...kkk............kopokkkopok.",
+  "..koddk...........koooodoook..",
+  ".kookdk..........kooooodooook.",
+  ".kookk...........kooooooooook.",
+  ".kddk............koookoookook.",
+  ".kook..kkkkkkkkkkkoookoookook.",
+  ".kddkkkoodoodoodoooooowpwoook.",
+  ".kooooooodoodoodoooooowkwoook.",
+  ".kooooooooooooooookooooooook..",
+  "..kkkkooooooooooooooookkkkk...",
+  ".....kooooooooooooooook.......",
+  "......koowwwwwwwwwooook.......",
+  "......kookookkkkkookook.......",
+  "......kookook...kookook.......",
+  "......kwwkwwk...kwwkwwk.......",
+  ".......kk.kk.....kk.kk........",
 ];
 
 export const FRAME_B = [
-  "..........kk....kk",
-  ".kk.......kokkkkok",
-  "kook......kooooook",
-  "kok.......kokookok",
-  ".kok......kooppook",
-  ".kokkkkkkkoooooook",
-  "..koooooooooooookk",
-  "..koooooooooooook.",
-  "..koooooooooooook.",
-  "...kokokkkkkkokok.",
-  "...kkkkk....kkkkk.",
+  "..............................",
+  "...................kk.....kk..",
+  "..................kook...kook.",
+  "...kkk............kopokkkopok.",
+  "..koddk...........koooodoook..",
+  ".kookdk..........kooooodooook.",
+  ".kookk...........kooooooooook.",
+  ".kddk............koookoookook.",
+  ".kook..kkkkkkkkkkkoookoookook.",
+  ".kddkkkoodoodoodoooooowpwoook.",
+  ".kooooooodoodoodoooooowkwoook.",
+  ".kooooooooooooooookooooooook..",
+  "..kkkkooooooooooooooookkkkk...",
+  ".....kooooooooooooooook.......",
+  "......koowwwwwwwwwooook.......",
+  ".....kookkkookkkookkkook......",
+  ".....kook.kook.kook.kook......",
+  ".....kwwk.kwwk.kwwk.kwwk......",
+  "......kk...kk...kk...kk.......",
 ];
 
 const PIXEL_FILL: Record<string, string> = {
   k: "#000000",
   o: "#f0a03c",
+  d: "#c87828",
+  w: "#ffe1b4",
   p: "#e0789a",
 };
+
+// screen pixels per sprite pixel: 30 wide comes out at 90, the width the
+// walking code assumes
+const PX = 3;
 
 export function Sprite({ frame, flip }: { frame: string[]; flip: boolean }) {
   return (
     <svg
       viewBox={`0 0 ${frame[0].length} ${frame.length}`}
-      width={frame[0].length * 5}
-      height={frame.length * 5}
+      width={frame[0].length * PX}
+      height={frame.length * PX}
       style={{
         shapeRendering: "crispEdges",
         transform: flip ? "scaleX(-1)" : undefined,

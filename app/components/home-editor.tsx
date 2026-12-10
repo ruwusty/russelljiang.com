@@ -32,7 +32,7 @@ const SECTION_HINT: Record<Section, string> = {
 
 // [file under public/gifs, what it says]
 const BLINKIES = [
-  ["blinky-c", "i love c"],
+  ["blinky-c", "i love c, not c++"],
   ["blinky-osu", "click the circles!"],
   ["blinky-vim", "how do i use vim again"],
   ["blinky-jpop", "jpop on repeat"],
@@ -172,6 +172,19 @@ export function HomeEditor({
 
   return (
     <>
+      {/* the badges every 1998 homepage collected, at the very top (russell: "badges at the very top"). 88x31, as the law required */}
+      <p className="mt-0 mb-4 flex flex-wrap items-center justify-center gap-2">
+        <Link href="/guestbook" className="tui-item">
+          <Gif name="sign-guestbook" width={88} height={31} alt="sign my guestbook" animated />
+        </Link>
+        <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
+        <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
+        {/* the cat lives on the 404 */}
+        <Link href="/404" className="tui-item">
+          <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
+        </Link>
+      </p>
+
       <div className="mb-8">
         <Marquee>
           welcome to russell&apos;s homepage · sign the guestbook · say hi to the cat · minesweeper is free ·
@@ -305,23 +318,9 @@ export function HomeEditor({
         </ul>
       )}
 
-      {/* the badges every 1998 homepage collected. 88x31, as the law required */}
-      <p className="mt-12 mb-0 flex flex-wrap items-center justify-center gap-2">
-        <Link href="/guestbook" className="tui-item">
-          <Gif name="sign-guestbook" width={88} height={31} alt="sign my guestbook" animated />
-        </Link>
-        <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
-        <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
-        {/* the cat lives on the 404 */}
-        <Link href="/404" className="tui-item">
-          <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />
-        </Link>
-      </p>
-
       {/* blinkies: 150x20, the bumper stickers of 1999. drawn by scripts/draw-gifs.py.
-          their own row under the badges, both centred: left-aligned, the two rows
-          read as a grid that didn't line up, and mixed they wrapped mid-set */}
-      <p className="mt-3 mb-0 flex flex-wrap items-center justify-center gap-2">
+          at the bottom of the page, centred; the badges are at the top */}
+      <p className="mt-12 mb-0 flex flex-wrap items-center justify-center gap-2">
         {BLINKIES.map(([name, alt]) => (
           <Gif key={name} name={name} width={150} height={20} alt={alt} animated />
         ))}
