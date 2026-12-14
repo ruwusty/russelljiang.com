@@ -7,6 +7,9 @@ import { startupChime } from "./sound-toggle";
 // screen, a notice sits on the bottom one, and a tap goes on to the site.
 // russell asked for it ("the ds startup sound + animation", 14 dec 2026);
 // an earlier boot intro was removed in october, so this is his call to keep.
+// the same day he asked for it "a bit more flashy": the screens come up out
+// of black, the letters drop in colour and a wave keeps running along them,
+// pixel stars twinkle, and on the tap the two screens part (all in ds.css).
 //
 // it waits for the tap on purpose. browsers play no sound until the visitor
 // has clicked or pressed a key, so the tap is what lets the chime be heard.
@@ -20,9 +23,18 @@ const KEY = "rj:booted";
 export const BOOT_SCRIPT = `try{if(sessionStorage.getItem("${KEY}")||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))document.documentElement.dataset.booted=""}catch(e){}`;
 
 const NAME = "russell jiang";
+const COLOURS = ["#0059f3", "#d30000", "#e36100", "#1c9a00", "#8a00d3"];
+// the stars: left %, top %, delay in seconds
+const STARS = [
+  [12, 22, 0], [86, 18, 0.5], [24, 74, 0.9], [74, 78, 0.3],
+  [50, 12, 1.2], [6, 52, 0.7], [93, 56, 1.0], [38, 88, 0.2], [63, 30, 1.4],
+];
+// how long the screens take to part: ds-boot-part in ds.css
+const PART_MS = 450;
 
 export function BootScreen() {
   const [gone, setGone] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -38,14 +50,20 @@ export function BootScreen() {
   if (gone) return null;
 
   const go = () => {
+    if (leaving) return;
     startupChime();
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {
       // nowhere to remember it: it shows again on the next full load
     }
-    document.documentElement.dataset.booted = "";
-    setGone(true);
+    const done = () => {
+      document.documentElement.dataset.booted = "";
+      setGone(true);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+    setLeaving(true);
+    setTimeout(done, PART_MS);
   };
 
   return (
@@ -53,6 +71,7 @@ export function BootScreen() {
       ref={button}
       type="button"
       className="ds-boot"
+      data-leaving={leaving ? "" : undefined}
       aria-label="start screen. this site has sound; the speaker in the bottom bar turns it off. press any key or tap to continue"
       onClick={go}
       onKeyDown={(e) => {
@@ -64,13 +83,21 @@ export function BootScreen() {
       }}
     >
       <span className="ds-boot-top" aria-hidden="true">
+        {STARS.map(([x, y, d], i) => (
+          <span
+            key={i}
+            className="ds-boot-star"
+            style={{ "--x": `${x}%`, "--y": `${y}%`, "--d": `${d}s`, color: COLOURS[i % COLOURS.length] } as React.CSSProperties}
+          />
+        ))}
         <span className="ds-boot-name">
           {NAME.split("").map((ch, i) => (
-            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+            <span key={i} style={{ "--i": i, "--c": COLOURS[i % COLOURS.length] } as React.CSSProperties}>
               {ch === " " ? "\u00a0" : ch}
             </span>
           ))}
         </span>
+        <span className="ds-boot-strip" />
       </span>
       <span className="ds-boot-bottom" aria-hidden="true">
         <span className="ds-boot-note">

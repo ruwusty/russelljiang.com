@@ -888,11 +888,49 @@ html[data-theme="ds"] .hit-digits {
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  background: #fff;
   color: #000;
   font: 400 var(--ds-fs) / var(--ds-lh) var(--font-ui);
   text-align: center;
   cursor: var(--cur-hand);
+}
+
+/* switching on: both screens come up out of black */
+.ds-boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  animation: ds-boot-on 0.5s steps(5) forwards;
+}
+
+@keyframes ds-boot-on {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* the tap: the screens part, top up and bottom down, and the site is behind
+   them. boot-screen.tsx takes the whole thing away when they have gone */
+.ds-boot[data-leaving] {
+  pointer-events: none;
+}
+
+.ds-boot[data-leaving] .ds-boot-top {
+  animation: ds-boot-part 0.45s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  --to: -100%;
+}
+
+.ds-boot[data-leaving] .ds-boot-bottom {
+  animation: ds-boot-part 0.45s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  --to: 100%;
+}
+
+@keyframes ds-boot-part {
+  to {
+    transform: translateY(var(--to));
+  }
 }
 
 html[data-booted] .ds-boot {
@@ -912,7 +950,50 @@ html[data-booted] .ds-boot {
 
 /* the hinge */
 .ds-boot-top {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
   border-bottom: 6px solid var(--ds-edge);
+}
+
+/* pixel stars round the name, each a plus of five squares, twinkling out of
+   step with the others (--x, --y, --d and the colour come from the markup) */
+.ds-boot-star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  box-shadow: 4px 0, -4px 0, 0 4px, 0 -4px, 8px 0, -8px 0, 0 8px, 0 -8px;
+  animation: ds-boot-twinkle 1.6s steps(1) var(--d) infinite both;
+}
+
+@keyframes ds-boot-twinkle {
+  0%, 100% {
+    transform: scale(0);
+  }
+  20%, 80% {
+    transform: scale(0.5);
+  }
+  40%, 60% {
+    transform: scale(1);
+  }
+}
+
+/* a strip of the five colours under the name, growing out from the middle
+   once the last letter is down */
+.ds-boot-strip {
+  width: min(300px, 70%);
+  height: 8px;
+  background: linear-gradient(to right, #0059f3 20%, #d30000 20% 40%, #e36100 40% 60%, #1c9a00 60% 80%, #8a00d3 80%);
+  animation: ds-boot-strip 0.4s steps(8) 1.5s both;
+}
+
+@keyframes ds-boot-strip {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .ds-boot-bottom {
@@ -933,24 +1014,49 @@ html[data-booted] .ds-boot {
   }
 }
 
+/* each letter drops in its own colour (--c), bounces once and goes black;
+   after that a wave runs along the name every few seconds, lifting each
+   letter and giving it its colour back for a moment */
 .ds-boot-name span {
   display: inline-block;
-  animation: ds-boot-letter 0.5s steps(5) both;
-  animation-delay: calc(var(--i) * 70ms + 200ms);
+  animation:
+    ds-boot-letter 0.6s steps(4) both,
+    ds-boot-wave 3.6s steps(1) infinite;
+  animation-delay: calc(var(--i) * 70ms + 400ms), calc(var(--i) * 80ms + 2.6s);
 }
 
 @keyframes ds-boot-letter {
   from {
     opacity: 0;
-    transform: translateY(-20px);
-    color: var(--accent);
+    transform: translateY(-48px);
+    color: var(--c);
   }
-  60% {
+  45% {
     opacity: 1;
-    transform: none;
-    color: var(--accent);
+    transform: translateY(8px);
+    color: var(--c);
+  }
+  70% {
+    transform: translateY(-4px);
+    color: var(--c);
   }
   to {
+    transform: none;
+    color: #000;
+  }
+}
+
+@keyframes ds-boot-wave {
+  0% {
+    transform: translateY(-8px);
+    color: var(--c);
+  }
+  4% {
+    transform: translateY(-4px);
+    color: var(--c);
+  }
+  8%, 100% {
+    transform: none;
     color: #000;
   }
 }
@@ -989,7 +1095,13 @@ html[data-booted] .ds-boot {
 
 @media (prefers-reduced-motion: reduce) {
   .ds-boot-name span,
-  .ds-boot-go {
+  .ds-boot-go,
+  .ds-boot-strip {
     animation: none;
+  }
+
+  .ds-boot::after,
+  .ds-boot-star {
+    display: none;
   }
 }

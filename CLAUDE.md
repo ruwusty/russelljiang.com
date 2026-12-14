@@ -171,7 +171,13 @@ read this before changing anything visual or touching content.
   chose to take inspiration, not the library ("all those small things are
   what give it that quirk"). the petals went with the redesign. always respect
   `prefers-reduced-motion`. adding one means adding it HERE. the start
-  screen (above) adds two: its letters landing and its blinking prompt.
+  screen (above) has its own set, all in `ds.css` under `.ds-boot`: the
+  screens coming up out of black, the letters dropping in colour and the wave
+  that keeps running along them, the twinkling pixel stars, the colour strip
+  growing under the name, the blinking prompt, and the two screens parting on
+  the tap (russell, 14 dec 2026: "can u make the startup intro a bit more
+  flashy"). under reduced motion none of it moves and the tap goes straight
+  to the site.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
