@@ -24,18 +24,15 @@ function sydney(now: Date) {
   return { y: p.year, mo: p.month, d: p.day, h: p.hour, mi: p.minute, s: p.second };
 }
 
-/** a hand from the centre of a 100x100 face, `turn` in whole turns */
+// the face is drawn at its real size, so one unit is one screen pixel
+const FACE = 156;
+const C = FACE / 2;
+
+/** a hand from the centre of the face, `turn` in whole turns */
 function Hand({ turn, length, width, color }: { turn: number; length: number; width: number; color: string }) {
   const a = turn * 2 * Math.PI;
   return (
-    <line
-      x1={50}
-      y1={50}
-      x2={50 + Math.sin(a) * length}
-      y2={50 - Math.cos(a) * length}
-      stroke={color}
-      strokeWidth={width}
-    />
+    <line x1={C} y1={C} x2={C + Math.sin(a) * length} y2={C - Math.cos(a) * length} stroke={color} strokeWidth={width} />
   );
 }
 
@@ -69,29 +66,35 @@ export function DsWidgets() {
 
   return (
     <div className="ds-widgets">
-      <svg className="ds-clock" viewBox="0 0 100 100" role="img" aria-label={`clock: ${hhmm} in sydney`}>
+      <svg
+        className="ds-clock"
+        viewBox={`0 0 ${FACE} ${FACE}`}
+        role="img"
+        aria-label={`clock: ${hhmm} in sydney`}
+      >
         {/* 12, 3, 6 and 9 are numerals; the other hours are square dots */}
         {Array.from({ length: 12 }, (_, i) => {
           const a = (i / 12) * 2 * Math.PI;
-          const x = 50 + Math.sin(a) * 39;
-          const y = 50 - Math.cos(a) * 39;
+          const r = i % 3 === 0 ? 56 : 62;
+          const x = Math.round(C + Math.sin(a) * r);
+          const y = Math.round(C - Math.cos(a) * r);
           return i % 3 === 0 ? (
             <text key={i} x={x} y={y} textAnchor="middle" dominantBaseline="central">
               {i || 12}
             </text>
           ) : (
-            <rect key={i} x={x - 2} y={y - 2} width={4} height={4} fill="#a2a2a2" />
+            <rect key={i} x={x - 2} y={y - 2} width={5} height={5} fill="#797979" />
           );
         })}
-        <Hand turn={(t.h % 12) / 12 + t.mi / 720} length={22} width={4} color="#494949" />
-        <Hand turn={t.mi / 60} length={33} width={3} color="#61829a" />
-        {!still && <Hand turn={t.s / 60} length={36} width={1} color="#fb0018" />}
-        <rect x={47} y={47} width={6} height={6} fill="#494949" />
+        <Hand turn={(t.h % 12) / 12 + t.mi / 720} length={36} width={5} color="#797979" />
+        <Hand turn={t.mi / 60} length={56} width={5} color="#8aa2b2" />
+        {!still && <Hand turn={t.s / 60} length={60} width={1} color="#d30000" />}
+        <rect x={C - 4} y={C - 4} width={8} height={8} fill="#494949" />
       </svg>
 
       <table className="ds-cal">
         <caption>
-          {t.mo}/{t.y}
+          {String(t.mo).padStart(2, "0")}/{t.y}
         </caption>
         <thead>
           <tr>

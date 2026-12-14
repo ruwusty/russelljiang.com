@@ -38,7 +38,7 @@ function Section({ id, index, children }: { id: string; index: string; children:
   return (
     <h2
       id={id}
-      className="mt-14 text-[15px] lowercase tracking-[0.15em]"
+      className="essay-h2 mt-14 text-[15px] lowercase tracking-[0.15em]"
       style={{ color: "var(--ink)" }}
     >
       <span style={{ color: "var(--faint)" }}>{index}</span> {children}
@@ -48,9 +48,8 @@ function Section({ id, index, children }: { id: string; index: string; children:
 
 function Part({ id, label, blurb }: { id: string; label: string; blurb: string }) {
   return (
-    <div className="mt-20">
-      <div className="hrule" />
-      <h2 id={id} className="display mt-6 text-[20px]" style={{ color: "var(--ink)" }}>
+    <div className="mt-16">
+      <h2 id={id} className="display text-[20px]" style={{ color: "var(--ink)" }}>
         {label}
       </h2>
       <p className="mt-2 text-[14px] italic leading-[1.7]" style={{ color: "var(--soft)" }}>

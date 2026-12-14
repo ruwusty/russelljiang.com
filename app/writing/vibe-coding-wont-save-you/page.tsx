@@ -63,7 +63,7 @@ function H2({ id, index, children }: { id: string; index: string; children: Reac
   return (
     <h2
       id={id}
-      className="mt-14 text-[15px] lowercase tracking-[0.15em]"
+      className="essay-h2 mt-14 text-[15px] lowercase tracking-[0.15em]"
       style={{ color: "var(--ink)" }}
     >
       <span style={{ color: "var(--faint)" }}>{index}</span> {children}

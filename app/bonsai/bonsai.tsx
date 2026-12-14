@@ -3,8 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FRAME_A, Sprite } from "../components/lost-cat";
 
-// the cat sleeps here sometimes, eyes closed
-const NAP_FRAME = FRAME_A.map((row) => row.replaceAll("o", "X"));
+// the cat sleeps here sometimes, eyes closed: each eye is three rows of the
+// sprite (10 to 12, columns 30-31 and 37-38), and asleep only the middle row
+// is drawn. it used to swap a letter the sprite no longer uses for eyes,
+// which painted the whole cat black.
+const NAP_FRAME = FRAME_A.map((row, y) =>
+  y === 10 || y === 12 ? row.slice(0, 30) + "oo" + row.slice(32, 37) + "oo" + row.slice(39) : row
+);
 
 const STORAGE_KEY = "bonsai";
 const W = 44;

@@ -122,8 +122,11 @@ html[data-theme="ds"] .w98-page :is([class*="text-[24px]"], [class*="text-[26px]
   font: 400 var(--ds-big)/1.25 var(--font-ui) !important;
 }
 
-/* section headings are the black bars */
-html[data-theme="ds"] .w98-doc main h2:not(.list-head *) {
+/* section headings are the black bars. not in essays: a bar every few
+   paragraphs, plus the rules between parts, was a page of lines (russell:
+   "theres so many lines"). an essay's numbered headings are plain, larger
+   text; only its part titles keep the bar */
+html[data-theme="ds"] .w98-doc main h2:not(.list-head *):not(.essay-h2) {
   margin-inline: -4px;
   padding: 0 4px;
   background: #000;
@@ -137,13 +140,22 @@ html[data-theme="ds"] .w98-doc main h2:not(.list-head *) {
   image-rendering: pixelated;
 }
 
-html[data-theme="ds"] .w98-doc main h2:not(.list-head *) * {
+html[data-theme="ds"] .w98-doc main h2:not(.list-head *):not(.essay-h2) * {
   color: #fff !important;
 }
 
-/* an essay's "## 01" is set in the accent, which is unreadable on black */
-html[data-theme="ds"] .w98-doc main h2::before {
-  color: #f3e300 !important;
+html[data-theme="ds"] .w98-doc main h2.essay-h2 {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* the spines' titles run down the spine: one line, no leading, or the text
+   is wider than a thin book. 10px is the font at one screen pixel each */
+html[data-theme="ds"] .w98-doc .spine span {
+  font: 400 10px/1 var(--font-ui);
+  letter-spacing: 0 !important;
 }
 
 /* ── the masthead: the bar along the top of the screen ───────────────── */
@@ -196,7 +208,9 @@ html[data-theme="ds"] .window-body {
 /* the title bar is the tab in the box's top left corner, and no longer a
    handle to drag by */
 html[data-theme="ds"] .title-bar {
-  display: inline-flex;
+  /* block-level on purpose: as an inline box the tab rode its line's
+     baseline and sat a pixel below the box's top edge */
+  display: flex;
   justify-content: flex-start;
   width: fit-content;
   max-width: calc(100% + 8px);
@@ -760,7 +774,9 @@ html[data-theme="ds"] .hit-digits {
 }
 
 /* ── the clock and the calendar: what the handheld showed on its top
-   screen. drawn by ds-widgets.tsx, desktop only, in sydney's time ─────── */
+   screen. drawn by ds-widgets.tsx, desktop only, in sydney's time. sized
+   after ds.css's own widgets, where the font is 10px: one screen pixel per
+   font pixel (russell: "u see here how the pixels r much smaller") ──── */
 
 .ds-widgets {
   display: none;
@@ -771,70 +787,92 @@ html[data-theme="ds"] .hit-digits {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
   }
 }
 
 .ds-clock {
   display: block;
-  width: 178px;
-  height: 178px;
-  background: #fff;
-  border: 2px solid var(--ds-line);
+  width: 156px;
+  height: 156px;
+  border: 1px solid var(--ds-edge);
+  background:
+    repeating-linear-gradient(to right, transparent, transparent 25px, #c3c3c3 25px, #c3c3c3 26px),
+    repeating-linear-gradient(#fff, #fff 2px, #e3e3e3 2px, #e3e3e3 3px);
 }
 
 .ds-clock text {
-  font: 400 20px/1 var(--font-ui);
+  font: 400 30px/1 var(--font-ui);
   fill: var(--ds-line);
 }
 
 .ds-cal {
-  width: 198px;
   border-collapse: collapse;
   background: #fff;
-  font: 400 var(--ds-fs) / 24px var(--font-ui);
+  font: 400 10px/1 var(--font-ui);
   text-align: center;
+  color: var(--ds-edge);
 }
 
 .ds-cal caption {
   background: #fff;
-  border: 2px solid var(--ds-line);
+  border: 1px solid var(--ds-edge);
   border-bottom: none;
+  font-size: 20px;
+  line-height: 22px;
   letter-spacing: 2px;
+  color: #000;
 }
 
 .ds-cal th,
 .ds-cal td {
-  width: 28px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   padding: 0;
-  border: 2px solid var(--ds-line);
+  border: 1px solid #c3c3c3;
   font-weight: 400;
 }
 
 .ds-cal th {
-  background: var(--ds-edge);
+  background: #595959;
+  border-color: #fff;
   color: #fff;
+}
+
+.ds-cal tr > :first-child {
+  border-left-color: var(--ds-edge);
+}
+
+.ds-cal tr > :last-child {
+  border-right-color: var(--ds-edge);
+}
+
+.ds-cal thead th {
+  border-top-color: var(--ds-edge);
+}
+
+.ds-cal tbody tr:last-child td {
+  border-bottom-color: var(--ds-edge);
 }
 
 /* sunday is red and saturday is blue, down the whole column */
 .ds-cal th:first-child {
-  background: #fb0018;
+  background: #d30000;
 }
 
 .ds-cal th:last-child {
-  background: #0059f3;
+  background: #0041c3;
 }
 
 .ds-cal td:first-child {
-  background: color-mix(in oklab, #fb0018, white 75%);
+  background: #fba2fb;
 }
 
 .ds-cal td:last-child {
-  background: color-mix(in oklab, #0059f3, white 75%);
+  background: #61a2fb;
 }
 
 .ds-cal td[aria-current="date"] {
-  box-shadow: inset 0 0 0 2px var(--ds-edge);
-  background-color: #e3e3e3;
+  background: #c3c3c3;
+  box-shadow: inset 0 0 0 1px var(--ds-edge);
 }
