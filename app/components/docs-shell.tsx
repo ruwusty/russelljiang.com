@@ -32,6 +32,7 @@ function Win({
   title,
   label,
   icon,
+  dsTitle,
   className = "",
   children,
 }: {
@@ -39,6 +40,8 @@ function Win({
   label?: string;
   /** a page icon from public/icons, shown at the left of the title bar */
   icon?: string;
+  /** what the title bar says in the dual-screen theme, where c:\ paths make no sense */
+  dsTitle?: string;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -48,7 +51,14 @@ function Win({
         <div className={`title-bar-text ${label ? "wd" : ""}`} aria-hidden={label ? "true" : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {icon && <img src={`/icons/${icon}.png`} width={16} height={16} alt="" className="title-icon" />}
-          {title}
+          {dsTitle ? (
+            <>
+              <span className="only-98">{title}</span>
+              <span className="only-ds">{dsTitle}</span>
+            </>
+          ) : (
+            title
+          )}
         </div>
         <div className="title-bar-controls" aria-hidden="true">
           <button tabIndex={-1} aria-label="Minimize" />
@@ -115,7 +125,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             </Win>
           </div>
 
-          <Win title={`${path} - russell explorer`} icon={icon} className="w98-main">
+          <Win title={`${path} - russell explorer`} dsTitle={crumb} icon={icon} className="w98-main">
             <MenuBar />
             {/* the command line, dressed as the address bar */}
             <div className="w98-address">

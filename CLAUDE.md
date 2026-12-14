@@ -126,6 +126,22 @@ changing anything visual or touching content.
   colours are a curated exception to the palette). he likes SMALL pixels:
   draw at 1x or 2x, never 3x or more. the home hero was ascii art until he
   went off it; the ascii logos remain in `fastfetch` only.
+- there are TWO themes (14 dec 2026). windows 98 is the default and everything
+  above describes it. the second is a dual-screen handheld from the mid 2000s
+  (`app/ds.css`), the console russell actually grew up with: "the ds is
+  something i was actually alive for", and he may make it the default. it
+  restyles the SAME markup, keyed off `data-theme="ds"` on `<html>`
+  (`app/lib/theme.ts`; remembered in localStorage `rj:theme`, applied before
+  paint by the inline script in `layout.tsx`): the main window is the top
+  screen, the nav + status column is the bottom screen and sticks above the
+  taskbar, nav rows are tiles, tahoma replaces times and the pixel font, the
+  accent is `#0b6fb8`. the gifs window, the contents window and every
+  wingdings label are hidden there. switch with the taskbar button or
+  `theme ds` / `theme 98`. `.only-98` / `.only-ds` show markup in one theme.
+  the look is original: never copy a console maker's logo, menu, font or
+  sounds. its sounds (`theme-controls.tsx`) are web-audio blips made on the
+  spot, OFF until the visitor turns them on. any visual change must now be
+  checked in BOTH themes, in a production build.
 
 ## architecture
 
@@ -206,7 +222,7 @@ main window's address bar. tab completion is
 fish-style: ghost text after the caret, tab or → accepts, and the candidates
 (`COMMANDS` / `ARGS` in command-bar.tsx) sit on the line below.
 commands: `ls`, `cat <page>` (alias `go`), `grep <term>` (searches
-`app/lib/posts.ts`), `fastfetch` (alias `neofetch`: the visitor's own
+`app/lib/posts.ts`), `theme 98|ds`, `fastfetch` (alias `neofetch`: the visitor's own
 browser/os/screen beside a random logo from `app/lib/fetch-logos.ts`, never
 the same twice running; output in `fetch-output.tsx`), plus the older ones.
 the home hero picks its logo from the same file, per request, server side.

@@ -12,6 +12,7 @@
 @import "tailwindcss/src/css/preflight.css" layer(preflight);
 @import "98.css";
 @import "./win98.css";
+@import "./ds.css";
 
 @tailwind base;
 @tailwind components;
