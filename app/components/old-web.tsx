@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DS_COLOURS } from "../lib/ds-colours";
 
 // the small furniture of a 1998 homepage: a hit counter, a cursor
 // trail. each is a few lines on purpose. the ideas are borrowed from
@@ -30,10 +31,10 @@ export function HitCounter() {
   );
 }
 
-const TRAIL_COLOURS = ["#000080", "#1084d0", "#e0789a", "#ffdd00"];
 
-/** little stars that fall off the pointer. mouse only, and never under
- *  reduced motion. */
+/** little pixel stars that fall off the pointer, in the handheld's sixteen
+ *  colours (the shape is .trail-star in win98.css). mouse only, and never
+ *  under reduced motion. */
 export function CursorTrail() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -47,13 +48,16 @@ export function CursorTrail() {
       last = now;
       const star = document.createElement("span");
       star.className = "trail-star";
-      star.textContent = "✦";
       star.setAttribute("aria-hidden", "true");
+      // under the wrist of the pointing hand, which is 32px tall with the
+      // fingertip at its top: any higher and a star starts out behind the
+      // cursor image (russell, 14 dec 2026: "can i have the cursor trail",
+      // of a trail that was already running)
       star.style.left = `${e.clientX + 8}px`;
-      star.style.top = `${e.clientY + 10}px`;
-      star.style.color = TRAIL_COLOURS[n++ % TRAIL_COLOURS.length];
+      star.style.top = `${e.clientY + 30}px`;
+      star.style.color = DS_COLOURS[n++ % DS_COLOURS.length];
       document.body.appendChild(star);
-      setTimeout(() => star.remove(), 600);
+      setTimeout(() => star.remove(), 700);
     };
     window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);

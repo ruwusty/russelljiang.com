@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { startupChime } from "./sound-toggle";
+import { DS_COLOURS, DS_INKS } from "../lib/ds-colours";
 
 // the handheld's start screen, once per tab: the name arrives on the top
 // screen, a notice sits on the bottom one, and a tap goes on to the site.
@@ -23,7 +24,8 @@ const KEY = "rj:booted";
 export const BOOT_SCRIPT = `try{if(sessionStorage.getItem("${KEY}")||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))document.documentElement.dataset.booted=""}catch(e){}`;
 
 const NAME = "russell jiang";
-const COLOURS = ["#0059f3", "#d30000", "#e36100", "#1c9a00", "#8a00d3"];
+// the strip under the name: the sixteen colours as sixteen equal blocks
+const STRIP = `linear-gradient(to right, ${DS_COLOURS.map((c, i) => `${c} ${(i * 100) / 16}% ${((i + 1) * 100) / 16}%`).join(", ")})`;
 // the stars: left %, top %, delay in seconds
 const STARS = [
   [12, 22, 0], [86, 18, 0.5], [24, 74, 0.9], [74, 78, 0.3],
@@ -87,17 +89,17 @@ export function BootScreen() {
           <span
             key={i}
             className="ds-boot-star"
-            style={{ "--x": `${x}%`, "--y": `${y}%`, "--d": `${d}s`, color: COLOURS[i % COLOURS.length] } as React.CSSProperties}
+            style={{ "--x": `${x}%`, "--y": `${y}%`, "--d": `${d}s`, color: DS_COLOURS[(i * 5 + 2) % DS_COLOURS.length] } as React.CSSProperties}
           />
         ))}
         <span className="ds-boot-name">
           {NAME.split("").map((ch, i) => (
-            <span key={i} style={{ "--i": i, "--c": COLOURS[i % COLOURS.length] } as React.CSSProperties}>
+            <span key={i} style={{ "--i": i, "--c": DS_INKS[i % DS_INKS.length] } as React.CSSProperties}>
               {ch === " " ? "\u00a0" : ch}
             </span>
           ))}
         </span>
-        <span className="ds-boot-strip" />
+        <span className="ds-boot-strip" style={{ background: STRIP }} />
       </span>
       <span className="ds-boot-bottom" aria-hidden="true">
         <span className="ds-boot-note">

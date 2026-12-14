@@ -18,11 +18,16 @@ read this before changing anything visual or touching content.
   coloured name tab; nav rows are tinted buttons; `h2`s in the document are
   black bars. accent `#0059f3`, visited `#8a00d3`, focus ring `#e36100`. the
   font is "ds-system" for document and chrome alike. its own pixel is a tenth
-  of its size, so `--ds-fs: 13px` draws 1.3px pixels (it was ds.css's 17px;
-  russell: "the pixel font is too big", "the specific pixels should be
-  smaller"). all small text is forced to `--ds-fs` and headings to `--ds-big`
-  (26px) by attribute selectors on the tailwind size utilities; tune the
-  variables, not the pages. courier stays for what must line up.
+  of its size, so `--ds-fs: 10px` is one screen pixel per font pixel and
+  `--ds-big: 20px` is two, both sharp. it was ds.css's 17px, then 13px
+  (russell: "the pixel font is too big", "the specific pixels should be
+  smaller"), then 10px, "like the calendar", on 14 dec 2026. at 150% display
+  scaling the three variables are a third bigger: two device pixels per font
+  pixel, about the physical size on his laptop panel that 10px is on his
+  monitor. all small text is forced to `--ds-fs` and headings to `--ds-big`
+  by attribute selectors on the tailwind size utilities; tune the
+  variables, not the pages. "the ds colours" are the handheld's sixteen, in
+  `app/lib/ds-colours.ts`: use that list, do not pick new ones. courier stays for what must line up.
 - the side column carries a clock and this month's calendar
   (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
   its top screen. our own markup, not ds.css's 140kb web components. the
@@ -172,7 +177,7 @@ read this before changing anything visual or touching content.
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (stars falling off the
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (pixel stars in the sixteen ds colours of `app/lib/ds-colours.ts`, falling from under the
   pointer; mouse only), off under reduced motion. the home page's marquee
   was removed on 10 dec 2026 at russell's request. every page has a 16x16
   pixel icon in `public/icons/`, drawn by the same script and named after
@@ -185,7 +190,7 @@ read this before changing anything visual or touching content.
   `prefers-reduced-motion`. adding one means adding it HERE. the start
   screen (above) has its own set, all in `ds.css` under `.ds-boot`: the
   screens coming up out of black, the letters dropping in colour and the wave
-  that keeps running along them, the twinkling pixel stars, the colour strip
+  that keeps running along them, the twinkling pixel stars, the sixteen-colour strip
   growing under the name, the blinking prompt, and the two screens parting on
   the tap (russell, 14 dec 2026: "can u make the startup intro a bit more
   flashy"). under reduced motion none of it moves and the tap goes straight

@@ -50,12 +50,14 @@ html[data-theme="ds"] {
   --ds-edge: #494949;
   --ds-focus: #e36100;
   --ds-line: #a2a2a2;
-  /* the font's own pixel is a tenth of its size: 13px draws 1.3px pixels.
-     it was 17px, ds.css's own size; russell: "the pixel font is too big",
-     "the specific pixels should be smaller". tune the three here */
-  --ds-fs: 13px;
-  --ds-lh: 20px;
-  --ds-big: 26px;
+  /* the font's own pixel is a tenth of its size, so 10px is one screen pixel
+     per font pixel and 20px is two: both sharp. it was 17px (ds.css's own
+     size), then 13px; russell: "the pixel font is too big", "the specific
+     pixels should be smaller", and yes to 10px, "like the calendar" (14 dec
+     2026). tune the three here, and the 150% copy further down */
+  --ds-fs: 10px;
+  --ds-lh: 16px;
+  --ds-big: 20px;
   --ds-box: url("/ds/images/pictochat_message_border.png") 8 / auto / 0 space round;
   /* a corner with one 2px step cut out of it */
   --ds-cut: polygon(
@@ -115,6 +117,13 @@ html[data-theme="ds"] .w98-status .window-body *,
 html[data-theme="ds"] .w98-outline .window-body * {
   font-size: var(--ds-fs) !important;
   line-height: var(--ds-lh);
+}
+
+/* two that set their size where the selectors above cannot see it: a
+   table's column heads (tailwind's [&>span]:text-[13px]) and the hit counter */
+html[data-theme="ds"] .w98-page [class*="[&>span]:text-"] > span,
+html[data-theme="ds"] .hit-counter {
+  font-size: var(--ds-fs);
 }
 
 html[data-theme="ds"] h1.display,
@@ -297,6 +306,8 @@ html[data-theme="ds"] .picto-msg > header {
   height: 26px;
   margin: -4px 8px 0 -8px;
   padding: 0 8px;
+  /* the tab's own height: the name sits in the middle of it */
+  line-height: 26px;
   vertical-align: top;
   white-space: nowrap;
   background: color-mix(in oklab, var(--tab, #0059f3), white 50%);
@@ -678,11 +689,14 @@ html[data-theme="ds"] .statusbar [style*="--rose"] {
   }
 }
 
-/* at 150% display scaling 13.33px puts each font pixel on exactly two
-   device pixels */
+/* at 150% display scaling 10px would put each font pixel on one and a half
+   device pixels and smear. a third bigger puts it on exactly two, which on a
+   150% laptop panel is about the physical size of 10px on a desktop monitor */
 @media (resolution: 1.5dppx) {
   html[data-theme="ds"] {
     --ds-fs: 13.33px;
+    --ds-lh: 21.33px;
+    --ds-big: 26.67px;
   }
 }
 
@@ -981,12 +995,12 @@ html[data-booted] .ds-boot {
   }
 }
 
-/* a strip of the five colours under the name, growing out from the middle
+/* a strip of the handheld's sixteen colours under the name (the colours come
+   from lib/ds-colours.ts by way of the markup), growing out from the middle
    once the last letter is down */
 .ds-boot-strip {
-  width: min(300px, 70%);
+  width: min(320px, 80%);
   height: 8px;
-  background: linear-gradient(to right, #0059f3 20%, #d30000 20% 40%, #e36100 40% 60%, #1c9a00 60% 80%, #8a00d3 80%);
   animation: ds-boot-strip 0.4s steps(8) 1.5s both;
 }
 
