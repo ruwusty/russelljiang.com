@@ -116,6 +116,9 @@ export default function VibeCodingPost() {
 
       <div className="hrule my-8" />
 
+      {/* the same column as .essay in globals.css, which the mdx essays get
+          from EssayLayout: change the two together */}
+      <div className="max-w-[90ch]">
       <P>
         Vibe coding is a great way to make sure nobody understands what is going on. It might
         fly under the radar for frontend — but in data science, that&apos;s a liability.
@@ -342,6 +345,7 @@ export default function VibeCodingPost() {
           </li>
         ))}
       </ol>
+      </div>
     </DocsShell>
   );
 }

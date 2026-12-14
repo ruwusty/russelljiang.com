@@ -85,6 +85,9 @@ export default function SameShapePost() {
 
       <div className="hrule my-8" />
 
+      {/* the same column as .essay in globals.css, which the mdx essays get
+          from EssayLayout: change the two together */}
+      <div className="max-w-[90ch]">
       <P>
         i spent an evening that was supposed to be econometrics homework and ended up somewhere
         near the foundations of physics. it wasn’t a detour. the whole point is that it <Em>wasn’t</Em> a
@@ -385,6 +388,7 @@ export default function SameShapePost() {
           for yourself ■
         </Strong>
       </P>
+      </div>
 
       <p
         className="mt-14 pt-4 text-[13px] lowercase italic leading-[1.7]"

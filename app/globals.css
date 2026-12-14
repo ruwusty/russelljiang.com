@@ -363,7 +363,8 @@ button:focus-visible,
   line-height: 1.9;
   /* 540px at the 10px font, three quarters of the 720px page. it was 70ch
      until the font shrank and left half the page empty; russell picked this
-     from a side by side of 70ch, 90ch and full width (15 dec 2026) */
+     from a side by side of 70ch, 90ch and full width (15 dec 2026). the two
+     hand-rolled essays carry the same number as max-w-[90ch] */
   max-width: 90ch;
 }
 
