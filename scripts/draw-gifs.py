@@ -436,56 +436,37 @@ save("globe", [globe(360 * i / FRAMES) for i in range(FRAMES)], 110)
 
 
 # ── cursors ─────────────────────────────────────────────────────────────
-# the site's own pointer and hand, drawn pixel by pixel. png, not svg: safari
-# will not take an svg cursor. X is the black outline, o the white inside.
+# the site's own pointer: a stylus, since the handheld had no mouse. over
+# anything clickable it taps (three orange ticks at the tip). png, not svg:
+# safari will not take an svg cursor. X is the black outline, o the white
+# barrel, g the grey tip and cap, r the tap marks. the hot spot is the tip:
+# 0 0 for the stylus, 3 3 for the tap (win98.css, --cur-arrow / --cur-hand).
 CURSORS = Path(__file__).resolve().parent.parent / "public" / "cursors"
 CURSORS.mkdir(parents=True, exist_ok=True)
 
-ARROW = [
-    "X...........",
-    "XX..........",
-    "XoX.........",
-    "XooX........",
-    "XoooX.......",
-    "XooooX......",
-    "XoooooX.....",
-    "XooooooX....",
-    "XoooooooX...",
-    "XooooooooX..",
-    "XoooooXXXXX.",
-    "XooXooX.....",
-    "XoX.XooX....",
-    "XX..XooX....",
-    "X....XooX...",
-    ".....XooX...",
-    "......XooX..",
-    "......XooX..",
-    ".......XX...",
+STYLUS = [
+    "XX..............",
+    "XgXX............",
+    ".XggX...........",
+    ".XgooX..........",
+    "..XoooX.........",
+    "...XoooX........",
+    "....XoooX.......",
+    ".....XoooX......",
+    "......XoooX.....",
+    ".......XoooX....",
+    "........XoooX...",
+    ".........XoooX..",
+    "..........XoogX.",
+    "...........XggX.",
+    "............XX..",
 ]
 
-HAND = [
-    ".....XX..........",
-    "....XooX.........",
-    "....XooX.........",
-    "....XooX.........",
-    "....XooX.........",
-    "....XooXXX.......",
-    "....XooXooXXX....",
-    "....XooXooXooXX..",
-    "XXX.XooXooXooXoX.",
-    "XooXXooooooooXooX",
-    "XoooXoooooooooooX",
-    ".XooXoooooooooooX",
-    "..XoooooooooooooX",
-    "..XoooooooooooooX",
-    "...XooooooooooooX",
-    "...XoooooooooooX.",
-    "....XooooooooooX.",
-    "....XooooooooooX.",
-    ".....XooooooooX..",
-    ".....XooooooooX..",
-    ".....XXXXXXXXXX..",
-]
+# the same stylus moved 3px down and right, with the ticks in the corner
+TAP = ["...r" + "." * 15, "." * 19, "." * 19, "r.." + STYLUS[0]] + ["..." + row for row in STYLUS[1:]]
+TAP[1] = ".r." + "." * 16
+
+CURSOR_PAL = {"X": (0, 0, 0, 255), "o": (255, 255, 255, 255), "g": (162, 162, 162, 255), "r": (227, 97, 0, 255)}
 
 
 def cursor(name, rows):
@@ -494,13 +475,13 @@ def cursor(name, rows):
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch != ".":
-                px[x, y] = (0, 0, 0, 255) if ch == "X" else (255, 255, 255, 255)
+                px[x, y] = CURSOR_PAL[ch]
     img.save(CURSORS / f"{name}.png")
     print("cursor", name, img.size)
 
 
-cursor("arrow", ARROW)
-cursor("hand", HAND)
+cursor("stylus", STYLUS)
+cursor("stylus-tap", TAP)
 
 
 # ── page icons ──────────────────────────────────────────────────────────

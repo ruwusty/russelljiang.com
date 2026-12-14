@@ -620,8 +620,8 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
    `cursor: pointer` inline. text fields keep the system i-beam, and the
    paint canvas sets its own per tool. */
 :root {
-  --cur-arrow: url("/cursors/arrow.png") 0 0, default;
-  --cur-hand: url("/cursors/hand.png") 5 0, pointer;
+  --cur-arrow: url("/cursors/stylus.png") 0 0, default;
+  --cur-hand: url("/cursors/stylus-tap.png") 3 3, pointer;
 }
 
 html {

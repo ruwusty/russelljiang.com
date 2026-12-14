@@ -3,6 +3,7 @@ import { CatCameo } from "./cat-cameo";
 import { CommandProvider, MenuBar, Prompt, StatusBar } from "./command-bar";
 import { Kaomoji } from "./kaomoji";
 import { CursorTrail, DragWindows, RandomGif } from "./old-web";
+import { DsWidgets } from "./ds-widgets";
 import { RmTheater } from "./rm-theater";
 import { Sidebar } from "./sidebar";
 import { StatusStrip } from "./status-strip";
@@ -105,6 +106,8 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
             <Win title="Explorer" label="site navigation" className="w98-nav">
               <Sidebar />
             </Win>
+            {/* the handheld's top screen: a clock and this month. desktop only */}
+            <DsWidgets />
             <Win title="Status" label="status" className="w98-status">
               <StatusStrip />
             </Win>

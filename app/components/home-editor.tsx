@@ -249,7 +249,7 @@ export function HomeEditor({
       {(content.now || password) && (
         <div className="window notepad mt-8" aria-label="now.txt">
           <div className="title-bar">
-            <div className="title-bar-text">now.txt - notepad</div>
+            <div className="title-bar-text">now.txt</div>
           </div>
           <div className="window-body">
             {editing === "now" ? (

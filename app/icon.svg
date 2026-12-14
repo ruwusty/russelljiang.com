@@ -1,24 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <!-- the mark: a 16px windows 98 window with an r in it. drawn on the pixel
-       grid, one unit = one pixel at favicon size, so it stays sharp. the
-       bevel is 98's: light on the top-left, dark on the bottom-right. -->
-  <rect width="16" height="16" fill="#0a0a0a"/>
-  <rect width="15" height="15" fill="#ffffff"/>
-  <rect x="1" y="1" width="14" height="14" fill="#808080"/>
-  <rect x="1" y="1" width="13" height="13" fill="#c0c0c0"/>
-  <!-- title bar, with a close button -->
-  <rect x="2" y="2" width="11" height="3" fill="#000080"/>
-  <rect x="10" y="3" width="2" height="1" fill="#c0c0c0"/>
-  <!-- the document -->
-  <rect x="2" y="6" width="11" height="7" fill="#ffffff"/>
+  <!-- the mark: one of the site's message boxes, 16px, with a name tab and
+       an r in it. drawn on the pixel grid, one unit = one pixel at favicon
+       size, so it stays sharp. the corners are cut by a pixel, as the big
+       ones are. -->
+  <rect x="1" width="14" height="16" fill="#494949"/>
+  <rect y="1" width="16" height="14" fill="#494949"/>
+  <rect x="1" y="1" width="14" height="14" fill="#ffffff"/>
+  <!-- the name tab -->
+  <rect x="1" y="1" width="8" height="4" fill="#80acf9"/>
+  <rect x="9" y="1" width="1" height="4" fill="#494949"/>
+  <rect x="1" y="5" width="9" height="1" fill="#494949"/>
   <!-- r -->
-  <g fill="#000080">
-    <rect x="5" y="7" width="1" height="6"/>
-    <rect x="6" y="7" width="3" height="1"/>
-    <rect x="9" y="8" width="1" height="1"/>
-    <rect x="6" y="9" width="3" height="1"/>
-    <rect x="7" y="10" width="1" height="1"/>
-    <rect x="8" y="11" width="1" height="1"/>
-    <rect x="9" y="12" width="1" height="1"/>
+  <g fill="#0059f3">
+    <rect x="5" y="8" width="1" height="6"/>
+    <rect x="6" y="8" width="3" height="1"/>
+    <rect x="9" y="9" width="1" height="1"/>
+    <rect x="6" y="10" width="3" height="1"/>
+    <rect x="7" y="11" width="1" height="1"/>
+    <rect x="8" y="12" width="1" height="1"/>
+    <rect x="9" y="13" width="1" height="1"/>
   </g>
 </svg>

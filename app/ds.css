@@ -50,6 +50,12 @@ html[data-theme="ds"] {
   --ds-edge: #494949;
   --ds-focus: #e36100;
   --ds-line: #a2a2a2;
+  /* the font's own pixel is a tenth of its size: 13px draws 1.3px pixels.
+     it was 17px, ds.css's own size; russell: "the pixel font is too big",
+     "the specific pixels should be smaller". tune the three here */
+  --ds-fs: 13px;
+  --ds-lh: 20px;
+  --ds-big: 26px;
   --ds-box: url("/ds/images/pictochat_message_border.png") 8 / auto / 0 space round;
   /* a corner with one 2px step cut out of it */
   --ds-cut: polygon(
@@ -86,8 +92,8 @@ html[data-theme="ds"] ::selection {
   color: #fff;
 }
 
-/* ── type: the font is drawn for 17px, so everything small becomes 17px
-   and everything big becomes twice that. the pages size themselves with
+/* ── type: one size for everything small (--ds-fs) and twice that for
+   everything big. the pages size themselves with
    tailwind utilities, hence the attribute selectors ───────────────────── */
 
 html[data-theme="ds"] .w98-doc,
@@ -98,8 +104,8 @@ html[data-theme="ds"] :is(.w98-page, .statusbar) :is(
   [class*="text-[14px]"], [class*="text-[15px]"], [class*="text-[16px]"], [class*="text-[19px]"],
   [class*="text-[20px]"]
 ) {
-  font-size: 17px;
-  line-height: 26px;
+  font-size: var(--ds-fs);
+  line-height: var(--ds-lh);
   -webkit-font-smoothing: auto;
 }
 
@@ -107,13 +113,13 @@ html[data-theme="ds"] .w98-nav nav,
 html[data-theme="ds"] .w98-nav nav *,
 html[data-theme="ds"] .w98-status .window-body *,
 html[data-theme="ds"] .w98-outline .window-body * {
-  font-size: 17px !important;
-  line-height: 26px;
+  font-size: var(--ds-fs) !important;
+  line-height: var(--ds-lh);
 }
 
 html[data-theme="ds"] h1.display,
 html[data-theme="ds"] .w98-page :is([class*="text-[24px]"], [class*="text-[26px]"], [class*="text-[28px]"], [class*="text-[30px]"]) {
-  font: 400 34px/40px var(--font-ui) !important;
+  font: 400 var(--ds-big)/1.25 var(--font-ui) !important;
 }
 
 /* section headings are the black bars */
@@ -125,9 +131,9 @@ html[data-theme="ds"] .w98-doc main h2:not(.list-head *) {
   border-image: url("/ds/images/pictochat_status.png") 8 / auto / 0 space round;
   clip-path: var(--ds-cut4);
   color: #fff !important;
-  font-size: 17px;
+  font-size: var(--ds-fs);
   font-weight: 400;
-  line-height: 26px;
+  line-height: var(--ds-lh);
   image-rendering: pixelated;
 }
 
@@ -154,7 +160,7 @@ html[data-theme="ds"] .w98-masthead {
 }
 
 html[data-theme="ds"] .w98-name {
-  font: 400 17px/26px var(--font-ui);
+  font: 400 var(--ds-fs)/var(--ds-lh) var(--font-ui);
   color: #000;
 }
 
@@ -165,7 +171,7 @@ html[data-theme="ds"] .w98-kaomoji {
 html[data-theme="ds"] .w98-masthead .w98-elsewhere a,
 html[data-theme="ds"] .w98-masthead .w98-elsewhere a:visited {
   color: #000;
-  font: 400 17px/26px var(--font-ui);
+  font: 400 var(--ds-fs)/var(--ds-lh) var(--font-ui);
 }
 
 /* ── boxes: every window is a white message box with a name tab ──────── */
@@ -194,8 +200,8 @@ html[data-theme="ds"] .title-bar {
   justify-content: flex-start;
   width: fit-content;
   max-width: calc(100% + 8px);
-  min-width: 118px;
-  height: 30px;
+  min-width: 96px;
+  height: 26px;
   margin: -4px 0 0 -8px;
   padding: 0 8px;
   background: color-mix(in oklab, var(--tab, #0059f3), white 50%);
@@ -208,7 +214,7 @@ html[data-theme="ds"] .title-bar {
 html[data-theme="ds"] .title-bar-text {
   margin: 0;
   color: #000;
-  font: 400 17px/26px var(--font-ui);
+  font: 400 var(--ds-fs)/var(--ds-lh) var(--font-ui);
   letter-spacing: 0;
   -webkit-font-smoothing: auto;
 }
@@ -273,8 +279,8 @@ html[data-theme="ds"] .picto-msg {
 /* the message starts on the tab's own line and wraps underneath it */
 html[data-theme="ds"] .picto-msg > header {
   display: inline-block;
-  min-width: 118px;
-  height: 30px;
+  min-width: 96px;
+  height: 26px;
   margin: -4px 8px 0 -8px;
   padding: 0 8px;
   vertical-align: top;
@@ -288,7 +294,7 @@ html[data-theme="ds"] .picto-msg > header {
 html[data-theme="ds"] .picto-meta {
   display: block;
   text-align: right;
-  font-size: 17px;
+  font-size: var(--ds-fs);
   color: #595959;
 }
 
@@ -389,8 +395,8 @@ html[data-theme="ds"] .w98-nav .nav-row {
   display: flex;
   justify-content: center;
   gap: 8px;
-  min-width: 132px;
-  height: 36px;
+  min-width: 120px;
+  height: 32px;
   margin: 0;
   padding: 0 8px;
   background: var(--tint, #808080) url("/ds/images/button.png") center / 100% 100% no-repeat;
@@ -470,7 +476,7 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
    their looks. the library's spines are buttons too, and opt out ──────── */
 
 :where(html[data-theme="ds"]) button:where(:not(.spine)) {
-  height: 36px;
+  height: 28px;
   min-height: 0;
   min-width: 75px;
   padding: 0 12px;
@@ -481,7 +487,7 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
   box-shadow: none;
   clip-path: var(--ds-cut);
   color: #000;
-  font: 400 17px/1 var(--font-ui);
+  font: 400 var(--ds-fs)/1 var(--font-ui);
   text-shadow: none;
   image-rendering: pixelated;
   -webkit-font-smoothing: auto;
@@ -508,7 +514,8 @@ html[data-theme="ds"] .paint button[aria-pressed="true"] {
 }
 
 html[data-theme="ds"] .paint-sizes button {
-  width: 36px;
+  width: 28px;
+  height: 28px;
 }
 
 :where(html[data-theme="ds"]) :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], select, textarea) {
@@ -516,11 +523,11 @@ html[data-theme="ds"] .paint-sizes button {
   border: 2px solid #000;
   border-radius: 0;
   box-shadow: none;
-  font: 400 17px/26px var(--font-ui);
+  font: 400 var(--ds-fs)/var(--ds-lh) var(--font-ui);
 }
 
 :where(html[data-theme="ds"]) :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], select) {
-  height: 34px;
+  height: 28px;
   padding: 0 6px;
 }
 
@@ -534,7 +541,7 @@ html[data-theme="ds"] .paint-sizes button {
 }
 
 :where(html[data-theme="ds"]) :is(label, legend, option) {
-  font: 400 17px/26px var(--font-ui);
+  font: 400 var(--ds-fs)/var(--ds-lh) var(--font-ui);
   -webkit-font-smoothing: auto;
 }
 
@@ -612,7 +619,7 @@ html[data-theme="ds"] .statusbar {
 
 html[data-theme="ds"] .seg,
 html[data-theme="ds"] .seg-r {
-  height: 26px;
+  height: 22px;
   background: transparent;
   box-shadow: none;
   color: inherit;
@@ -635,7 +642,7 @@ html[data-theme="ds"] .statusbar [style*="--rose"] {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  height: 26px;
+  height: 22px;
   margin: 0 2px;
   padding: 0 8px;
   white-space: nowrap;
@@ -655,4 +662,179 @@ html[data-theme="ds"] .statusbar [style*="--rose"] {
   html[data-theme="ds"] .w98-doc {
     padding: 12px 6px 24px;
   }
+}
+
+/* at 150% display scaling 13.33px puts each font pixel on exactly two
+   device pixels */
+@media (resolution: 1.5dppx) {
+  html[data-theme="ds"] {
+    --ds-fs: 13.33px;
+  }
+}
+
+/* ── what was still windows 98: checkboxes, minesweeper, paint's swatches,
+   the hit counter ───────────────────────────────────────────────────── */
+
+html[data-theme="ds"] input[type="checkbox"] + label {
+  margin-left: 23px;
+  line-height: var(--ds-lh);
+}
+
+html[data-theme="ds"] input[type="checkbox"] + label::before {
+  box-sizing: border-box;
+  top: 1px;
+  left: -23px;
+  width: 17px;
+  height: 17px;
+  background: #fff;
+  border: 2px solid var(--ds-edge);
+  box-shadow: none;
+}
+
+/* 98.css's 7px tick, centred in the 17px box */
+html[data-theme="ds"] input[type="checkbox"]:checked + label::after {
+  top: 6px;
+  left: -18px;
+}
+
+html[data-theme="ds"] input[type="checkbox"]:focus-visible + label {
+  outline: 2px solid var(--ds-focus);
+}
+
+html[data-theme="ds"] .mines-head {
+  background: #e3e3e3;
+  border: 2px solid var(--ds-line);
+  box-shadow: none;
+}
+
+/* the counters: white on the dark of the handheld's info boxes */
+html[data-theme="ds"] .mines-lcd {
+  background: #282828;
+  color: #fff;
+  font: 400 20px/1 var(--font-ui);
+  letter-spacing: 0;
+  padding: 3px 6px;
+}
+
+html[data-theme="ds"] .mines-grid {
+  padding: 0;
+  background: #fff;
+  border: 2px solid var(--ds-edge);
+  box-shadow: none;
+}
+
+/* a covered square is the square button; an open one is a cell of the grid.
+   the numbers keep the colours they have always had */
+html[data-theme="ds"] .mines-cell {
+  background: #808080 url("/ds/images/button_square.png") center / 100% 100% no-repeat;
+  background-blend-mode: hard-light;
+  box-shadow: inset 0 0 0 1px var(--ds-edge);
+  image-rendering: pixelated;
+}
+
+html[data-theme="ds"] .mines-cell:active:not(.open) {
+  background-image: url("/ds/images/button_square_active.png");
+}
+
+html[data-theme="ds"] .mines-cell.open {
+  background: #fff;
+  box-shadow: inset -2px -2px #e3e3e3;
+}
+
+html[data-theme="ds"] .mines-cell.boom {
+  background: #fb0018;
+}
+
+html[data-theme="ds"] .mines-cell:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+
+html[data-theme="ds"] .paint-swatch {
+  box-shadow: inset 0 0 0 1px var(--ds-edge);
+}
+
+html[data-theme="ds"] .hit-digits {
+  background: var(--ds-edge);
+  box-shadow: none;
+}
+
+/* ── the clock and the calendar: what the handheld showed on its top
+   screen. drawn by ds-widgets.tsx, desktop only, in sydney's time ─────── */
+
+.ds-widgets {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ds-widgets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.ds-clock {
+  display: block;
+  width: 178px;
+  height: 178px;
+  background: #fff;
+  border: 2px solid var(--ds-line);
+}
+
+.ds-clock text {
+  font: 400 20px/1 var(--font-ui);
+  fill: var(--ds-line);
+}
+
+.ds-cal {
+  width: 198px;
+  border-collapse: collapse;
+  background: #fff;
+  font: 400 var(--ds-fs) / 24px var(--font-ui);
+  text-align: center;
+}
+
+.ds-cal caption {
+  background: #fff;
+  border: 2px solid var(--ds-line);
+  border-bottom: none;
+  letter-spacing: 2px;
+}
+
+.ds-cal th,
+.ds-cal td {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--ds-line);
+  font-weight: 400;
+}
+
+.ds-cal th {
+  background: var(--ds-edge);
+  color: #fff;
+}
+
+/* sunday is red and saturday is blue, down the whole column */
+.ds-cal th:first-child {
+  background: #fb0018;
+}
+
+.ds-cal th:last-child {
+  background: #0059f3;
+}
+
+.ds-cal td:first-child {
+  background: color-mix(in oklab, #fb0018, white 75%);
+}
+
+.ds-cal td:last-child {
+  background: color-mix(in oklab, #0059f3, white 75%);
+}
+
+.ds-cal td[aria-current="date"] {
+  box-shadow: inset 0 0 0 2px var(--ds-edge);
+  background-color: #e3e3e3;
 }

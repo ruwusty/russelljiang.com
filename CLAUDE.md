@@ -17,9 +17,18 @@ read this before changing anything visual or touching content.
   message box; every other `.window` is a white box whose title bar is a
   coloured name tab; nav rows are tinted buttons; `h2`s in the document are
   black bars. accent `#0059f3`, visited `#8a00d3`, focus ring `#e36100`. the
-  font is "ds-system" for document and chrome alike, drawn for 17px: small
-  text is forced to 17px and headings to 34px by attribute selectors on the
-  tailwind size utilities. courier stays for what must line up.
+  font is "ds-system" for document and chrome alike. its own pixel is a tenth
+  of its size, so `--ds-fs: 13px` draws 1.3px pixels (it was ds.css's 17px;
+  russell: "the pixel font is too big", "the specific pixels should be
+  smaller"). all small text is forced to `--ds-fs` and headings to `--ds-big`
+  (26px) by attribute selectors on the tailwind size utilities; tune the
+  variables, not the pages. courier stays for what must line up.
+- the side column carries a clock and this month's calendar
+  (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
+  its top screen. our own markup, not ds.css's 140kb web components. the
+  second hand is one more animation; under reduced motion it is not drawn
+  and the face moves once a minute. the favicon (`app/icon.svg`) and the link
+  preview (`opengraph-image.tsx`) are the same message box in miniature.
 - ds.css is NOT imported (its rules live in cascade layers and lose to
   98.css; its components are fixed-size). `app/ds.css` borrows its images and
   font, vendored in `public/ds/` with its licence, and its recipes: 8px
@@ -144,10 +153,11 @@ read this before changing anything visual or touching content.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
-- the cursor is the site's own: a pixel arrow, and a hand over anything
+- the cursor is the site's own: a pixel stylus, since the handheld had no
+  mouse, and the same stylus tapping (three orange ticks) over anything
   clickable (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, wired
   at the end of `win98.css`). png on purpose: safari ignores svg cursors.
-  russell asked for it sitewide.
+  russell asked for a custom cursor sitewide.
 - kaomoji appear only through the `<Kaomoji>` slot component
   (`app/components/kaomoji.tsx`) — never hardcode new ones into pages.
 - pixel art is the second layer of personality (10 dec 2026; russell: "i dont
