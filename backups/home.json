@@ -7,10 +7,6 @@
         "value": "B. Data Science & Decisions @ UNSW · year 1 of 3"
       },
       {
-        "label": "editor",
-        "value": "nvim, still clueless"
-      },
-      {
         "label": "instruments",
         "value": "clarinet · tenor sax · telecaster"
       },
@@ -35,6 +31,8 @@
       "french philosophy i'm only half sure i understand",
       "training like this site is designed: high intensity, low volume",
       "a properly constructed bowl of pho"
-    ]
+    ],
+    "now": "writing a neural network library in C from scratch",
+    "nowDate": "2026-12-10T06:39:18.833Z"
   }
 }
