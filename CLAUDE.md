@@ -175,17 +175,16 @@ read this before changing anything visual or touching content.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
-- the cursor is the site's own: a white gloved hand pointing up and tilted
-  to the left, a deep blue glow round it and the first player's 1 on the back
-  of the hand, after the console under the television (russell: "can u make
-  the cursor a wii cursor", "wii pointer blue", "with the tilt", "so ccw";
-  the first try was too loose: "not faithful to the original"). redrawn from
-  scratch, not the console's file or a cursor pack's; if he wants the exact
-  one he supplies the `.cur`, which css takes as it is. over anything
-  clickable the glow turns bright cyan
-  (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, which asserts the
-  hot spot that the end of `win98.css` names). png on purpose: safari ignores
-  svg cursors.
+- the cursor is a FOUND file, like the found gifs: `wii-pointer-blue-ccw.cur`
+  from the "wii" set on rw-designer.com (by "cursor mania", licence "custom
+  (contact author)"), converted to `public/cursors/pointer.png` pixel for
+  pixel, hot spot 8 2 (named at the end of `win98.css`). russell pointed at
+  the pack and asked for that file: two drawings of ours came first and he
+  turned both down ("not faithful to the original", "i dont want ur
+  recreation", "i want like the literally exact same curosr"). its ownership
+  is not ours and the design is the console maker's; he chose it. do not
+  redraw or "improve" it. the same image serves over links: the console's
+  pointer did not change either. png, not svg: safari ignores svg cursors.
 - the badges on the home page are drawn as the site's tinted buttons, and
   say things a handheld would ("made with a stylus", "best viewed at
   256x192"). they were bevelled windows 98 badges until 14 dec 2026.

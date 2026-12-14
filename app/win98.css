@@ -615,13 +615,13 @@ a.list-row:focus-visible .list-head :is(h2, h3) {
 
 /* ── the cursor ─────────────────────────────────────────────────────── */
 
-/* the site's own arrow and hand (public/cursors/, drawn by
-   scripts/draw-gifs.py). the hand rule is !important because some links set
-   `cursor: pointer` inline. text fields keep the system i-beam, and the
+/* one found cursor for both (public/cursors/pointer.png: see CLAUDE.md; the
+   numbers are its hot spot, the fingertip, as its .cur file gave it). the
+   hand rule is !important because some links set `cursor: pointer` inline. text fields keep the system i-beam, and the
    paint canvas sets its own per tool. */
 :root {
-  --cur-arrow: url("/cursors/pointer.png") 6 4, default;
-  --cur-hand: url("/cursors/pointer-over.png") 6 4, pointer;
+  --cur-arrow: url("/cursors/pointer.png") 8 2, default;
+  --cur-hand: url("/cursors/pointer.png") 8 2, pointer;
 }
 
 html {
