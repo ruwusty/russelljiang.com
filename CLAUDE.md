@@ -154,7 +154,7 @@ read this before changing anything visual or touching content.
   two-tone rule.
 - mdx essays get their outline from their own `## headings`
   (`outlineFor()` in `essay-layout.tsx`); essay body is `--ink`, capped at
-  70ch, and `**bold**` renders in the accent. an essay's numbered headings
+  90ch (540px; russell chose it over 70ch and full width on 15 dec 2026), and `**bold**` renders in the accent. an essay's numbered headings
   (`.essay-h2`, on the mdx ones and the two hand-rolled ones) are plain 20px
   text, NOT black bars, and there is no rule above a part title: with a bar
   every few paragraphs the page was all lines (russell: "theres so many

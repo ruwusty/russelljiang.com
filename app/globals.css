@@ -361,8 +361,10 @@ button:focus-visible,
 .essay {
   counter-reset: essay-section;
   line-height: 1.9;
-  /* a readable measure: mono at the full 720px runs ~85 characters */
-  max-width: 70ch;
+  /* 540px at the 10px font, three quarters of the 720px page. it was 70ch
+     until the font shrank and left half the page empty; russell picked this
+     from a side by side of 70ch, 90ch and full width (15 dec 2026) */
+  max-width: 90ch;
 }
 
 .essay .essay-h2 {
