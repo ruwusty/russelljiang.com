@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getTheme, setSound, setTheme, soundOn, THEME_EVENT, type Theme } from "../lib/theme";
 
-// the dual-screen theme's sounds: short square-wave blips made on the spot
-// with web audio. original, not samples of any console, and no files to
-// load. OFF until the visitor turns them on, and only in that theme.
+// the site's sounds: short square-wave blips made on the spot with web
+// audio. original, not samples of any console, and no files to load. OFF
+// until the visitor turns them on (remembered in localStorage).
+const KEY = "rj:sound";
 let ctx: AudioContext | null = null;
 
 function blip(notes: number[], each = 0.05, type: OscillatorType = "square", volume = 0.035) {
@@ -37,24 +37,21 @@ const SOUNDS = {
 
 const CLICKABLE = "a, button, summary, select, input[type=checkbox]";
 
-/** the taskbar's theme switch and, in the dual-screen theme, its speaker */
-export function ThemeControls() {
-  // null until mounted: the server cannot know which theme the visitor chose
-  const [theme, setThemeState] = useState<Theme | null>(null);
-  const [sound, setSoundState] = useState(false);
+/** the taskbar's speaker */
+export function SoundToggle() {
+  const [sound, setSound] = useState(false);
 
+  // after mount: the server cannot know what the visitor chose
   useEffect(() => {
-    const sync = () => {
-      setThemeState(getTheme());
-      setSoundState(soundOn());
-    };
-    sync();
-    window.addEventListener(THEME_EVENT, sync);
-    return () => window.removeEventListener(THEME_EVENT, sync);
+    try {
+      setSound(localStorage.getItem(KEY) === "on");
+    } catch {
+      // private mode: stays off
+    }
   }, []);
 
   useEffect(() => {
-    if (theme !== "ds" || !sound) return;
+    if (!sound) return;
     let last: Element | null = null;
     const over = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
@@ -71,31 +68,25 @@ export function ThemeControls() {
       document.removeEventListener("pointerover", over);
       document.removeEventListener("click", click);
     };
-  }, [theme, sound]);
-
-  if (theme === null) return null;
+  }, [sound]);
 
   return (
-    <>
-      <button
-        type="button"
-        className="theme-btn"
-        onClick={() => setTheme(theme === "ds" ? "98" : "ds")}
-        title={theme === "ds" ? "switch to the windows 98 theme" : "switch to the dual-screen theme"}
-      >
-        theme: {theme === "ds" ? "dual screen" : "win 98"}
-      </button>
-      <button
-        type="button"
-        className="theme-btn only-ds"
-        aria-pressed={sound}
-        onClick={() => {
-          setSound(!sound);
-          if (!sound) SOUNDS.chime();
-        }}
-      >
-        sound: {sound ? "on" : "off"}
-      </button>
-    </>
+    <button
+      type="button"
+      className="sound-btn"
+      aria-pressed={sound}
+      onClick={() => {
+        const next = !sound;
+        setSound(next);
+        try {
+          localStorage.setItem(KEY, next ? "on" : "off");
+        } catch {
+          // nothing to remember it in
+        }
+        if (next) SOUNDS.chime();
+      }}
+    >
+      sound: {sound ? "on" : "off"}
+    </button>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HitBeacon } from "./components/hit-beacon";
-import { THEME_BOOT } from "./lib/theme";
 import "./globals.css";
 
 const jsonLd = {
@@ -71,12 +70,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // suppressHydrationWarning: the boot script below may add data-theme to
-    // <html> before react hydrates, and that is meant to differ from the server
-    <html lang="en" suppressHydrationWarning>
+    // data-theme: app/ds.css, the site's look, is keyed off it. it layers over
+    // 98.css, which still draws the bones of the windows and fields underneath
+    <html lang="en" data-theme="ds">
       <head>
-        {/* the visitor's chosen theme, applied before first paint */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <link rel="author" href="/humans.txt" />
         <script
           type="application/ld+json"

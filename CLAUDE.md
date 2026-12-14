@@ -1,19 +1,51 @@
 # russelljiang.com — conventions
 
-personal site for Russell Jiang. a plain web 1.0 page with windows 98
-windows sitting on it, their labels set in wingdings, after saus.gratis. redesigned from
-a terminal look on 6 dec 2026, at russell's request; read this before
-changing anything visual or touching content.
+personal site for Russell Jiang. it looks like the firmware of a mid-2000s
+dual-screen handheld: a lined grid, white message boxes with name tabs, glassy
+tinted buttons, one pixel font. russell went "all in" on this on 14 dec 2026
+("the ds is something i was actually alive for"), replacing the windows 98
+look of 6 dec, which itself replaced a terminal look; both are in git history.
+read this before changing anything visual or touching content.
 
 ## design rules (hard)
 
-- the idea: two layers. the PAGE is unstyled html from 1998: white, times
+- THE LOOK (14 dec 2026): `app/ds.css`, after spiritov's ds.css
+  (github.com/spiritov/ds.css, mit; russell pointed at it: "try something
+  like ds.css"). the page is the lined grid; the masthead and the taskbar are
+  the slate bars along the top and bottom of the screen; the main window is
+  the grey lined chat window, its title a black bar, the document a white
+  message box; every other `.window` is a white box whose title bar is a
+  coloured name tab; nav rows are tinted buttons; `h2`s in the document are
+  black bars. accent `#0059f3`, visited `#8a00d3`, focus ring `#e36100`. the
+  font is "ds-system" for document and chrome alike, drawn for 17px: small
+  text is forced to 17px and headings to 34px by attribute selectors on the
+  tailwind size utilities. courier stays for what must line up.
+- ds.css is NOT imported (its rules live in cascade layers and lose to
+  98.css; its components are fixed-size). `app/ds.css` borrows its images and
+  font, vendored in `public/ds/` with its licence, and its recipes: 8px
+  `border-image` boxes whose corners are solid black and must be clipped
+  (`--ds-cut4`), grey button images tinted with `background-blend-mode:
+  hard-light`. the font file states no licence; like the found gifs, russell
+  accepted that. never add the console maker's logo or real sounds.
+- it is still a LAYER over windows 98. `data-theme="ds"` is written into
+  `<html>` in `layout.tsx` and every rule in `ds.css` is keyed off it; 98.css
+  and `win98.css` still draw the bones (windows, buttons, fields, the
+  minesweeper and paint widgets), and the markup still uses their class
+  names (`.window`, `.title-bar`, `.w98-*`). the bullets below that describe
+  silver, bevels, times new roman and wingdings describe that underlayer,
+  not what a visitor sees. folding the three stylesheets into one is a
+  cleanup nobody has done yet; until then, check a change against what
+  98.css would do without the override.
+- the sounds (`sound-toggle.tsx`, the taskbar's speaker) are web-audio blips
+  made on the spot: a hover tick, a select chirp, a chime. OFF until the
+  visitor turns them on.
+- underneath, the idea was two layers. the PAGE is unstyled html from 1998: white, times
   new roman, default blue underlined links that go purple once visited, a
   bold italic name at the top. everything stays lowercase, as it always has
   (russell: "can u still have the all lowercase vibes"): the name, page
   headings, window titles, paths. the WINDOWS on it are windows 98, drawn by
   `98.css` (npm, mit): silver, bevelled, navy gradient title bars, pixel
-  font. barebones is the point. russell: "i like the barebones look".
+  font.
 - stylesheets: `app/layout.tsx` imports only `globals.css`, whose first
   lines @import, in this order, tailwind's preflight, `98.css`, then
   `win98.css` (layout of the windows, and which font each part speaks in).
@@ -32,15 +64,17 @@ changing anything visual or touching content.
   before: guestbook name palette, library spines, discord song colours, the
   amp's slot leds, and the bonsai's sakura pinks (`SAKURA` in
   `app/bonsai/bonsai.tsx`; russell asked for a pink tree).
-- the guestbook's entries are sticky notes (`.sticky` in `win98.css`): four
-  paper colours and a fixed tilt, both picked from the entry's id, set in
-  comic sans, the one place a fourth font is allowed. the home page has a
+- the guestbook is a chat room (`.picto-room` in `ds.css`; russell: "the
+  guestbook will be like picochat"): each entry is a message box with the
+  signer's name on a tab in their colour from the name palette, newest
+  first. the home page has a
   `now.txt` notepad window: the `now` field of the home blob, edited on the
   site while logged in, hidden from visitors while it is empty. never write
   its text for him.
-- there is NO dark mode. windows 98 did not have one. `next-themes`, the
-  toggle and the `theme` command's behaviour are gone (the command stays as
-  a one-line joke). do not add a dark theme without asking.
+- there is NO dark mode and no theme switch. a switch between windows 98 and
+  this look existed for an hour on 14 dec 2026 and was removed when russell
+  went all in. the `theme` command stays as a one-line joke. do not add a
+  dark theme without asking.
 - three fonts, by job (`--font-serif`, `--font-ui`, `--font-mono` in
   `:root`): times new roman for the document; 98.css's "Pixelated MS Sans
   Serif" for window chrome, at 11px, the one size it is drawn for; courier
@@ -126,22 +160,6 @@ changing anything visual or touching content.
   colours are a curated exception to the palette). he likes SMALL pixels:
   draw at 1x or 2x, never 3x or more. the home hero was ascii art until he
   went off it; the ascii logos remain in `fastfetch` only.
-- there are TWO themes (14 dec 2026). windows 98 is the default and everything
-  above describes it. the second is a dual-screen handheld from the mid 2000s
-  (`app/ds.css`), the console russell actually grew up with: "the ds is
-  something i was actually alive for", and he may make it the default. it
-  restyles the SAME markup, keyed off `data-theme="ds"` on `<html>`
-  (`app/lib/theme.ts`; remembered in localStorage `rj:theme`, applied before
-  paint by the inline script in `layout.tsx`): the main window is the top
-  screen, the nav + status column is the bottom screen and sticks above the
-  taskbar, nav rows are tiles, tahoma replaces times and the pixel font, the
-  accent is `#0b6fb8`. the gifs window, the contents window and every
-  wingdings label are hidden there. switch with the taskbar button or
-  `theme ds` / `theme 98`. `.only-98` / `.only-ds` show markup in one theme.
-  the look is original: never copy a console maker's logo, menu, font or
-  sounds. its sounds (`theme-controls.tsx`) are web-audio blips made on the
-  spot, OFF until the visitor turns them on. any visual change must now be
-  checked in BOTH themes, in a production build.
 
 ## architecture
 
@@ -222,10 +240,9 @@ main window's address bar. tab completion is
 fish-style: ghost text after the caret, tab or → accepts, and the candidates
 (`COMMANDS` / `ARGS` in command-bar.tsx) sit on the line below.
 commands: `ls`, `cat <page>` (alias `go`), `grep <term>` (searches
-`app/lib/posts.ts`), `theme 98|ds`, `fastfetch` (alias `neofetch`: the visitor's own
+`app/lib/posts.ts`), `fastfetch` (alias `neofetch`: the visitor's own
 browser/os/screen beside a random logo from `app/lib/fetch-logos.ts`, never
 the same twice running; output in `fetch-output.tsx`), plus the older ones.
-the home hero picks its logo from the same file, per request, server side.
 ↑/↓ walk the prompt's history (localStorage `rj:history`, never a login
 line).
 new pages go in the sidebar AND `ROUTES` in command-bar.tsx; new essays go in

@@ -15,8 +15,7 @@ import { useSiteAuth } from "./site-auth";
 import { grepPosts, posts, type Post } from "../lib/posts";
 import { LOGO_NAMES, pickLogo, type LogoName } from "../lib/fetch-logos";
 import { FetchOutput } from "./fetch-output";
-import { ThemeControls } from "./theme-controls";
-import { getTheme, setTheme } from "../lib/theme";
+import { SoundToggle } from "./sound-toggle";
 
 // the command line moved from the bottom of the pane to the top (russell, 15
 // sep 2026: "the command bar at the bottom makes it more a side feature").
@@ -80,7 +79,7 @@ const HELP_LINES: [string, string][] = [
 
 // tab completion tables. primary names only — aliases (`go`, `dir`, `h`)
 // still run, they just are not suggested.
-const COMMANDS = ["ls", "cat", "grep", "fastfetch", "help", "tea", "whoami", "login", "logout", "vim", "theme", "clear"];
+const COMMANDS = ["ls", "cat", "grep", "fastfetch", "help", "tea", "whoami", "login", "logout", "vim", "clear"];
 const TARGETS = [...PAGES, ...Object.keys(EXTERNAL)];
 const TAGS = [...new Set(posts.filter((p) => p.href).flatMap((p) => p.tags))].sort();
 const ARGS: Record<string, string[]> = {
@@ -90,7 +89,6 @@ const ARGS: Record<string, string[]> = {
   cd: TARGETS,
   grep: TAGS,
   tea: ["3", "5", "stop"],
-  theme: ["98", "ds"],
   fastfetch: [...LOGO_NAMES, "-l"],
   neofetch: [...LOGO_NAMES, "-l"],
 };
@@ -413,17 +411,9 @@ export function CommandProvider({ children }: { children: React.ReactNode }) {
         }
         break;
       }
-      case "theme": {
-        // two themes now: windows 98, and the dual-screen handheld (app/ds.css)
-        const want = ["ds", "dual", "handheld"].includes(arg) ? "ds" : ["98", "win98", "windows"].includes(arg) ? "98" : null;
-        if (want) {
-          setTheme(want);
-          show(want === "ds" ? "two screens now. `theme 98` goes back." : "windows 98 it is.");
-        } else {
-          show(`theme: ${getTheme() === "ds" ? "dual screen" : "windows 98"}. try \`theme ds\` or \`theme 98\`.`);
-        }
+      case "theme":
+        show("windows 98 is in the git history. this is the one i was alive for.");
         break;
-      }
       case "whoami":
         show(
           password
@@ -932,7 +922,7 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
       </span>
       <span className="shrink-0 flex items-center">
         <Kaomoji slot="statusbar" className="text-[11px] mr-3" />
-        <ThemeControls />
+        <SoundToggle />
         {clock && (
           <span
             className="seg-r hidden sm:inline-flex"

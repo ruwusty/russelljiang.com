@@ -1,186 +1,546 @@
-/* the second theme: a dual-screen handheld from the mid 2000s, the console
-   russell actually grew up with (14 dec 2026). switched on by
-   `data-theme="ds"` on <html> (app/lib/theme.ts); with no attribute the site
-   is windows 98 and nothing in this file applies, except the two helper
-   classes and the taskbar's theme buttons.
+/* the site's look: the firmware of a mid-2000s dual-screen handheld, after
+   spiritov's ds.css (github.com/spiritov/ds.css, mit). it began on 14 dec
+   2026 as a second theme beside windows 98; russell went "all in" the same
+   day ("the ds is something i was actually alive for"), so it is the only
+   one, and `data-theme="ds"` is written into <html> in app/layout.tsx.
 
-   it restyles the SAME markup, so every page gets it for free: the main
-   window becomes the top screen, the nav + status column becomes the bottom
-   screen and sticks to the foot of the viewport, and the nav rows become
-   tiles. the look is its own: no console maker's logo, menu, font or sounds
-   are copied. imported last in the chain in globals.css. */
+   it is still a LAYER: 98.css and win98.css draw the bones of the windows,
+   buttons and fields, and every rule here overrides them, which is why each
+   one carries the attribute. folding the three files into one is a cleanup
+   nobody has done yet.
 
-.only-ds {
+   ds.css itself is NOT imported: its rules sit in cascade layers, which lose
+   to 98.css, and its components are fixed-size. this file borrows its images
+   and font (public/ds/, with its licence) and its recipes (border-image
+   boxes, hard-light tints, clipped corners) and aims them at the site's own
+   markup. imported last in the chain in globals.css. */
+
+@font-face {
+  font-family: "ds-system";
+  src: url("/ds/nitrods-font.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* the windows jokes that do not translate: the welcome line (only a word in
+   wingdings), the start button, the address label, the file/edit menu */
+html[data-theme="ds"] .w98-welcome,
+html[data-theme="ds"] .w98-start,
+html[data-theme="ds"] .w98-address-label,
+html[data-theme="ds"] .w98-menubar,
+html[data-theme="ds"] .title-bar-controls {
   display: none !important;
 }
 
-html[data-theme="ds"] .only-ds {
-  display: inline-flex !important;
-}
-
-/* the wingdings labels are a windows joke: gone here */
-html[data-theme="ds"] .only-98,
+/* the other wingdings labels are plain words (status, contents): readable here */
 html[data-theme="ds"] .wd {
-  display: none !important;
-}
-
-/* the taskbar's theme and sound buttons, in both themes */
-.theme-btn {
-  all: unset;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  margin: 0 2px;
-  padding: 0 8px;
-  white-space: nowrap;
-  font: inherit;
-  color: #000;
-  background: silver;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
-}
-
-.theme-btn:focus-visible {
-  outline: 1px dotted #000;
-  outline-offset: -4px;
+  font-family: var(--font-ui);
+  font-size: inherit;
+  text-transform: lowercase;
 }
 
 /* ── tokens ──────────────────────────────────────────────────────────── */
 
 html[data-theme="ds"] {
-  /* #0b6fb8 on white is 5.3:1 */
-  --accent: #0b6fb8;
-  --rose: #0b6fb8;
-  /* one hinted sans for document and chrome: tahoma, of the era */
-  --font-serif: Tahoma, "Segoe UI", Geneva, Verdana, sans-serif;
-  --font-ui: Tahoma, "Segoe UI", Geneva, Verdana, sans-serif;
-  --ds-plastic: #e9edf2;
-  --ds-edge: #b8c2cf;
-  --ds-bezel: #2f3540;
-  --ds-line: #9fb2c8;
-  --ds-shade: #d5dfeb;
-  --ds-bz: 10px; /* bezel thickness */
-  --ds-gap: 22px; /* the hinge between the screens */
+  /* ds.css's blue; 5.6:1 on white */
+  --accent: #0059f3;
+  --rose: #0059f3;
+  /* one font for document and chrome. courier stays for what must line up */
+  --font-serif: "ds-system", "Segoe UI", system-ui, sans-serif;
+  --font-ui: "ds-system", "Segoe UI", system-ui, sans-serif;
+  --ds-edge: #494949;
+  --ds-focus: #e36100;
+  --ds-line: #a2a2a2;
+  --ds-box: url("/ds/images/pictochat_message_border.png") 8 / auto / 0 space round;
+  /* a corner with one 2px step cut out of it */
+  --ds-cut: polygon(
+    2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 2px 2px, 2px 0,
+    calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%
+  );
+  /* four steps, for the 8px border images: they draw only the outline and
+     are solid black outside the corner, so every box that wears one runs its
+     background under the border and has its corners clipped off */
+  --ds-cut4: polygon(
+    8px 100%, 8px calc(100% - 2px), 6px calc(100% - 2px), 6px calc(100% - 4px), 4px calc(100% - 4px),
+    4px calc(100% - 6px), 2px calc(100% - 6px), 2px calc(100% - 8px), 0 calc(100% - 8px),
+    0 8px, 2px 8px, 2px 6px, 4px 6px, 4px 4px, 6px 4px, 6px 2px, 8px 2px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 2px, calc(100% - 6px) 2px, calc(100% - 6px) 4px,
+    calc(100% - 4px) 4px, calc(100% - 4px) 6px, calc(100% - 2px) 6px, calc(100% - 2px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 2px) calc(100% - 8px), calc(100% - 2px) calc(100% - 6px),
+    calc(100% - 4px) calc(100% - 6px), calc(100% - 4px) calc(100% - 4px), calc(100% - 6px) calc(100% - 4px),
+    calc(100% - 6px) calc(100% - 2px), calc(100% - 8px) calc(100% - 2px), calc(100% - 8px) 100%
+  );
+  text-rendering: geometricPrecision;
 }
 
+/* the lined grid behind everything */
 html[data-theme="ds"] body {
-  background-color: #dde5ee;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background:
+    repeating-linear-gradient(transparent, transparent 30px, #c3c3c3 30px, #c3c3c3 32px),
+    repeating-linear-gradient(to right, transparent, transparent 30px, #c3c3c3 30px, #c3c3c3 32px),
+    repeating-linear-gradient(#fff, #fff 2px, #e3e3e3 2px, #e3e3e3 4px);
 }
 
-/* ── the masthead ────────────────────────────────────────────────────── */
+html[data-theme="ds"] ::selection {
+  background: var(--ds-focus);
+  color: #fff;
+}
+
+/* ── type: the font is drawn for 17px, so everything small becomes 17px
+   and everything big becomes twice that. the pages size themselves with
+   tailwind utilities, hence the attribute selectors ───────────────────── */
+
+html[data-theme="ds"] .w98-doc,
+html[data-theme="ds"] .window,
+html[data-theme="ds"] .statusbar,
+html[data-theme="ds"] :is(.w98-page, .statusbar) :is(
+  [class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[12px]"], [class*="text-[13px]"],
+  [class*="text-[14px]"], [class*="text-[15px]"], [class*="text-[16px]"], [class*="text-[19px]"],
+  [class*="text-[20px]"]
+) {
+  font-size: 17px;
+  line-height: 26px;
+  -webkit-font-smoothing: auto;
+}
+
+html[data-theme="ds"] .w98-nav nav,
+html[data-theme="ds"] .w98-nav nav *,
+html[data-theme="ds"] .w98-status .window-body *,
+html[data-theme="ds"] .w98-outline .window-body * {
+  font-size: 17px !important;
+  line-height: 26px;
+}
+
+html[data-theme="ds"] h1.display,
+html[data-theme="ds"] .w98-page :is([class*="text-[24px]"], [class*="text-[26px]"], [class*="text-[28px]"], [class*="text-[30px]"]) {
+  font: 400 34px/40px var(--font-ui) !important;
+}
+
+/* section headings are the black bars */
+html[data-theme="ds"] .w98-doc main h2:not(.list-head *) {
+  margin-inline: -4px;
+  padding: 0 4px;
+  background: #000;
+  border: 8px solid transparent;
+  border-image: url("/ds/images/pictochat_status.png") 8 / auto / 0 space round;
+  clip-path: var(--ds-cut4);
+  color: #fff !important;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 26px;
+  image-rendering: pixelated;
+}
+
+html[data-theme="ds"] .w98-doc main h2:not(.list-head *) * {
+  color: #fff !important;
+}
+
+/* an essay's "## 01" is set in the accent, which is unreadable on black */
+html[data-theme="ds"] .w98-doc main h2::before {
+  color: #f3e300 !important;
+}
+
+/* ── the masthead: the bar along the top of the screen ───────────────── */
 
 html[data-theme="ds"] .w98-masthead {
-  width: 100%;
-  max-width: 1000px;
-  margin: 4px auto 14px;
+  align-items: center;
+  min-height: 32px;
+  margin: -16px -16px 16px;
+  padding: 0 16px;
+  background: #61829a url("/ds/images/top_bar.png") 0 0 / auto 100% repeat-x;
+  background-blend-mode: hard-light;
+  border-bottom: 2px solid #000;
+  image-rendering: pixelated;
 }
 
 html[data-theme="ds"] .w98-name {
-  font: 700 24px/1.1 var(--font-ui);
+  font: 400 17px/26px var(--font-ui);
+  color: #000;
 }
 
-/* ── generic pieces: windows inside pages, rules, fields ─────────────── */
+html[data-theme="ds"] .w98-kaomoji {
+  color: #000;
+}
+
+html[data-theme="ds"] .w98-masthead .w98-elsewhere a,
+html[data-theme="ds"] .w98-masthead .w98-elsewhere a:visited {
+  color: #000;
+  font: 400 17px/26px var(--font-ui);
+}
+
+/* ── boxes: every window is a white message box with a name tab ──────── */
 
 html[data-theme="ds"] .window {
-  background: #f1f4f8;
-  border: 1px solid var(--ds-line);
-  border-radius: 6px;
+  background: #fff;
+  border: 8px solid transparent;
+  border-image: var(--ds-box);
+  clip-path: var(--ds-cut4);
   box-shadow: none;
-  padding: 3px;
-  -webkit-font-smoothing: auto;
+  padding: 0 4px 2px;
+  font-family: var(--font-ui);
+  image-rendering: pixelated;
   /* a window dragged in the 98 theme goes home */
   transform: none !important;
 }
 
+html[data-theme="ds"] .window-body {
+  margin: 4px 0 0;
+}
+
+/* the title bar is the tab in the box's top left corner, and no longer a
+   handle to drag by */
 html[data-theme="ds"] .title-bar {
-  background: var(--accent);
-  border-radius: 3px;
+  display: inline-flex;
+  justify-content: flex-start;
+  width: fit-content;
+  max-width: calc(100% + 8px);
+  min-width: 118px;
+  height: 30px;
+  margin: -4px 0 0 -8px;
+  padding: 0 8px;
+  background: color-mix(in oklab, var(--tab, #0059f3), white 50%);
+  border-style: solid;
+  border-width: 0 4px 4px 0;
+  border-image: url("/ds/images/pictochat_message_header_border.png") 4 / auto / 0 space round;
+  pointer-events: none;
 }
 
 html[data-theme="ds"] .title-bar-text {
-  font-family: var(--font-ui);
+  margin: 0;
+  color: #000;
+  font: 400 17px/26px var(--font-ui);
+  letter-spacing: 0;
   -webkit-font-smoothing: auto;
 }
 
-html[data-theme="ds"] .title-bar-controls {
-  display: none;
+html[data-theme="ds"] .w98-status {
+  --tab: #00a238;
+}
+
+html[data-theme="ds"] .w98-gifs {
+  --tab: #fb0092;
+}
+
+html[data-theme="ds"] .w98-outline {
+  --tab: #fb9200;
 }
 
 html[data-theme="ds"] .status-bar-field {
   box-shadow: none;
-  border-top: 1px solid var(--ds-shade);
+  border-top: 2px solid #e3e3e3;
 }
 
 html[data-theme="ds"] .hrule {
-  height: 1px;
-  border-top: 1px solid var(--ds-shade);
+  height: 2px;
+  border-top: 2px solid #c3c3c3;
   border-bottom: none;
 }
 
+html[data-theme="ds"] .w98-doc main pre,
 html[data-theme="ds"] .w98-doc main pre.notepad-text,
 html[data-theme="ds"] .paint-canvas,
-html[data-theme="ds"] .paint-current {
+html[data-theme="ds"] .paint-current,
+html[data-theme="ds"] .w98-gifs-stage {
   box-shadow: none;
-  border: 1px solid var(--ds-line);
+  border: 2px solid var(--ds-line);
 }
 
-html[data-theme="ds"] .paint button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: #084f85;
-  box-shadow: none;
+/* ── the guestbook: a chat room. each entry is a message with the signer's
+   name on a tab in their colour, the way the handheld's own chat drew them ── */
+
+html[data-theme="ds"] .picto-room {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px -4px 0;
+  padding: 4px;
+  list-style: none;
+  background: repeating-linear-gradient(#aaa, #aaa 6px, #bababa 6px, #bababa 8px);
+  border: 8px solid transparent;
+  border-image: url("/ds/images/pictochat_border.png") 8 / auto / 0 space round;
+  clip-path: var(--ds-cut4);
+}
+
+html[data-theme="ds"] .picto-msg {
+  padding: 0 4px;
+  background: #fff;
+  border: 8px solid transparent;
+  border-image: var(--ds-box);
+  clip-path: var(--ds-cut4);
+  overflow-wrap: anywhere;
+}
+
+/* the message starts on the tab's own line and wraps underneath it */
+html[data-theme="ds"] .picto-msg > header {
+  display: inline-block;
+  min-width: 118px;
+  height: 30px;
+  margin: -4px 8px 0 -8px;
+  padding: 0 8px;
+  vertical-align: top;
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--tab, #0059f3), white 50%);
+  border-style: solid;
+  border-width: 0 4px 4px 0;
+  border-image: url("/ds/images/pictochat_message_header_border.png") 4 / auto / 0 space round;
+}
+
+html[data-theme="ds"] .picto-meta {
+  display: block;
+  text-align: right;
+  font-size: 17px;
+  color: #595959;
+}
+
+/* ── the main window: the grey lined window that messages sit in ─────── */
+
+html[data-theme="ds"] .w98-main {
+  background: repeating-linear-gradient(#aaa, #aaa 6px, #bababa 6px, #bababa 8px);
+  border-image: url("/ds/images/pictochat_border.png") 8 / auto / 0 space round;
+  padding: 6px 8px 8px;
+}
+
+/* its title is a black bar, like "now joining" */
+html[data-theme="ds"] .w98-main > .title-bar {
+  display: flex;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0 4px;
+  background: #000;
+  border: 8px solid transparent;
+  border-image: url("/ds/images/pictochat_status.png") 8 / auto / 0 space round;
+  clip-path: var(--ds-cut4);
+}
+
+html[data-theme="ds"] .w98-main > .title-bar .title-bar-text {
   color: #fff;
 }
 
-/* element-level resets sit in :where() so they outrank 98.css (same
-   specificity, later in the file) but lose to any component's own class:
-   the minesweeper cells, the library spines and the text buttons keep
-   their looks */
-:where(html[data-theme="ds"]) button {
-  background: #fff;
-  color: #1c2530;
-  border: 1px solid #8fa3ba;
-  border-radius: 4px;
-  box-shadow: inset 0 -2px 0 var(--ds-shade);
+html[data-theme="ds"] .w98-main > .window-body {
+  margin: 6px 0 0;
+}
+
+html[data-theme="ds"] .w98-address {
+  margin: 0 0 6px;
+}
+
+html[data-theme="ds"] .w98-address-field {
+  box-shadow: none;
+  border: 2px solid #000;
+  padding: 2px 8px;
   font-family: var(--font-ui);
+}
+
+html[data-theme="ds"] .w98-address-field:focus-within {
+  outline: 2px solid var(--ds-focus);
+}
+
+html[data-theme="ds"] .w98-doc {
+  border: 8px solid transparent;
+  border-image: var(--ds-box);
+  clip-path: var(--ds-cut4);
+  box-shadow: none;
+  padding: 16px 14px 32px;
+  image-rendering: pixelated;
+}
+
+/* ── the nav: a column of tinted buttons ─────────────────────────────── */
+
+html[data-theme="ds"] .w98-nav {
+  background: none;
+  border: none;
+  clip-path: none;
+  padding: 0;
+}
+
+/* thirteen buttons are taller than most screens: the column scrolls with the
+   page here, and does not stick */
+html[data-theme="ds"] .w98-side,
+html[data-theme="ds"] .w98-outline {
+  position: static;
+  z-index: 0;
+}
+
+/* the contents list is 98.css's sunken tree view */
+html[data-theme="ds"] .tree-view {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  font: inherit;
+}
+
+html[data-theme="ds"] .w98-nav > .title-bar {
+  display: none;
+}
+
+html[data-theme="ds"] .w98-nav > .window-body {
+  margin: 0;
+}
+
+html[data-theme="ds"] .w98-nav nav ul {
+  gap: 6px;
+  margin: 0;
+  padding: 0 0 2px;
+}
+
+html[data-theme="ds"] .w98-nav .nav-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-width: 132px;
+  height: 36px;
+  margin: 0;
+  padding: 0 8px;
+  background: var(--tint, #808080) url("/ds/images/button.png") center / 100% 100% no-repeat;
+  background-blend-mode: hard-light;
+  border: 2px solid var(--ds-edge);
+  clip-path: var(--ds-cut);
+  image-rendering: pixelated;
+}
+
+html[data-theme="ds"] .w98-nav .nav-row,
+html[data-theme="ds"] .w98-nav .nav-row * {
+  color: #000 !important;
+}
+
+/* the row number, the pointers and the ↗ belong to the 98 list */
+html[data-theme="ds"] .w98-nav .nav-row > span:not(.tui-label) {
+  display: none !important;
+}
+
+/* the tints go round in the order ds.css's own menu uses them */
+html[data-theme="ds"] .w98-nav li:nth-child(6n + 1) .nav-row {
+  --tint: #fdc5fd;
+}
+
+html[data-theme="ds"] .w98-nav li:nth-child(6n + 2) .nav-row {
+  --tint: #b0c1cd;
+}
+
+html[data-theme="ds"] .w98-nav li:nth-child(6n + 3) .nav-row {
+  --tint: #fd808c;
+}
+
+html[data-theme="ds"] .w98-nav li:nth-child(6n + 4) .nav-row {
+  --tint: #fdc980;
+}
+
+html[data-theme="ds"] .w98-nav li:nth-child(6n + 5) .nav-row {
+  --tint: #80acf9;
+}
+
+html[data-theme="ds"] .w98-nav li:nth-child(6n) .nav-row {
+  --tint: #98ddf9;
+}
+
+/* hover and the j/k cursor: the orange ring (an outline would be clipped) */
+html[data-theme="ds"] .w98-nav .nav-row:hover,
+html[data-theme="ds"] .w98-nav .nav-row:focus-visible,
+html[data-theme="ds"] .w98-nav .nav-row[data-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--ds-focus);
+  outline: none;
+}
+
+/* the page you are on stays pressed */
+html[data-theme="ds"] .w98-nav .nav-row[aria-current="page"],
+html[data-theme="ds"] .w98-nav .nav-row:active {
+  background-image: url("/ds/images/button_active.png");
+}
+
+@media (min-width: 1024px) {
+  html[data-theme="ds"] .w98-nav nav ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html[data-theme="ds"] .w98-nav nav ul > li {
+    margin-top: 0 !important;
+  }
+
+  html[data-theme="ds"] .w98-nav nav ul > li[class*="mt-3"] {
+    margin-top: 10px !important;
+  }
+}
+
+/* ── buttons and fields. the element-level rules sit in :where() so they
+   outrank 98.css (same specificity, later in the file) but lose to any
+   component's own class: minesweeper's cells and the text buttons keep
+   their looks. the library's spines are buttons too, and opt out ──────── */
+
+:where(html[data-theme="ds"]) button:where(:not(.spine)) {
+  height: 36px;
+  min-height: 0;
+  min-width: 75px;
+  padding: 0 12px;
+  background: #808080 url("/ds/images/button.png") center / 100% 100% no-repeat;
+  background-blend-mode: hard-light;
+  border: 2px solid var(--ds-edge);
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: var(--ds-cut);
+  color: #000;
+  font: 400 17px/1 var(--font-ui);
   text-shadow: none;
+  image-rendering: pixelated;
   -webkit-font-smoothing: auto;
 }
 
-:where(html[data-theme="ds"]) button:not(:disabled):active {
-  box-shadow: inset 0 2px 0 var(--ds-shade);
+:where(html[data-theme="ds"]) button:where(:not(.spine)):not(:disabled):active {
+  background-image: url("/ds/images/button_active.png");
+  box-shadow: none;
 }
 
-:where(html[data-theme="ds"]) button:disabled {
-  opacity: 0.55;
+:where(html[data-theme="ds"]) button:where(:not(.spine)):focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ds-focus);
+}
+
+:where(html[data-theme="ds"]) button:where(:not(.spine)):disabled {
+  color: #808080;
   text-shadow: none;
 }
 
+html[data-theme="ds"] .paint button[aria-pressed="true"] {
+  background-image: url("/ds/images/button_active.png");
+  box-shadow: inset 0 0 0 2px var(--ds-focus);
+}
+
+html[data-theme="ds"] .paint-sizes button {
+  width: 36px;
+}
+
 :where(html[data-theme="ds"]) :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], select, textarea) {
-  box-shadow: none;
-  border: 1px solid #8fa3ba;
-  border-radius: 3px;
   background-color: #fff;
-  font-family: var(--font-ui);
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+  font: 400 17px/26px var(--font-ui);
+}
+
+:where(html[data-theme="ds"]) :is(input[type="text"], input[type="password"], input[type="email"], input[type="number"], input[type="search"], select) {
+  height: 34px;
+  padding: 0 6px;
+}
+
+:where(html[data-theme="ds"]) :is(input, select, textarea):focus {
+  outline: 2px solid var(--ds-focus);
 }
 
 :where(html[data-theme="ds"]) select {
   appearance: auto;
   background-image: none;
-  padding-right: 4px;
 }
 
 :where(html[data-theme="ds"]) :is(label, legend, option) {
-  font-family: var(--font-ui);
+  font: 400 17px/26px var(--font-ui);
   -webkit-font-smoothing: auto;
 }
 
 :where(html[data-theme="ds"]) fieldset {
-  border: 1px solid var(--ds-line);
+  border: 2px solid var(--ds-line);
   border-image: none;
-  border-radius: 4px;
 }
 
 html[data-theme="ds"]::-webkit-scrollbar,
@@ -193,13 +553,13 @@ html[data-theme="ds"]::-webkit-scrollbar-track,
 html[data-theme="ds"] ::-webkit-scrollbar-track,
 html[data-theme="ds"]::-webkit-scrollbar-corner,
 html[data-theme="ds"] ::-webkit-scrollbar-corner {
-  background: #e3e9f0;
+  background: #e3e3e3;
 }
 
 html[data-theme="ds"]::-webkit-scrollbar-thumb,
 html[data-theme="ds"] ::-webkit-scrollbar-thumb {
-  background: var(--ds-line);
-  border: 2px solid #e3e9f0;
+  background: #808080;
+  border: 2px solid #e3e3e3;
   box-shadow: none;
 }
 
@@ -208,19 +568,20 @@ html[data-theme="ds"] ::-webkit-scrollbar-button {
   display: none;
 }
 
-/* ── links: the accent, not 1998's blue ──────────────────────────────── */
+/* ── links: ds.css's blue and purple, with its thick underline ───────── */
 
-html[data-theme="ds"] .w98-elsewhere a,
 html[data-theme="ds"] .site-link,
 html[data-theme="ds"] .tui-btn,
+html[data-theme="ds"] .w98-outline a,
 html[data-theme="ds"] .w98-doc main a:not(.list-row):not(.tui-item):not([class*="spine"]) {
   color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
-html[data-theme="ds"] .w98-elsewhere a:visited,
 html[data-theme="ds"] .site-link:visited,
 html[data-theme="ds"] .w98-doc main a:not(.list-row):not(.tui-item):not([class*="spine"]):visited {
-  color: #5b4b9a;
+  color: #8a00d3;
 }
 
 html[data-theme="ds"] a.list-row .list-head :is(h2, h3) {
@@ -228,7 +589,7 @@ html[data-theme="ds"] a.list-row .list-head :is(h2, h3) {
 }
 
 html[data-theme="ds"] a.list-row:visited .list-head :is(h2, h3) {
-  color: #5b4b9a !important;
+  color: #8a00d3 !important;
 }
 
 html[data-theme="ds"] a.list-row:hover .list-head :is(h2, h3),
@@ -236,282 +597,62 @@ html[data-theme="ds"] a.list-row:focus-visible .list-head :is(h2, h3) {
   color: #fff !important;
 }
 
-/* ── the console: two screens in one shell ───────────────────────────── */
-
-html[data-theme="ds"] .w98-desk {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto 24px;
-  padding: 16px;
-  background: var(--ds-plastic);
-  border: 2px solid var(--ds-edge);
-  border-radius: 18px;
-  box-shadow: inset 0 -6px 0 #d9dfe7;
-}
-
-/* the top screen: the page. its title bar is the strip along the top of
-   the screen, and no longer a handle to drag by */
-html[data-theme="ds"] .w98-main {
-  order: 1;
-  background: #fff;
-  border: var(--ds-bz) solid var(--ds-bezel);
-  border-radius: 10px;
-  padding: 0;
-}
-
-html[data-theme="ds"] .w98-main > .title-bar {
-  height: auto;
-  padding: 4px 8px;
-  background: #e8eef5;
-  border-bottom: 1px solid var(--ds-line);
-  border-radius: 0;
-  pointer-events: none;
-}
-
-html[data-theme="ds"] .w98-main > .title-bar .title-bar-text {
-  color: #1c2530;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-html[data-theme="ds"] .w98-main > .window-body {
-  margin: 0;
-}
-
-html[data-theme="ds"] .w98-menubar {
-  display: none;
-}
-
-html[data-theme="ds"] .w98-address {
-  margin: 0;
-  padding: 4px 8px;
-  background: #f4f7fa;
-  border-bottom: 1px solid var(--ds-shade);
-}
-
-html[data-theme="ds"] .w98-address-field {
-  box-shadow: none;
-  border: 1px solid var(--ds-line);
-  border-radius: 3px;
-}
-
-html[data-theme="ds"] .w98-doc {
-  box-shadow: none;
-  min-height: 45vh;
-  padding: 24px 22px 40px;
-}
-
-/* the bottom screen: the touch one. it sticks to the foot of the viewport
-   (just above the taskbar) while the top screen scrolls, and rests under
-   the top screen at the end of the page */
-html[data-theme="ds"] .w98-side {
-  order: 2;
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 10px;
-  position: sticky;
-  top: auto;
-  bottom: 34px;
-  z-index: 21;
-  margin-top: var(--ds-gap);
-  padding: 8px;
-  border: var(--ds-bz) solid var(--ds-bezel);
-  border-radius: 10px;
-  background-color: #eaf1f8;
-  background-image: linear-gradient(rgba(159, 178, 200, 0.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(159, 178, 200, 0.28) 1px, transparent 1px);
-  background-size: 16px 16px;
-}
-
-/* the shell around the bottom screen, drawn behind it: from the top
-   screen's lower bezel (faked here, so a page scrolling past looks closed at
-   the bottom), across the hinge, to a lip under the screen that hides
-   whatever scrolls between it and the taskbar */
-html[data-theme="ds"] .w98-side::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: calc(-1 * var(--ds-bz));
-  right: calc(-1 * var(--ds-bz));
-  top: calc(-1 * (2 * var(--ds-bz) + var(--ds-gap)));
-  bottom: calc(-1 * var(--ds-bz) - 12px);
-  background:
-    linear-gradient(var(--ds-bezel), var(--ds-bezel)) top / 100% var(--ds-bz) no-repeat,
-    linear-gradient(#cdd5de, #cdd5de) center top calc(var(--ds-bz) + (var(--ds-gap) - 10px) / 2) / 64% 10px no-repeat,
-    var(--ds-plastic);
-}
-
-html[data-theme="ds"] .w98-side > .window {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-html[data-theme="ds"] .w98-side > .window > .title-bar {
-  display: none;
-}
-
-html[data-theme="ds"] .w98-side > .window > .window-body {
-  margin: 0;
-}
-
-html[data-theme="ds"] .w98-nav {
-  flex: 1;
-  min-width: 0;
-  order: 0;
-}
-
-html[data-theme="ds"] .w98-side > .w98-status {
-  flex: none;
-  order: 0;
-  width: 200px;
-  padding-left: 10px;
-  border-left: 1px solid var(--ds-line);
-  border-radius: 0;
-}
-
-/* no room for these on a console: the gifs window and the contents window */
-html[data-theme="ds"] .w98-gifs,
-html[data-theme="ds"] .w98-outline {
-  display: none;
-}
-
-/* nav rows are tiles: the page's icon at twice its size, its name under it */
-html[data-theme="ds"] .w98-nav nav ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  white-space: normal;
-}
-
-html[data-theme="ds"] .w98-nav nav ul > li {
-  margin: 0 !important;
-}
-
-html[data-theme="ds"] .w98-nav .nav-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  margin: 0;
-  padding: 6px 4px 6px;
-  background: #fff;
-  border: 1px solid var(--ds-line);
-  border-radius: 5px;
-  box-shadow: inset 0 -3px 0 var(--ds-shade);
-}
-
-/* the row number, the pointers and the ↗ belong to the 98 list */
-html[data-theme="ds"] .w98-nav .nav-row > span:not(.tui-label) {
-  display: none !important;
-}
-
-html[data-theme="ds"] .w98-nav .nav-icon {
-  width: 32px;
-  height: 32px;
-}
-
-html[data-theme="ds"] .w98-nav .nav-row:hover,
-html[data-theme="ds"] .w98-nav .nav-row:focus-visible,
-html[data-theme="ds"] .w98-nav .nav-row[data-selected="true"] {
-  border-color: var(--accent);
-  box-shadow: inset 0 -3px 0 #b9d6ee;
-}
-
-/* the j/k cursor, now that the ▹ pointer is gone */
-html[data-theme="ds"] .w98-nav .nav-row[data-selected="true"] {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-html[data-theme="ds"] .w98-nav .nav-row:active {
-  box-shadow: inset 0 2px 0 var(--ds-shade);
-}
-
-html[data-theme="ds"] .w98-nav .nav-row[aria-current="page"] {
-  background: var(--accent);
-  border-color: #084f85;
-  box-shadow: inset 0 -3px 0 #084f85;
-}
-
-/* ── the taskbar: the shell's dark foot ──────────────────────────────── */
+/* ── the taskbar: the bar along the bottom of the screen ─────────────── */
 
 html[data-theme="ds"] .statusbar {
-  background: var(--ds-bezel);
-  border-top: none;
+  padding: 2px 4px;
+  background: #61829a url("/ds/images/bottom_bar_bottom.png") 0 0 / auto 100% repeat-x;
+  background-blend-mode: hard-light;
+  border-top: 2px solid #000;
   box-shadow: none;
-  color: #dfe6ee;
-  -webkit-font-smoothing: auto;
+  color: #000;
+  font-family: var(--font-ui);
+  image-rendering: pixelated;
 }
 
 html[data-theme="ds"] .seg,
 html[data-theme="ds"] .seg-r {
+  height: 26px;
   background: transparent;
   box-shadow: none;
   color: inherit;
+  font-weight: 400;
 }
 
 html[data-theme="ds"] .seg.seg-mode {
-  background: var(--accent);
+  background: #000;
   color: #fff;
 }
 
-/* the tea timer is set in --rose inline: too dark on the bezel */
+/* the tea timer is set in --rose inline: too close to the bar */
 html[data-theme="ds"] .statusbar [style*="--rose"] {
-  color: #8fd0ff !important;
+  color: #000 !important;
 }
 
-html[data-theme="ds"] .theme-btn {
-  background: #fff;
-  border-radius: 3px;
-  box-shadow: inset 0 -2px 0 var(--ds-shade);
-  color: #1c2530;
+/* the taskbar's speaker: a small button */
+.sound-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  margin: 0 2px;
+  padding: 0 8px;
+  white-space: nowrap;
+  font: inherit;
+  color: #000;
+  background: #808080 url("/ds/images/button.png") center / 100% 100% no-repeat;
+  background-blend-mode: hard-light;
+  box-shadow: inset 0 0 0 2px var(--ds-edge);
+  clip-path: var(--ds-cut);
 }
 
-/* ── a phone is already the right shape ──────────────────────────────── */
+.sound-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ds-focus);
+}
 
 @media (max-width: 767px) {
-  html[data-theme="ds"] {
-    --ds-bz: 6px;
-    --ds-gap: 16px;
-  }
-
-  html[data-theme="ds"] .w98-desk {
-    padding: 8px;
-    border-radius: 12px;
-  }
-
-  html[data-theme="ds"] .w98-side {
-    flex-direction: column;
-    gap: 6px;
-    padding: 6px;
-  }
-
-  /* one row of tiles that scrolls sideways */
-  html[data-theme="ds"] .w98-nav nav ul {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 72px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  html[data-theme="ds"] .w98-side > .w98-status {
-    width: auto;
-    padding: 6px 0 0;
-    border-left: none;
-    border-top: 1px solid var(--ds-line);
-  }
-
   html[data-theme="ds"] .w98-doc {
-    padding: 18px 14px 32px;
+    padding: 12px 6px 24px;
   }
 }

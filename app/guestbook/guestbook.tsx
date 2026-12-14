@@ -46,23 +46,6 @@ function unixTime(ts: string): string {
   return Number.isNaN(ms) ? ts : String(Math.floor(ms / 1000));
 }
 
-// each note keeps its own paper, size, tilt and nudge, all picked from its id
-// so the board looks thrown together but never reshuffles between visits.
-// nothing here moves. (russell: "can u make it less grid based")
-const PAPER = ["#fff7a0", "#ffd9e6", "#d4ecff", "#dcf5c8"];
-function noteStyle(id: string): React.CSSProperties {
-  let h = 0;
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const pick = (shift: number, n: number) => (h >>> shift) % n;
-  return {
-    background: PAPER[pick(0, PAPER.length)],
-    width: 140 + pick(3, 6) * 10,
-    marginTop: pick(7, 5) * 9,
-    marginLeft: pick(11, 4) * 5 - 14,
-    transform: `rotate(${pick(15, 13) - 6}deg)`,
-  };
-}
-
 export function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [name, setName] = useState("");
@@ -200,7 +183,7 @@ export function Guestbook() {
         </fieldset>
       </form>
 
-      {/* entries: sticky notes on a board, newest first */}
+      {/* entries: messages in a chat room, newest first */}
       <div id="entries" className="mt-12">
         <h2 className="text-[19px] lowercase" style={{ color: "var(--ink)" }}>
           what people wrote
@@ -220,16 +203,14 @@ export function Guestbook() {
           // newest first, so the oldest entry is no. 1. the number is the
           // entry's place in the list, not stored: removing one renumbers
           // the ones after it.
-          <ul className="stickies">
+          <ul className="picto-room">
             {entries.map((entry, i) => (
-              <li key={entry.id} className="sticky" style={noteStyle(entry.id)}>
-                {/* the pin is the signer's colour from the name palette */}
-                <span className="sticky-pin" style={{ background: nameColor(entry.name) }} aria-hidden="true" />
-                <span className="sticky-no">#{entries.length - i}</span>
-                <p className="sticky-msg">{entry.message}</p>
-                <p className="sticky-by">
-                  <b style={{ color: "#000" }}>{entry.name}</b>
-                  <br />
+              <li key={entry.id} className="picto-msg">
+                {/* the name tab wears the signer's colour from the name palette */}
+                <header style={{ "--tab": nameColor(entry.name) } as React.CSSProperties}>{entry.name}</header>
+                <span>{entry.message}</span>
+                <small className="picto-meta">
+                  #{entries.length - i} ·{" "}
                   {/* the date a person would read; the unix time it used to show
                       read as a mystery number, so it moved to the hover */}
                   <time dateTime={entry.ts} title={`unix time ${unixTime(entry.ts)}`}>
@@ -247,7 +228,7 @@ export function Guestbook() {
                       </button>
                     </>
                   )}
-                </p>
+                </small>
               </li>
             ))}
           </ul>
