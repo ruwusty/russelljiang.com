@@ -7,12 +7,12 @@ site, so it never needs a redeploy to change.
 
 ## the look
 
-- two layers. the page is unstyled html: default blue links, a bold italic
-  name. the windows on it are [98.css](https://jdan.github.io/98.css/):
-  silver, bevelled, navy title bars, pixel font.
-- the chrome's labels are set in wingdings; the content is in plain english.
-- times new roman for reading, the 98 pixel font for chrome, courier new for
-  anything that has to line up. no dark mode: 98 didn't have one.
+- the firmware of a mid-2000s dual-screen handheld: a lined grid, white
+  message boxes with name tabs, tinted buttons, one pixel font, after
+  [ds.css](https://github.com/spiritov/ds.css). underneath is the windows 98
+  page it used to be, cut down from [98.css](https://jdan.github.io/98.css/).
+- one pixel font for everything; courier new for anything that has to line
+  up. no dark mode.
 - inspired by [saus.gratis](https://saus.gratis/), with less chaos.
 
 ## the command line is real
@@ -79,7 +79,7 @@ cooldowns, length caps and validation.
 
 ## stack
 
-next.js 15 · react 19 · tailwind 3 · 98.css · vercel blob · gemini for the
+next.js 15 · react 19 · tailwind 3 · vercel blob · gemini for the
 digest. no cms, no
 third-party analytics: page views are counted by the site itself, one empty
 blob per view, no cookies, no raw ips.

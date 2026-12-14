@@ -1,7 +1,8 @@
-/* the theme: a plain web 1.0 page with windows 98 windows, labelled in wingdings,
-   on it. imported after globals.css and 98.css. 98.css draws the windows,
-   buttons, fields and scrollbars; this file lays them out and decides which
-   of the three fonts each part speaks in (see :root in globals.css). */
+/* the layer under the ds look: a plain web 1.0 page with windows 98 windows
+   on it. imported after bones.css, which is what is left of 98.css (where a
+   comment below says 98.css, read bones.css) and draws the windows, buttons
+   and fields; this file lays them out. ds.css is imported after this and
+   draws what a visitor actually sees. */
 
 .w98-page {
   min-height: 100vh;
@@ -759,28 +760,6 @@ input[type="checkbox"],
   display: inline-block;
   margin-right: 4px;
   vertical-align: -4px;
-}
-
-/* ── sharp chrome text at 125% and 150% display scaling ──────────────── */
-
-/* 98.css's pixel font is drawn on an 11px grid: sharp at 100% and 200%, but
-   at windows' 125%/150% scaling its pixels land between screen pixels and
-   every other row smears (russell saw it, 10 dec 2026). on those screens the
-   same family name points at tahoma instead, the hinted font windows 2000
-   used for exactly this chrome. */
-@media (min-resolution: 1.01dppx) and (max-resolution: 1.99dppx) {
-  @font-face {
-    font-family: "Pixelated MS Sans Serif";
-    src: local("Tahoma"), local("Segoe UI"), local("Arial");
-    font-weight: 400;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: "Pixelated MS Sans Serif";
-    src: local("Tahoma Bold"), local("Segoe UI Bold"), local("Arial Bold");
-    font-weight: 700;
-    font-style: normal;
-  }
 }
 
 /* the page's icon again, at twice the size, in front of its first heading.

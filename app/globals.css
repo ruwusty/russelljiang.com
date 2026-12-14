@@ -1,16 +1,18 @@
-/* ORDER MATTERS. tailwind's reset (preflight) must come BEFORE 98.css, or it
-   resets 98's buttons, fields and group boxes. when 98.css was a separate
-   import in layout.tsx, `next dev` kept that order but the production build
-   split 98.css into its own file loaded FIRST, the reset won, and the
-   guestbook form shipped unstyled (6 dec 2026). here both are @imports in one
-   chain, which the build keeps together and in order (checked in the built
-   css: preflight, then 98.css, in one file). preflight is switched off in
-   tailwind.config.ts and imported by hand so it can sit in this chain. the
-   `layer()` is belt and braces: next's build currently drops it, so do not
-   rely on it. check any styling change against `next build && next start`,
-   not only the dev server. */
-@import "tailwindcss/src/css/preflight.css" layer(preflight);
-@import "98.css";
+/* ORDER MATTERS, and it is one chain on purpose. bones.css (what is left of
+   98.css) must come first, win98.css lays the windows out over it, ds.css
+   draws the look over both, and tailwind's utilities come last. as separate
+   imports in layout.tsx the dev server kept the order and the production
+   build did not, and the guestbook form shipped unstyled (6 dec 2026). check
+   any styling change against `next build && next start`, not only the dev
+   server.
+
+   there is NO css reset. tailwind's preflight is switched off in
+   tailwind.config.ts, and the hand import of it that sat at the top of this
+   file until 14 dec 2026 did nothing in production: the build turned its
+   `layer()` into a media query that matches nothing (measured that day: a
+   paragraph's box-sizing was content-box). the ds look was built and checked
+   against that, so do not turn a reset on. */
+@import "./bones.css";
 @import "./win98.css";
 @import "./ds.css";
 
@@ -48,9 +50,10 @@
   --ok: #006400;
 
   /* three voices. serif: the document, like an unstyled 1998 page. ui: the
-     window chrome (98.css's pixel font). mono: anything that lines up in columns */
+     window chrome. mono: anything that lines up in columns. ds.css points the
+     first two at its own font; these are what is underneath */
   --font-serif: "Times New Roman", Times, serif;
-  --font-ui: "Pixelated MS Sans Serif", Arial, sans-serif;
+  --font-ui: Arial, sans-serif;
   --font-mono: "RJ Glyphs", "Courier New", Courier, monospace;
 }
 

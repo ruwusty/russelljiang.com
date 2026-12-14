@@ -72,7 +72,7 @@ export default function RootLayout({
 }) {
   return (
     // data-theme: app/ds.css, the site's look, is keyed off it. it layers over
-    // 98.css, which still draws the bones of the windows and fields underneath
+    // bones.css (what is left of 98.css) and win98.css underneath
     // suppressHydrationWarning: the boot script below writes data-booted onto
     // this element before react wakes up
     <html lang="en" data-theme="ds" suppressHydrationWarning>

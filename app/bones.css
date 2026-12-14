@@ -1,0 +1,524 @@
+/* ── what is left of 98.css ──────────────────────────────────────────────
+   98.css (github.com/jdan/98.css, v0.1.21) drew this whole site from 6 dec
+   2026 and has sat under the ds look since 14 dec. it was an npm import; it
+   is now this file, in the same place in the chain (see globals.css), cut
+   down by hand to the rules the site still stands on. ds.css and win98.css
+   were written against these rules and still override them one by one, so
+   the selectors and values are kept exactly as 98.css had them: this was a
+   removal, not a redesign.
+
+   gone: its pixel font (nothing visible used it any more; the one place it
+   named the font now says var(--font-ui)), its scrollbars (ds.css redraws
+   every part of them), and the parts the site never used: radios, sliders,
+   tabs, progress bars, sunken panels, the title-bar buttons.
+
+   before deleting a rule here, find what it still decides. the way it was
+   checked: delete the rule from the built stylesheet in the browser and
+   compare every element's computed style, on every page, at desktop and
+   phone width.
+
+   its licence, which asks to travel with it:
+
+   Copyright 2020 Jordan Scales
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+
+body {
+  color: #222;
+  font-family: Arial;
+  font-size: 12px;
+}
+
+.title-bar,
+.window,
+button,
+input,
+label,
+legend,
+option,
+select,
+table,
+textarea,
+ul.tree-view {
+  -webkit-font-smoothing: none;
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+h1 {
+  font-size: 5rem;
+}
+
+h2 {
+  font-size: 2.5rem;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+h4 {
+  font-size: 1.5rem;
+}
+
+button {
+  background: silver;
+  border: none;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+  box-sizing: border-box;
+  color: transparent;
+  min-height: 23px;
+  min-width: 75px;
+  padding: 0 12px;
+  text-shadow: 0 0 #222;
+}
+
+button:not(:disabled):active {
+  box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+  text-shadow: 1px 1px #222;
+}
+
+@media (not(hover)) {
+  button:not(:disabled):hover {
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px grey;
+  }
+}
+
+button:focus {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+button::-moz-focus-inner {
+  border: 0;
+}
+
+:disabled,
+:disabled + label,
+input[readonly],
+input[readonly] + label {
+  color: grey;
+}
+
+:disabled + label,
+button:disabled {
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.window {
+  background: silver;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+  padding: 3px;
+}
+
+.title-bar {
+  align-items: center;
+  background: linear-gradient(90deg,navy,#1084d0);
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 2px 3px 3px;
+}
+
+.title-bar.inactive {
+  background: linear-gradient(90deg,grey,#b5b5b5);
+}
+
+.title-bar-text {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-right: 24px;
+}
+
+.status-bar {
+  gap: 1px;
+  display: flex;
+  margin: 0 1px;
+}
+
+.status-bar-field {
+  box-shadow: inset -1px -1px #dfdfdf, inset 1px 1px grey;
+  flex-grow: 1;
+  margin: 0;
+  padding: 2px 3px;
+}
+
+.window-body {
+  margin: 8px;
+}
+
+fieldset {
+  border-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='5' height='5' fill='gray' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h5v5H0V2h2v1h1V2H0' fill='%23fff'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h4v4H0V1h1v2h2V1H0'/%3E%3C/svg%3E") 2;
+  margin: 0;
+  padding: 10px;
+  padding-block-start: 8px;
+}
+
+legend {
+  background: silver;
+}
+
+.field-row {
+  align-items: center;
+  display: flex;
+}
+
+[class^="field-row"] + [class^="field-row"] {
+  margin-top: 6px;
+}
+
+.field-row > * + * {
+  margin-left: 6px;
+}
+
+.field-row-stacked {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-row-stacked * + * {
+  margin-top: 6px;
+}
+
+label {
+  align-items: center;
+  display: inline-flex;
+  user-select: none;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: 0;
+  border: none;
+  margin: 0;
+  opacity: 0;
+  position: fixed;
+}
+
+input[type="checkbox"] + label {
+  line-height: 13px;
+}
+
+input[type="checkbox"]:focus + label {
+  outline: 1px dotted #000;
+}
+
+input[type="checkbox"] + label {
+  margin-left: 19px;
+  position: relative;
+}
+
+input[type="checkbox"] + label:before {
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  content: "";
+  display: inline-block;
+  height: 13px;
+  left: -19px;
+  margin-right: 6px;
+  position: absolute;
+  width: 13px;
+}
+
+input[type="checkbox"]:active + label:before {
+  background: silver;
+}
+
+input[type="checkbox"]:checked + label:after {
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg width='7' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 0H6v1H5v1H4v1H3v1H2V3H1V2H0v3h1v1h1v1h1V6h1V5h1V4h1V3h1V0z' fill='%23000'/%3E%3C/svg%3E");
+  content: "";
+  display: block;
+  height: 7px;
+  left: -16px;
+  position: absolute;
+  width: 7px;
+}
+
+input[type="checkbox"][disabled] + label:before {
+  background: silver;
+}
+
+input[type="checkbox"][disabled]:checked + label:after {
+  background: url("data:image/svg+xml;charset=utf-8,%3Csvg width='7' height='7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M7 0H6v1H5v1H4v1H3v1H2V3H1V2H0v3h1v1h1v1h1V6h1V5h1V4h1V3h1V0z' fill='gray'/%3E%3C/svg%3E");
+}
+
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+input[type="text"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  border-radius: 0;
+}
+
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+input[type="text"],
+select {
+  background-color: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  box-sizing: border-box;
+  padding: 3px 4px;
+}
+
+select,
+textarea {
+  border: none;
+}
+
+textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  border-radius: 0;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  box-sizing: border-box;
+  padding: 3px 4px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="text"],
+select {
+  height: 21px;
+}
+
+input[type="number"] {
+  height: 22px;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="search"],
+input[type="text"] {
+  line-height: 2;
+}
+
+input[type="email"]:disabled,
+input[type="email"]:read-only,
+input[type="number"]:disabled,
+input[type="number"]:read-only,
+input[type="password"]:disabled,
+input[type="password"]:read-only,
+input[type="search"]:disabled,
+input[type="search"]:read-only,
+input[type="text"]:disabled,
+input[type="text"]:read-only,
+textarea:disabled {
+  background-color: silver;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='16' height='17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M15 0H0v16h1V1h14V0z' fill='%23DFDFDF'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M2 1H1v14h1V2h12V1H2z' fill='%23fff'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M16 17H0v-1h15V0h1v17z' fill='%23000'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M15 1h-1v14H1v1h14V1z' fill='gray'/%3E%3Cpath fill='silver' d='M2 2h12v13H2z'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M11 6H4v1h1v1h1v1h1v1h1V9h1V8h1V7h1V6z' fill='%23000'/%3E%3C/svg%3E");
+  background-position: top 2px right 2px;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  padding-right: 32px;
+  position: relative;
+}
+
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+select:focus {
+  background-color: navy;
+  color: #fff;
+}
+
+select:focus option {
+  background-color: #fff;
+  color: #000;
+}
+
+select:active {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='16' height='17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0 0h16v17H0V0zm1 16h14V1H1v15z' fill='gray'/%3E%3Cpath fill='silver' d='M1 1h14v15H1z'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M12 7H5v1h1v1h1v1h1v1h1v-1h1V9h1V8h1V7z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+a {
+  color: #00f;
+}
+
+a:focus {
+  outline: 1px dotted #00f;
+}
+
+ul.tree-view {
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  display: block;
+  margin: 0;
+  padding: 6px;
+}
+
+ul.tree-view li {
+  list-style-type: none;
+}
+
+ul.tree-view a {
+  color: #000;
+  text-decoration: none;
+}
+
+ul.tree-view a:focus {
+  background-color: navy;
+  color: #fff;
+}
+
+ul.tree-view li,
+ul.tree-view ul {
+  margin-top: 3px;
+}
+
+ul.tree-view ul {
+  border-left: 1px dotted grey;
+  margin-left: 16px;
+  padding-left: 16px;
+}
+
+ul.tree-view ul > li {
+  position: relative;
+}
+
+ul.tree-view ul > li:before {
+  border-bottom: 1px dotted grey;
+  content: "";
+  display: block;
+  left: -16px;
+  position: absolute;
+  top: 6px;
+  width: 12px;
+}
+
+ul.tree-view ul > li:last-child:after {
+  background: #fff;
+  bottom: 0;
+  content: "";
+  display: block;
+  left: -20px;
+  position: absolute;
+  top: 7px;
+  width: 8px;
+}
+
+ul.tree-view details {
+  margin-top: 0;
+}
+
+ul.tree-view details[open] summary {
+  margin-bottom: 0;
+}
+
+ul.tree-view ul details > summary:before {
+  margin-left: -22px;
+  position: relative;
+  z-index: 1;
+}
+
+ul.tree-view details > summary:before {
+  background-color: #fff;
+  border: 1px solid grey;
+  content: "+";
+  display: block;
+  float: left;
+  height: 9px;
+  line-height: 8px;
+  margin-right: 5px;
+  padding-left: 1px;
+  text-align: center;
+  width: 8px;
+}
+
+ul.tree-view details[open] > summary:before {
+  content: "-";
+}
+
+ul.tree-view details > summary::-webkit-details-marker,
+ul.tree-view details > summary::marker {
+  content: "";
+}
+
+pre {
+  background: #fff;
+  box-shadow: inset -1px -1px #fff, inset 1px 1px grey, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  display: block;
+  margin: 0;
+  padding: 12px 8px;
+}
+
+code,
+code * {
+  font-family: monospace;
+}
+
+summary:focus {
+  outline: 1px dotted #000;
+}
+
+table {
+  background-color: #fff;
+}
+
+table {
+  border-collapse: collapse;
+  position: relative;
+  text-align: left;
+  white-space: nowrap;
+}
+
+table > thead > tr > * {
+  background: silver;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
+  box-sizing: border-box;
+  font-weight: 400;
+  height: 17px;
+  padding: 0 6px;
+  position: sticky;
+  top: 0;
+}
+
+table.interactive > tbody > tr {
+  cursor: pointer;
+}
+
+table > tbody > tr.highlighted {
+  background-color: navy;
+  color: #fff;
+}
+
+table > tbody > tr > * {
+  height: 14px;
+  padding: 0 6px;
+}

@@ -32,21 +32,30 @@ read this before changing anything visual or touching content.
   (russell: "u see here how the pixels r much smaller"). the favicon (`app/icon.svg`) and the link
   preview (`opengraph-image.tsx`) are the same message box in miniature.
 - ds.css is NOT imported (its rules live in cascade layers and lose to
-  98.css; its components are fixed-size). `app/ds.css` borrows its images and
+  every unlayered rule of ours; its components are fixed-size). `app/ds.css` borrows its images and
   font, vendored in `public/ds/` with its licence, and its recipes: 8px
   `border-image` boxes whose corners are solid black and must be clipped
   (`--ds-cut4`), grey button images tinted with `background-blend-mode:
   hard-light`. the font file states no licence; like the found gifs, russell
   accepted that. never add the console maker's logo or real sounds.
 - it is still a LAYER over windows 98. `data-theme="ds"` is written into
-  `<html>` in `layout.tsx` and every rule in `ds.css` is keyed off it; 98.css
-  and `win98.css` still draw the bones (windows, buttons, fields, the
-  minesweeper and paint widgets), and the markup still uses their class
+  `<html>` in `layout.tsx` and every rule in `ds.css` is keyed off it;
+  `bones.css` and `win98.css` still draw the bones (windows, buttons, fields,
+  the minesweeper and paint widgets), and the markup still uses their class
   names (`.window`, `.title-bar`, `.w98-*`). the bullets below that describe
   silver, bevels, times new roman and wingdings describe that underlayer,
-  not what a visitor sees. folding the three stylesheets into one is a
-  cleanup nobody has done yet; until then, check a change against what
-  98.css would do without the override.
+  not what a visitor sees.
+- `app/bones.css` is what is left of 98.css, which was an npm dependency
+  until 14 dec 2026 (russell: "do the rest so badges and cleanup"). it is
+  98.css's own rules with the same selectors and values, minus its pixel
+  font, its scrollbars and the components the site never used; its header
+  says how it was checked (delete a rule in the browser, compare every
+  element's computed style on every page at two widths; then a pixel
+  comparison of all 17 pages against the old build). `ds.css` overrides it
+  rule by rule and relies on its specificity, so do not "tidy" a selector
+  there. folding the three files into one, and dropping the
+  `html[data-theme="ds"]` prefix, is still not done: it would touch every
+  rule for no visible gain.
 - the sounds (`sound-toggle.tsx`, the taskbar's speaker) are web-audio blips
   made on the spot: a hover tick, a select chirp, a chime. ON unless the
   visitor has turned them off (russell, 14 dec 2026: "i want sound to be on
@@ -68,16 +77,19 @@ read this before changing anything visual or touching content.
   new roman, default blue underlined links that go purple once visited, a
   bold italic name at the top. everything stays lowercase, as it always has
   (russell: "can u still have the all lowercase vibes"): the name, page
-  headings, window titles, paths. the WINDOWS on it are windows 98, drawn by
-  `98.css` (npm, mit): silver, bevelled, navy gradient title bars, pixel
-  font.
+  headings, window titles, paths. the WINDOWS on it are windows 98, after
+  98.css (mit; see `bones.css`): silver, bevelled, navy gradient title bars.
 - stylesheets: `app/layout.tsx` imports only `globals.css`, whose first
-  lines @import, in this order, tailwind's preflight, `98.css`, then
-  `win98.css` (layout of the windows, and which font each part speaks in).
-  preflight is off in `tailwind.config.ts` and imported by hand so it sits in
-  that chain BEFORE 98.css. this is load-bearing: as separate imports the dev
-  server looked right and production shipped an unstyled guestbook form.
-  verify styling against `next build && next start`, never only `next dev`.
+  lines @import, in this order, `bones.css`, `win98.css` (layout of the
+  windows), then `ds.css`; tailwind's utilities follow. one chain on
+  purpose: as separate imports the dev server looked right and production
+  shipped an unstyled guestbook form. verify styling against `next build &&
+  next start`, never only `next dev`.
+- there is NO css reset. preflight is off in `tailwind.config.ts`, and the
+  hand import of it that `globals.css` carried until 14 dec 2026 did nothing
+  in production (the build turned its `layer()` into a media query that
+  never matches), so the whole look was built without one: boxes are
+  content-box. do not turn a reset on without re-checking every page.
 - palette via css vars in `app/globals.css` only: `--bg #ffffff`, `--ink
   #000000`, `--soft #222222`, `--faint #404040`, `--line #808080`, `--accent
   #000080` (the title-bar navy: selection bars, headings, the caret),
@@ -101,9 +113,9 @@ read this before changing anything visual or touching content.
   went all in. the `theme` command stays as a one-line joke. do not add a
   dark theme without asking.
 - three fonts, by job (`--font-serif`, `--font-ui`, `--font-mono` in
-  `:root`): times new roman for the document; 98.css's "Pixelated MS Sans
-  Serif" for window chrome, at 11px, the one size it is drawn for; courier
-  new for anything that must line up in columns (the prompt, ascii art, the
+  `:root`): times new roman for the document; a ui font for window chrome
+  (98.css's pixel font until it was removed; ds.css points both at
+  "ds-system"); courier new for anything that must line up in columns (the prompt, ascii art, the
   vim buffer). "RJ Glyphs" in `public/fonts/` still backs the mono stack for
   symbols. maple mono is gone. body 16px; page text sizes are tailwind
   `text-[Npx]` utilities.
