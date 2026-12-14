@@ -175,10 +175,14 @@ read this before changing anything visual or touching content.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
-- the cursor is the site's own: a white gloved hand with a blue rim,
-  pointing, after the console under the television (russell: "can u make the
-  cursor a wii cursor"; it was a stylus for an hour). our drawing, not the
-  console's file. over anything clickable the glove turns pale blue
+- the cursor is the site's own: a white gloved hand pointing up and tilted
+  to the left, a deep blue glow round it and the first player's 1 on the back
+  of the hand, after the console under the television (russell: "can u make
+  the cursor a wii cursor", "wii pointer blue", "with the tilt", "so ccw";
+  the first try was too loose: "not faithful to the original"). redrawn from
+  scratch, not the console's file or a cursor pack's; if he wants the exact
+  one he supplies the `.cur`, which css takes as it is. over anything
+  clickable the glow turns bright cyan
   (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, which asserts the
   hot spot that the end of `win98.css` names). png on purpose: safari ignores
   svg cursors.

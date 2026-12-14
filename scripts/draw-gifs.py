@@ -583,12 +583,14 @@ save("doodle", [doodle(i) for i in list(range(30)) + [30] * 8], 110)
 
 
 # ── cursors ─────────────────────────────────────────────────────────────
-# the site's own pointer: a white gloved hand, pointing, with a blue rim, the
-# way the console under the television pointed at things (russell, 14 dec
-# 2026: "can u make the cursor a wii cursor"; it was a stylus for an hour and
-# an arrow before that). our drawing, not the console's file. over anything
-# clickable the glove turns pale blue. png, not svg: safari will not take an
-# svg cursor.
+# the site's own pointer, after the console under the television: a white
+# gloved hand pointing up and tilted to the left, a blue glow round it, and
+# the first player's 1 on the back of the hand (russell, 14 dec 2026: "can u
+# make the cursor a wii cursor", then "wii pointer blue", "with the tilt",
+# "so ccw"; it was a stylus for an hour and an arrow before that). redrawn
+# here from scratch, not the console's file and not a cursor pack's. over
+# anything clickable the glow turns from deep blue to bright cyan. png, not
+# svg: safari will not take an svg cursor.
 #
 # drawn large from rounded boxes, tilted, then shrunk to pixels: a hand this
 # small is hard to set by hand and still have it read as tilted.
@@ -596,53 +598,64 @@ from PIL import ImageFilter
 
 CURSORS = Path(__file__).resolve().parent.parent / "public" / "cursors"
 CURSORS.mkdir(parents=True, exist_ok=True)
-HAND_K, HAND_U, HAND_TILT, HAND_BOX = 8, 0.85, 30, 40
+HAND_K, HAND_U, HAND_TILT, HAND_BOX = 8, 0.8, 20, 44
+# the fingertip, which win98.css names as the hot spot (--cur-arrow and
+# --cur-hand): change one and the assert below wants the other changed too
+HAND_HOT = (6, 4)
 
 
 def hand_masks():
     side = HAND_BOX * HAND_K
-    body, lines = Image.new("L", (side, side), 0), Image.new("L", (side, side), 0)
+    body, lines, badge = (Image.new("L", (side, side), 0) for _ in range(3))
 
     def box(img, x0, y0, x1, y1, r):
         at = lambda v, o: (o + v * HAND_U) * HAND_K
-        ImageDraw.Draw(img).rounded_rectangle([at(x0, 8), at(y0, 10), at(x1, 8), at(y1, 10)], r * HAND_U * HAND_K, fill=255)
+        ImageDraw.Draw(img).rounded_rectangle([at(x0, 12), at(y0, 12), at(x1, 12), at(y1, 12)], r * HAND_U * HAND_K, fill=255)
 
-    box(body, 6.2, -7, 11.6, 17, 2.7)  # the pointing finger
-    box(body, 5, 12, 22, 27, 4.5)  # the fist
+    box(body, 6.4, -8, 11.4, 17, 2.5)  # the pointing finger
+    box(body, 5, 12, 22, 28, 4.5)  # the fist
     box(body, 11.5, 9, 15.5, 17, 2)  # three folded fingers
     box(body, 14.8, 10, 18.8, 17, 2)
     box(body, 18.1, 11.2, 22, 18, 2)
-    box(body, 0.5, 13.5, 9, 20, 3.2)  # the thumb
-    box(body, 8, 24, 19.5, 30, 1.5)  # the wrist
-    for x, y0 in ((11.9, 13), (15.2, 13.6), (18.5, 14.4)):  # creases between the fingers
-        box(lines, x - 0.5, y0, x + 0.5, 17.5, 0.2)
-    box(lines, 4, 19.6, 9.5, 20.6, 0.2)  # under the thumb
-    small = lambda m: m.rotate(HAND_TILT, resample=Image.BICUBIC).resize((HAND_BOX, HAND_BOX), Image.BOX)
-    return small(body).point(lambda v: 255 if v > 120 else 0), small(lines).point(lambda v: 255 if v > 70 else 0)
+    box(body, 0.5, 14, 9, 20.5, 3.2)  # the thumb
+    box(body, 8, 25, 19.5, 31, 1.5)  # the wrist
+    for x, y0 in ((11.9, 12.6), (15.2, 13.2), (18.5, 14)):  # creases between the fingers
+        box(lines, x - 0.5, y0, x + 0.5, 16.6, 0.2)
+    box(badge, 9.6, 18.2, 17.6, 26.4, 1.2)  # the player's badge
+    small = lambda m, cut: m.rotate(HAND_TILT, resample=Image.BICUBIC).resize((HAND_BOX, HAND_BOX), Image.BOX).point(lambda v: 255 if v > cut else 0)
+    return small(body, 120), small(lines, 70), small(badge, 120)
 
 
-def hand_cursor(name, glove, hot):
-    body, lines = hand_masks()
-    edge = body.filter(ImageFilter.MaxFilter(3))
+def hand_cursor(name, glow, haze):
+    body, lines, badge = hand_masks()
+    grow = lambda m: m.filter(ImageFilter.MaxFilter(3))
+    edge = grow(body)
+    rim = grow(grow(edge))
     img = Image.new("RGBA", (HAND_BOX, HAND_BOX), (0, 0, 0, 0))
-    img.paste((30, 160, 240, 255), mask=edge.filter(ImageFilter.MaxFilter(3)))
+    img.paste(haze + (150,), mask=grow(rim))
+    img.paste(glow + (255,), mask=rim)
     img.paste((0, 0, 0, 255), mask=edge)
-    img.paste(glove + (255,), mask=body)
+    img.paste((255, 255, 255, 255), mask=body)
     inside = body.filter(ImageFilter.MinFilter(3))
     img.paste((150, 160, 170, 255), mask=Image.composite(lines, Image.new("L", body.size, 0), inside))
+    img.paste((96, 190, 255, 255), mask=badge)
+    # the 1, set straight on the badge's middle: five pixels and a flag
+    box = badge.getbbox()
+    cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+    for dy in range(-2, 3):
+        img.putpixel((cx, cy + dy), (255, 255, 255, 255))
+    img.putpixel((cx - 1, cy - 1), (255, 255, 255, 255))
     bounds = img.getbbox()
     img = img.crop(bounds)
-    # the hot spot is the fingertip: the glove's pixel nearest the top left.
-    # win98.css names it (--cur-arrow / --cur-hand), so it must not drift
     px = body.crop(bounds).load()
-    tip = min(((x, y) for y in range(img.height) for x in range(img.width) if px[x, y]), key=sum)
-    assert tip == hot, (name, tip)
+    tip = min(((x, y) for y in range(img.height) for x in range(img.width) if px[x, y]), key=lambda p: (p[1], p[0]))
+    assert tip == HAND_HOT, (name, "the hot spot moved to", tip)
     img.save(CURSORS / f"{name}.png")
     print("cursor", name, img.size, "hot spot", tip)
 
 
-hand_cursor("pointer", (255, 255, 255), (3, 2))
-hand_cursor("pointer-over", (200, 232, 255), (3, 2))
+hand_cursor("pointer", (38, 72, 255), (120, 150, 255))
+hand_cursor("pointer-over", (0, 200, 255), (150, 230, 255))
 
 
 # ── page icons ──────────────────────────────────────────────────────────
