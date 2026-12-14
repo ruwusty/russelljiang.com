@@ -172,8 +172,8 @@ export function HomeEditor({
         <Link href="/guestbook" className="tui-item">
           <Gif name="sign-guestbook" width={88} height={31} alt="sign my guestbook" animated />
         </Link>
-        <Gif name="made-with-notepad" width={88} height={31} alt="made with notepad" />
-        <Gif name="best-viewed" width={88} height={31} alt="best viewed at 800x600" />
+        <Gif name="made-with-stylus" width={88} height={31} alt="made with a stylus" />
+        <Gif name="best-viewed" width={88} height={31} alt="best viewed at 256x192" />
         {/* the cat lives on the 404 */}
         <Link href="/404" className="tui-item">
           <Gif name="cat-powered" width={88} height={31} alt="powered by one cat" />

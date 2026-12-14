@@ -180,31 +180,76 @@ ICON_PAL = {
 }
 
 
-def button(lines, top, bottom, fg, icon, shadow=None, flash=None):
-    """the classic badge: a bevelled 88x31, an icon on the left, two lines of text"""
-    img, d = gradient((88, 31), top, bottom)
-    d.rectangle([0, 0, 87, 30], outline=BLACK)
-    d.line([1, 1, 86, 1], fill=WHITE)
-    d.line([1, 1, 1, 29], fill=WHITE)
-    d.line([1, 29, 86, 29], fill=GREY)
-    d.line([86, 1, 86, 29], fill=GREY)
+# a clamshell with two screens, and the pen that came with it
+HANDHELD = [
+    ".kkkkkkkkkkk.",
+    "ksssssssssssk",
+    "ksLLLLLLLLLsk",
+    "ksLLLLLLLLLsk",
+    "ksLLLLLLLLLsk",
+    "ksssssssssssk",
+    "kkkkkkkkkkkkk",
+    "ksssssssssssk",
+    "ksswwwwwwwssk",
+    "ksswwwwwwwssk",
+    "ksswwwwwwwssk",
+    "ksssssssssssk",
+    ".kkkkkkkkkkk.",
+]
+PEN = [
+    "........kk.",
+    ".......kggk",
+    "......kwgk.",
+    ".....kwwk..",
+    "....kwwk...",
+    "...kwwk....",
+    "..kwwk.....",
+    ".kgwk......",
+    "kggk.......",
+    "kgk........",
+    "kk.........",
+]
+ICON_PAL["L"] = (152, 221, 249)
+
+# the site's own colours (app/ds.css): the dark edge of every box, and four of
+# the tints its buttons come in
+EDGE = (73, 73, 73)
+TINT_PINK, TINT_BLUE, TINT_ORANGE, TINT_CYAN = (253, 197, 253), (128, 172, 249), (253, 201, 128), (152, 221, 249)
+
+
+def toward_white(c, t):
+    return tuple(round(v + (255 - v) * t) for v in c)
+
+
+def button(lines, tint, icon, flash=None):
+    """a badge as one of the site's buttons: a tint, glassy in its upper half,
+    a dark edge with the corners cut. they were bevelled windows 98 badges
+    until 14 dec 2026"""
+    img = Image.new("RGB", (88, 31), tint)
+    d = ImageDraw.Draw(img)
+    d.rectangle([1, 1, 86, 14], fill=toward_white(tint, 0.5))
+    d.line([1, 1, 86, 1], fill=toward_white(tint, 0.85))
+    d.line([1, 29, 86, 29], fill=tuple(round(v * 0.85) for v in tint))
+    d.rectangle([0, 0, 87, 30], outline=EDGE)
+    for x, y in ((0, 0), (87, 0), (0, 30), (87, 30)):
+        d.point((x, y), fill=WHITE)
     sprite(d, 5, (31 - len(icon)) // 2, icon, ICON_PAL)
     left = 5 + len(icon[0]) + 3
     for i, text in enumerate(lines):
         w = text_w(text)
         assert w <= 84 - left, (text, w)
-        draw_text(d, left + (84 - left - w) // 2, 5 + i * 11, text, flash if (flash and i == 1) else fg, shadow)
+        draw_text(d, left + (84 - left - w) // 2, 5 + i * 11, text, flash if (flash and i == 1) else BLACK)
     return img
 
 
-save("made-with-notepad", [button(["made with", "notepad"], WHITE, (205, 215, 235), BLACK, PAD)], 0)
-save("best-viewed", [button(["best viewed", "at 800x600"], (0, 0, 170), (0, 0, 80), WHITE, MONITOR, BLACK)], 0)
-save("cat-powered", [button(["powered by", "one cat"], (0, 160, 160), (0, 96, 96), WHITE, CAT, BLACK)], 0)
+save("made-with-stylus", [button(["made with", "a stylus"], TINT_PINK, PEN)], 0)
+save("best-viewed", [button(["best viewed", "at 256x192"], TINT_BLUE, HANDHELD)], 0)
+save("cat-powered", [button(["powered by", "one cat"], TINT_ORANGE, CAT)], 0)
 save(
     "sign-guestbook",
     [
-        button(["sign my", "guestbook!"], (255, 240, 120), (255, 190, 0), BLACK, BOOK),
-        button(["sign my", "guestbook!"], (255, 240, 120), (255, 190, 0), BLACK, BOOK, flash=(200, 0, 0)),
+        button(["sign my", "guestbook!"], TINT_CYAN, BOOK),
+        button(["sign my", "guestbook!"], TINT_CYAN, BOOK, flash=(211, 0, 0)),
     ],
     500,
 )
@@ -435,15 +480,12 @@ save("globe", [globe(360 * i / FRAMES) for i in range(FRAMES)], 110)
 
 
 
-# ── cursors ─────────────────────────────────────────────────────────────
-# the site's own pointer: a stylus, since the handheld had no mouse. over
-# anything clickable it taps (three orange ticks at the tip). png, not svg:
-# safari will not take an svg cursor. X is the black outline, o the white
-# barrel, g the grey tip and cap, r the tap marks. the hot spot is the tip:
-# 0 0 for the stylus, 3 3 for the tap (win98.css, --cur-arrow / --cur-hand).
-CURSORS = Path(__file__).resolve().parent.parent / "public" / "cursors"
-CURSORS.mkdir(parents=True, exist_ok=True)
-
+# ── the gifs window's own ───────────────────────────────────────────────
+# two more for the side column, beside the globe: the handheld itself, and a
+# doodle being drawn in one of the site's message boxes. the found gifs were
+# rotated out for these (russell, 14 dec 2026: "more nds style ones").
+# STYLUS is the pen in both: X the black outline, o the white barrel, g the
+# grey tip and cap. its tip is its top left pixel.
 STYLUS = [
     "XX..............",
     "XgXX............",
@@ -461,27 +503,146 @@ STYLUS = [
     "...........XggX.",
     "............XX..",
 ]
-
-# the same stylus moved 3px down and right, with the ticks in the corner
-TAP = ["...r" + "." * 15, "." * 19, "." * 19, "r.." + STYLUS[0]] + ["..." + row for row in STYLUS[1:]]
-TAP[1] = ".r." + "." * 16
-
-CURSOR_PAL = {"X": (0, 0, 0, 255), "o": (255, 255, 255, 255), "g": (162, 162, 162, 255), "r": (227, 97, 0, 255)}
+STYLUS_PAL = {"X": BLACK, "o": WHITE, "g": (162, 162, 162)}
+SHELL, SHELL_DARK, SCREEN_OFF = (176, 193, 205), (120, 140, 156), (56, 56, 56)
 
 
-def cursor(name, rows):
-    img = Image.new("RGBA", (max(len(r) for r in rows), len(rows)), (0, 0, 0, 0))
-    px = img.load()
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch != ".":
-                px[x, y] = CURSOR_PAL[ch]
+def cut_box(d, box, fill, bg=WHITE):
+    """a filled box with the dark edge and one pixel cut from each corner"""
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=fill, outline=EDGE)
+    for p in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        d.point(p, fill=bg)
+
+
+def squiggle(n):
+    """the first n points of a wave across the bottom screen"""
+    return [(32 + i * 2, 84 + round(7 * math.sin(i * 0.7))) for i in range(n)]
+
+
+def handheld(step):
+    """the clamshell, open: hello arrives on the top screen a letter at a
+    time while the pen draws a wave on the bottom one. 0 to 4 type, 5 to 22
+    draw, and the light on the hinge blinks throughout"""
+    img = Image.new("RGB", (112, 116), WHITE)
+    d = ImageDraw.Draw(img)
+    cut_box(d, (8, 4, 103, 54), SHELL)
+    cut_box(d, (8, 60, 103, 111), SHELL)
+    d.rectangle([12, 54, 99, 60], fill=SHELL_DARK, outline=EDGE)
+    for box in ((26, 10, 85, 48), (26, 66, 85, 104)):
+        d.rectangle(box, fill=WHITE, outline=EDGE)
+    for x in (14, 91):  # speakers
+        for dx in range(0, 6, 2):
+            for dy in range(0, 6, 2):
+                d.point((x + dx, 24 + dy), fill=SHELL_DARK)
+    d.rectangle([14, 82, 21, 84], fill=EDGE)  # the pad
+    d.rectangle([16, 80, 19, 86], fill=EDGE)
+    for x, y in ((93, 79), (97, 83), (89, 83), (93, 87)):  # four buttons
+        d.rectangle([x, y, x + 2, y + 2], fill=EDGE)
+    d.rectangle([94, 56, 96, 58], fill=(0, 200, 70) if step % 4 < 2 else (0, 110, 40))
+    word = "hello"[: min(step + 1, 5)]
+    draw_text(d, 56 - text_w("hello") // 2, 24, word, BLACK)
+    pts = squiggle(max(0, min(step - 4, 18)) + 1) if step >= 5 else []
+    if len(pts) > 1:
+        d.line(pts, fill=(0, 89, 243), width=2)
+    if 5 <= step < 23:
+        sprite(d, pts[-1][0], pts[-1][1], STYLUS, STYLUS_PAL)
+    return img
+
+
+save("handheld", [handheld(i) for i in list(range(23)) + [23] * 6], 140)
+
+
+def heart(n, cx=62, cy=52, k=1.75):
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / 28
+        x = 16 * math.sin(t) ** 3
+        y = 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)
+        pts.append((round(cx + x * k), round(cy - y * k)))
+    return pts
+
+
+def doodle(step):
+    """a message box with rj on its tab, and a heart going in a stroke at a time"""
+    img = Image.new("RGB", (124, 96), WHITE)
+    d = ImageDraw.Draw(img)
+    cut_box(d, (2, 2, 121, 93), WHITE)
+    d.rectangle([2, 2, 30, 15], fill=toward_white((0, 89, 243), 0.5), outline=EDGE)
+    d.point((2, 2), fill=WHITE)
+    draw_text(d, 10, 4, "rj", BLACK)
+    pts = heart(min(step, 28) + 1)
+    if len(pts) > 1:
+        d.line(pts, fill=(251, 0, 146), width=2)
+    if step < 29:
+        sprite(d, pts[-1][0], pts[-1][1], STYLUS, STYLUS_PAL)
+    return img
+
+
+save("doodle", [doodle(i) for i in list(range(30)) + [30] * 8], 110)
+
+
+# ── cursors ─────────────────────────────────────────────────────────────
+# the site's own pointer: a white gloved hand, pointing, with a blue rim, the
+# way the console under the television pointed at things (russell, 14 dec
+# 2026: "can u make the cursor a wii cursor"; it was a stylus for an hour and
+# an arrow before that). our drawing, not the console's file. over anything
+# clickable the glove turns pale blue. png, not svg: safari will not take an
+# svg cursor.
+#
+# drawn large from rounded boxes, tilted, then shrunk to pixels: a hand this
+# small is hard to set by hand and still have it read as tilted.
+from PIL import ImageFilter
+
+CURSORS = Path(__file__).resolve().parent.parent / "public" / "cursors"
+CURSORS.mkdir(parents=True, exist_ok=True)
+HAND_K, HAND_U, HAND_TILT, HAND_BOX = 8, 0.85, 30, 40
+
+
+def hand_masks():
+    side = HAND_BOX * HAND_K
+    body, lines = Image.new("L", (side, side), 0), Image.new("L", (side, side), 0)
+
+    def box(img, x0, y0, x1, y1, r):
+        at = lambda v, o: (o + v * HAND_U) * HAND_K
+        ImageDraw.Draw(img).rounded_rectangle([at(x0, 8), at(y0, 10), at(x1, 8), at(y1, 10)], r * HAND_U * HAND_K, fill=255)
+
+    box(body, 6.2, -7, 11.6, 17, 2.7)  # the pointing finger
+    box(body, 5, 12, 22, 27, 4.5)  # the fist
+    box(body, 11.5, 9, 15.5, 17, 2)  # three folded fingers
+    box(body, 14.8, 10, 18.8, 17, 2)
+    box(body, 18.1, 11.2, 22, 18, 2)
+    box(body, 0.5, 13.5, 9, 20, 3.2)  # the thumb
+    box(body, 8, 24, 19.5, 30, 1.5)  # the wrist
+    for x, y0 in ((11.9, 13), (15.2, 13.6), (18.5, 14.4)):  # creases between the fingers
+        box(lines, x - 0.5, y0, x + 0.5, 17.5, 0.2)
+    box(lines, 4, 19.6, 9.5, 20.6, 0.2)  # under the thumb
+    small = lambda m: m.rotate(HAND_TILT, resample=Image.BICUBIC).resize((HAND_BOX, HAND_BOX), Image.BOX)
+    return small(body).point(lambda v: 255 if v > 120 else 0), small(lines).point(lambda v: 255 if v > 70 else 0)
+
+
+def hand_cursor(name, glove, hot):
+    body, lines = hand_masks()
+    edge = body.filter(ImageFilter.MaxFilter(3))
+    img = Image.new("RGBA", (HAND_BOX, HAND_BOX), (0, 0, 0, 0))
+    img.paste((30, 160, 240, 255), mask=edge.filter(ImageFilter.MaxFilter(3)))
+    img.paste((0, 0, 0, 255), mask=edge)
+    img.paste(glove + (255,), mask=body)
+    inside = body.filter(ImageFilter.MinFilter(3))
+    img.paste((150, 160, 170, 255), mask=Image.composite(lines, Image.new("L", body.size, 0), inside))
+    bounds = img.getbbox()
+    img = img.crop(bounds)
+    # the hot spot is the fingertip: the glove's pixel nearest the top left.
+    # win98.css names it (--cur-arrow / --cur-hand), so it must not drift
+    px = body.crop(bounds).load()
+    tip = min(((x, y) for y in range(img.height) for x in range(img.width) if px[x, y]), key=sum)
+    assert tip == hot, (name, tip)
     img.save(CURSORS / f"{name}.png")
-    print("cursor", name, img.size)
+    print("cursor", name, img.size, "hot spot", tip)
 
 
-cursor("stylus", STYLUS)
-cursor("stylus-tap", TAP)
+hand_cursor("pointer", (255, 255, 255), (3, 2))
+hand_cursor("pointer-over", (200, 232, 255), (3, 2))
 
 
 # ── page icons ──────────────────────────────────────────────────────────

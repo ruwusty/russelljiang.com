@@ -124,10 +124,16 @@ export function DragWindows() {
   return null;
 }
 
-// the pool for the gifs window: the site's own globe, plus every gif in
-// public/gifs/found/ (listed at build in next.config.ts). to add one, drop
-// the file in that folder and deploy; nothing here needs editing.
-const POOL = ["/gifs/globe.gif", ...(process.env.FOUND_GIFS ?? "").split(",").filter(Boolean).map((f) => `/gifs/found/${f}`)];
+// the pool for the gifs window: the site's own three (drawn by
+// scripts/draw-gifs.py), plus every gif in public/gifs/found/ (listed at
+// build in next.config.ts). to add one, drop the file in that folder and
+// deploy; nothing here needs editing.
+const POOL = [
+  "/gifs/handheld.gif",
+  "/gifs/doodle.gif",
+  "/gifs/globe.gif",
+  ...(process.env.FOUND_GIFS ?? "").split(",").filter(Boolean).map((f) => `/gifs/found/${f}`),
+];
 
 /** one gif from the pool, a different one each visit; click for another.
  *  picked after mount, so the server and the browser never disagree. under

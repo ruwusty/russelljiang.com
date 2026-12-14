@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BOOT_SCRIPT, BootScreen } from "./components/boot-screen";
 import { HitBeacon } from "./components/hit-beacon";
 import "./globals.css";
 
@@ -72,8 +73,14 @@ export default function RootLayout({
   return (
     // data-theme: app/ds.css, the site's look, is keyed off it. it layers over
     // 98.css, which still draws the bones of the windows and fields underneath
-    <html lang="en" data-theme="ds">
+    // suppressHydrationWarning: the boot script below writes data-booted onto
+    // this element before react wakes up
+    <html lang="en" data-theme="ds" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <noscript>
+          <style>{".ds-boot{display:none}"}</style>
+        </noscript>
         <link rel="author" href="/humans.txt" />
         <script
           type="application/ld+json"
@@ -81,6 +88,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <BootScreen />
         <>
           {children}
           <HitBeacon />

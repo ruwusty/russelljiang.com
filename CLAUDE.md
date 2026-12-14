@@ -27,7 +27,9 @@ read this before changing anything visual or touching content.
   (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
   its top screen. our own markup, not ds.css's 140kb web components. the
   second hand is one more animation; under reduced motion it is not drawn
-  and the face moves once a minute. the favicon (`app/icon.svg`) and the link
+  and the face moves once a minute. both are sized after ds.css's own
+  widgets, the calendar in the font at 10px: one screen pixel per font pixel
+  (russell: "u see here how the pixels r much smaller"). the favicon (`app/icon.svg`) and the link
   preview (`opengraph-image.tsx`) are the same message box in miniature.
 - ds.css is NOT imported (its rules live in cascade layers and lose to
   98.css; its components are fixed-size). `app/ds.css` borrows its images and
@@ -46,8 +48,22 @@ read this before changing anything visual or touching content.
   cleanup nobody has done yet; until then, check a change against what
   98.css would do without the override.
 - the sounds (`sound-toggle.tsx`, the taskbar's speaker) are web-audio blips
-  made on the spot: a hover tick, a select chirp, a chime. OFF until the
-  visitor turns them on.
+  made on the spot: a hover tick, a select chirp, a chime. ON unless the
+  visitor has turned them off (russell, 14 dec 2026: "i want sound to be on
+  by default"; they were off by default before). browsers play nothing until
+  the visitor has clicked or pressed a key, and the code asks for no audio
+  before then.
+- the start screen (`boot-screen.tsx`, mounted in `layout.tsx`): once per
+  tab, two screens one over the other. the name lands on the top one a letter
+  at a time, a notice on the bottom one says the site has sound, and a tap or
+  any key goes on to the site and rings the startup chime. it waits for the
+  tap because that is what lets the chime be heard. an inline script in
+  `<head>` sets `html[data-booted]` so it never flashes on a second page
+  load, and skips it for crawlers and headless browsers. russell asked for it
+  ("the ds startup sound + animation"); the october boot intro he found wack
+  was a different thing. the chime and the screen are ours: he asked whether
+  a site of ripped console sounds would work, and the answer was no, not in
+  a public repo. if he supplies a file himself, that is his call.
 - underneath, the idea was two layers. the PAGE is unstyled html from 1998: white, times
   new roman, default blue underlined links that go purple once visited, a
   bold italic name at the top. everything stays lowercase, as it always has
@@ -121,18 +137,25 @@ read this before changing anything visual or touching content.
   two-tone rule.
 - mdx essays get their outline from their own `## headings`
   (`outlineFor()` in `essay-layout.tsx`); essay body is `--ink`, capped at
-  70ch, and `**bold**` renders in the accent.
+  70ch, and `**bold**` renders in the accent. an essay's numbered headings
+  (`.essay-h2`, on the mdx ones and the two hand-rolled ones) are plain 20px
+  text, NOT black bars, and there is no rule above a part title: with a bar
+  every few paragraphs the page was all lines (russell: "theres so many
+  lines"). only part titles keep the bar.
 - animations, the complete list: the blinking cursors (`.cursor-block` in
   currently, `.caret-cell` in the prompt), the currently typewriter, the
   library spine hover-lift (`.spine`), and the cat cameo (`cat-walk`). that
   is FIVE, plus the gifs: the under-construction banner, the blinking
   guestbook badge and a row of four blinkies (150x20, about russell: add or
-  reword them in `BLINKIES` in the script and in `home-editor.tsx`) on the home page, the spinning globe in the gifs window (`public/gifs/`, drawn
-  by `python scripts/draw-gifs.py`), and the found gifs in
+  reword them in `BLINKIES` in the script and in `home-editor.tsx`) on the home page, the three in the gifs window (the spinning globe, a handheld
+  whose pen draws a wave, a heart doodled in a message box: `public/gifs/`,
+  drawn by `python scripts/draw-gifs.py`), and the found gifs in
   `public/gifs/found/`, taken from the internet archive's geocities
   collection (gifcities.org) or supplied by russell. any gif dropped in that
   folder joins the side column's gifs window automatically (the list is
-  built in `next.config.ts`). russell rejected the first five picks (two
+  built in `next.config.ts`; `welcome.gif`, the home page's banner, is kept
+  out). four found ones were rotated out on 14 dec 2026 for the two drawn
+  ones (russell: "rotated out for some more nds style ones"). russell rejected the first five picks (two
   computers, a smiley, an envelope, a cat): let him choose these, do not
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
@@ -147,17 +170,21 @@ read this before changing anything visual or touching content.
   cached for an hour. the ideas come from retrostrap's widget list; russell
   chose to take inspiration, not the library ("all those small things are
   what give it that quirk"). the petals went with the redesign. always respect
-  `prefers-reduced-motion`. adding one means adding it HERE. a first-visit
-  boot intro was tried in oct 2026 and removed because russell found it
-  wack; don't bring it back without asking.
+  `prefers-reduced-motion`. adding one means adding it HERE. the start
+  screen (above) adds two: its letters landing and its blinking prompt.
 - the reference site is also chaotic on purpose (pop-ups, junk to click).
   this site is the restrained version. ask before adding pop-ups or fake
   dialogs.
-- the cursor is the site's own: a pixel stylus, since the handheld had no
-  mouse, and the same stylus tapping (three orange ticks) over anything
-  clickable (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, wired
-  at the end of `win98.css`). png on purpose: safari ignores svg cursors.
-  russell asked for a custom cursor sitewide.
+- the cursor is the site's own: a white gloved hand with a blue rim,
+  pointing, after the console under the television (russell: "can u make the
+  cursor a wii cursor"; it was a stylus for an hour). our drawing, not the
+  console's file. over anything clickable the glove turns pale blue
+  (`public/cursors/*.png`, drawn by `scripts/draw-gifs.py`, which asserts the
+  hot spot that the end of `win98.css` names). png on purpose: safari ignores
+  svg cursors.
+- the badges on the home page are drawn as the site's tinted buttons, and
+  say things a handheld would ("made with a stylus", "best viewed at
+  256x192"). they were bevelled windows 98 badges until 14 dec 2026.
 - kaomoji appear only through the `<Kaomoji>` slot component
   (`app/components/kaomoji.tsx`) — never hardcode new ones into pages.
 - pixel art is the second layer of personality (10 dec 2026; russell: "i dont
