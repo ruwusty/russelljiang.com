@@ -199,7 +199,10 @@ read this before changing anything visual or touching content.
   serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (a soft blue glow dragged behind the pointer's fingertip, `.trail-glow`; russell: "a glow blur trail". mouse only), off under reduced motion. the home page's marquee
   was removed on 10 dec 2026 at russell's request. every page has a 16x16
   pixel icon in `public/icons/`, drawn by the same script and named after
-  its nav label; it shows in the nav row and in the main window's title bar.
+  its nav label. they follow famfamfam's silk set (2005, cc by 2.5: style
+  studied, no pixels taken): outlines in a dark shade of the thing's own
+  colour, a lighter inner edge, two or three shades a colour (russell, 15 dec
+  2026: the first set, flat with black outlines, looked ai). each shows in the nav row and in the main window's title bar.
   a new page needs one. the hit counter on
   the home page is real: `/api/hits` counts the site's own pageview blobs,
   cached for an hour. the ideas come from retrostrap's widget list; russell

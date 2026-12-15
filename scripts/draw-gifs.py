@@ -591,147 +591,282 @@ save("doodle", [doodle(i) for i in list(range(30)) + [30] * 8], 110)
 
 
 # ── page icons ──────────────────────────────────────────────────────────
-# 16x16, one per page: the small icons of a 98 file list, in the badges'
-# style (flat colour, black outline). they sit in the nav rows and in the
-# main window's title bar. the outline is added afterwards, round whatever
-# was painted. a new page needs one here, named after its nav label.
+# 16x16, one per page, in the nav rows and the main window's title bar. the
+# first set was drawn with rectangles and a black outline and looked it
+# (russell, 15 dec 2026: "can we ensure these pixel art icons dont look ai",
+# then "just do some searches online and replicate that style"). the style
+# copied is famfamfam's silk, mark james's hand-made set from 2005 (cc by
+# 2.5; studied, none of its pixels are here): an outline in a dark shade of
+# the thing's own colour and never black, a lighter edge inside the top left,
+# a darker one at the bottom right, two or three shades to a colour. unlike
+# silk the pixels are all solid, to sit with the pixel font. drawn as
+# pictures, one letter a pixel, so they can be touched up by hand: "." is
+# nothing, "w" is white, the rest are named beside each one. a new page needs
+# one here, named after its nav label.
 ICONS = Path(__file__).resolve().parent.parent / "public" / "icons"
 ICONS.mkdir(parents=True, exist_ok=True)
-RED, CREAM, BROWN, SKY, GREEN = (210, 50, 50), (255, 240, 200), (140, 85, 45), (60, 110, 220), (0, 150, 70)
-GOLD, PALE, LIME, HOT = (255, 210, 70), (245, 245, 235), (0, 255, 0), (255, 160, 200)
 
+ICON_ART = {
+    # a house: it is the home page
+    "overview": ("""
+................
+.......RR.......
+......RqrR......
+.....RqrrrR.....
+....RqrrrrrR....
+...RqrrrrrrrR...
+..RqrrrrrrrrrR..
+.RRRRRRRRRRRRRR.
+..GwwwwwwwwwvG..
+..GwbbwwDDwwvG..
+..GwbbwwDdwwvG..
+..GwwwwwDdwwvG..
+..GwwwwwDdwwvG..
+..GGGGGGGGGGGG..
+.gggggggggggggg.
+................
+""", dict(R=(128, 74, 34), r=(196, 128, 70), q=(226, 170, 112), G=(120, 124, 132), v=(222, 226, 232),
+          b=(110, 160, 225), D=(96, 90, 86), d=(150, 142, 134), g=(96, 176, 74))),
+    # a page with its corner turned, and a pencil across it
+    "writing": ("""
+................
+..PPPPPPPP......
+..PwwwwwwPP.....
+..PwwwwwwPsP....
+..PwllllwPPPP...
+..PwwwwwwwwsP...
+..PwllllllwsP...
+..PwwwwwwwwYY...
+..PwlllwwwYyyY..
+..PwwwwwwYyyY...
+..PwllwwYyyYP...
+..PwwwwTtyYsP...
+..PwwwKTTwwsP...
+..PwwwwwwwwsP...
+..PPPPPPPPPPP...
+................
+""", dict(P=(132, 144, 160), s=(214, 222, 232), l=(170, 180, 196), Y=(176, 124, 28), y=(250, 208, 72),
+          T=(196, 148, 92), t=(240, 206, 160), K=(60, 60, 64))),
+    # a newspaper: masthead, picture, columns
+    "digest": ("""
+................
+................
+.NNNNNNNNNNNNNN.
+.NwwwwwwwwwwwwN.
+.NwKKKKKKKKKKwN.
+.NwwwwwwwwwwwwN.
+.NwbbbbwllllwwN.
+.NwbccbwwwwwwwN.
+.NwbccbwllllwwN.
+.NwbbbbwwwwwwwN.
+.NwwwwwwllllwwN.
+.NwlllllwwwwwsN.
+.NwwwwwwwwwwssN.
+.NNNNNNNNNNNNNN.
+................
+................
+""", dict(N=(120, 124, 132), K=(70, 74, 84), b=(64, 110, 190), c=(140, 180, 235), l=(168, 174, 184), s=(218, 220, 222))),
+    # three books, each with a paper label
+    "library": ("""
+................
+.RRRRR..........
+.RqrrR.....GGGG.
+.RqrrRBBBBBGhgG.
+.RwwwRBcbbBGhgG.
+.RqrrRBcbbBGwwG.
+.RqrrRBwwwBGhgG.
+.RqrrRBcbbBGhgG.
+.RqrrRBcbbBGhgG.
+.RqrrRBcbbBGhgG.
+.RwwwRBcbbBGwwG.
+.RqrrRBwwwBGhgG.
+.RqrrRBcbbBGhgG.
+.RRRRRBBBBBGGGG.
+................
+................
+""", dict(R=(140, 34, 38), r=(214, 66, 66), q=(240, 128, 124), B=(36, 72, 150), b=(74, 124, 214), c=(132, 172, 238),
+          G=(30, 104, 52), g=(60, 160, 84), h=(124, 204, 140))),
+    # a folder
+    "projects": ("""
+................
+................
+..FFFF..........
+.FhhhhFFFFFFFF..
+.FyyyyyyyyyyyyF.
+.FFFFFFFFFFFFFF.
+.FhhhhhhhhhhhhF.
+.FhyyyyyyyyyyyF.
+.FhyyyyyyyyyyyF.
+.FhyyyyyyyyyyoF.
+.FhyyyyyyyyyooF.
+.FyoooooooooooF.
+.FFFFFFFFFFFFFF.
+................
+................
+................
+""", dict(F=(176, 126, 30), h=(255, 236, 160), y=(250, 210, 96), o=(232, 180, 60))),
+    # an open book
+    "guestbook": ("""
+................
+................
+................
+.BBBBBB..BBBBBB.
+.BwwwwwBBwwwwwB.
+.BwlllwsswlllwB.
+.BwwwwwsswwwwwB.
+.BwlllwsswlllwB.
+.BwwwwwsswwwwwB.
+.BwlllwsswlllwB.
+.BwwwwwsswwwwwB.
+.BBBBBBssBBBBBB.
+..CCCCCBBCCCCC..
+................
+................
+................
+""", dict(B=(48, 84, 150), C=(30, 56, 110), s=(206, 214, 226), l=(150, 166, 196))),
+    # a terminal
+    "vim": ("""
+................
+.TTTTTTTTTTTTTT.
+.TttttttttttrtT.
+.TTTTTTTTTTTTTT.
+.KkkkkkkkkkkkkK.
+.KkgkkkkkkkkkkK.
+.KkkgkkkkkkkkkK.
+.KkgkkgggkkkkkK.
+.KkkkkkkkkkkkkK.
+.KkkkkkkkkkkkkK.
+.KkkkkkkkkkkkkK.
+.KkkkkkkkkkkkkK.
+.KKKKKKKKKKKKKK.
+................
+................
+................
+""", dict(T=(48, 84, 150), t=(120, 160, 224), r=(230, 90, 80), K=(84, 92, 112), k=(44, 48, 58), g=(120, 232, 120))),
+    # the pink tree
+    "bonsai": ("""
+................
+.....PPPPP......
+...PPpqqpPPP....
+..PpqqpppqppP...
+..PpppppqqppP...
+...PPpppppPP....
+.....PPTPP......
+.......Tt.......
+......TTt.......
+.......Tt.......
+....OOOOOOOO....
+....OooooooO....
+.....OoooeO.....
+.....OOOOOO.....
+................
+................
+""", dict(P=(176, 84, 124), p=(244, 160, 196), q=(255, 208, 226), T=(100, 62, 34), t=(156, 104, 64),
+          O=(120, 66, 36), o=(196, 120, 72), e=(164, 94, 52))),
+    # a gamepad
+    "games": ("""
+................
+................
+................
+..GGGGGGGGGGGG..
+.GhhhhhhhhhhhhG.
+.GhgKgggggggrgG.
+.GgKKKggggbgggG.
+.GggKgggggggggG.
+.GggggGGGGggggG.
+.GgggG....GgggG.
+..GGG......GGG..
+................
+................
+................
+................
+................
+""", dict(G=(84, 88, 100), h=(226, 228, 234), g=(186, 190, 200), K=(50, 52, 60), r=(226, 76, 70), b=(70, 140, 226))),
+    # a brush, loaded
+    "paint": ("""
+................
+.............HH.
+............HhH.
+...........HhH..
+..........HhH...
+.........HhH....
+........HhH.....
+.......MmM......
+......MmM.......
+.....BbM........
+....BbbB........
+...BbcbB........
+..BbcbB.........
+..BbbB..........
+..BBB...........
+................
+""", dict(H=(120, 74, 36), h=(206, 146, 84), M=(110, 114, 124), m=(214, 218, 226), B=(150, 32, 80), b=(232, 70, 130), c=(250, 150, 188))),
+    # a mine. not black: the main window's title bar is
+    "minesweeper": ("""
+................
+.......KK.......
+..K....KK....K..
+...K.KKKKKK.K...
+....KKkkkkKK....
+...KKkwwkkkKK...
+...KkwwkkkkkK...
+.KKKkwkkkkkkKKK.
+.KKKkkkkkkkkKKK.
+...KkkkkkkkkK...
+...KKkkkkkkKK...
+....KKkkkkKK....
+...K.KKKKKK.K...
+..K....KK....K..
+.......KK.......
+................
+""", dict(K=(84, 88, 102), k=(140, 146, 160))),
+    # linkedin's own tile
+    "linkedin": ("""
+................
+.LLLLLLLLLLLLLL.
+.LhhhhhhhhhhhhL.
+.LhwwbbbbbbbbbL.
+.LhwwbbbbbbbbbL.
+.LbbbbbbbbbbbbL.
+.LbwwbwwbwwwbbL.
+.LbwwbwwwwwwwbL.
+.LbwwbwwwbbwwbL.
+.LbwwbwwbbbwwbL.
+.LbwwbwwbbbwwbL.
+.LbwwbwwbbbwwbL.
+.LbbbbbbbbbbbdL.
+.LLLLLLLLLLLLLL.
+................
+................
+""", dict(L=(18, 74, 130), b=(28, 110, 190), h=(96, 162, 226), d=(22, 92, 160))),
+    # an envelope
+    "email": ("""
+................
+................
+................
+.EEEEEEEEEEEEEE.
+.EewwwwwwwwwweE.
+.EwewwwwwwwwewE.
+.EwwewwwwwwewwE.
+.EwwwewwwwewwwE.
+.EwwwwewwewwwwE.
+.EwwwwweewwwwwE.
+.EwwwwwwwwwwwwE.
+.EwwwwwwwwwwssE.
+.EEEEEEEEEEEEEE.
+................
+................
+................
+""", dict(E=(60, 100, 170), e=(140, 172, 222), s=(214, 224, 240))),
+}
 
-def icon(name, paint, outline=True):
+for icon_name, (art, colours) in ICON_ART.items():
+    rows = art.strip("\n").split("\n")
+    assert len(rows) == 16 and all(len(row) == 16 for row in rows), (icon_name, [len(row) for row in rows])
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-
-    def r(x0, y0, x1, y1, c):
-        d.rectangle([x0, y0, x1, y1], fill=c)
-
-    def p(c, *pts):
-        for pt in pts:
-            d.point(pt, fill=c)
-
-    paint(r, p, d)
-    if outline:
-        src = img.copy().load()
-        for y in range(16):
-            for x in range(16):
-                if src[x, y][3] == 0 and any(
-                    0 <= x + dx < 16 and 0 <= y + dy < 16 and src[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
-                ):
-                    img.putpixel((x, y), BLACK + (255,))
-    img.save(ICONS / f"{name}.png")
-    print("icon", name)
-
-
-def overview(r, p, d):  # a house: it is the home page
-    for i in range(6):
-        r(7 - i, 2 + i, 8 + i, 2 + i, RED)
-    r(3, 8, 12, 13, CREAM)
-    r(7, 10, 8, 13, BROWN)
-    r(4, 9, 5, 10, SKY)
-    r(10, 9, 11, 10, SKY)
-
-
-def writing(r, p, d):  # a page and a pencil
-    r(2, 1, 10, 13, WHITE)
-    for y in (4, 6, 8, 10):
-        r(4, y, 8, y, GREY)
-    for i in range(6):
-        p(YELLOW, (8 + i, 12 - i), (9 + i, 12 - i))
-    p(PINK, (13, 6), (14, 6), (14, 7))
-    p(BROWN, (7, 13))
-
-
-def digest(r, p, d):  # a newspaper
-    r(2, 3, 13, 12, PALE)
-    r(3, 4, 12, 5, (60, 60, 60))
-    r(3, 7, 6, 10, SKY)
-    for y in (7, 9):
-        r(8, y, 12, y, GREY)
-    r(3, 12, 12, 12, PALE)
-    r(8, 11, 12, 11, GREY)
-
-
-def library(r, p, d):  # three spines
-    r(2, 2, 5, 13, RED)
-    r(6, 4, 9, 13, SKY)
-    r(10, 3, 13, 13, GREEN)
-    r(2, 5, 5, 5, WHITE)
-    r(6, 7, 9, 7, WHITE)
-    r(10, 6, 13, 6, WHITE)
-    r(5, 2, 5, 13, (150, 30, 30))
-    r(9, 4, 9, 13, (40, 70, 160))
-
-
-def projects(r, p, d):  # a folder
-    r(2, 3, 6, 4, (225, 170, 40))
-    r(2, 5, 13, 12, GOLD)
-    r(3, 6, 12, 6, (255, 240, 170))
-    r(2, 12, 13, 12, (225, 170, 40))
-
-
-def guestbook(r, p, d):  # the open book from its badge
-    sprite(d, 0, 3, BOOK, ICON_PAL)
-
-
-def vim(r, p, d):  # a terminal
-    r(1, 2, 14, 13, SILVER)
-    r(1, 2, 14, 3, NAVY)
-    r(2, 5, 13, 12, BLACK)
-    p(LIME, (4, 7), (5, 8), (4, 9), (7, 10), (8, 10), (9, 10))
-
-
-def bonsai(r, p, d):  # the pink tree
-    r(4, 2, 11, 6, HOT)
-    r(3, 3, 12, 5, HOT)
-    p((255, 215, 232), (5, 3), (9, 4), (7, 2), (11, 4))
-    r(7, 7, 8, 10, BROWN)
-    r(5, 11, 10, 13, (190, 110, 60))
-
-
-def games(r, p, d):  # a gamepad
-    grey = (95, 95, 115)
-    r(2, 5, 13, 11, grey)
-    r(1, 6, 14, 10, grey)
-    p(WHITE, (4, 8), (5, 8), (6, 8), (5, 7), (5, 9))
-    p((255, 80, 80), (11, 7), (12, 7))
-    p((80, 200, 255), (9, 9), (10, 9))
-
-
-def paint(r, p, d):  # a brush, loaded
-    for i in range(6):
-        p(BROWN, (11 - i, 2 + i), (12 - i, 2 + i))
-    p(SILVER, (5, 8), (6, 8), (5, 7))
-    r(3, 9, 5, 11, (220, 40, 120))
-    p((220, 40, 120), (2, 12), (3, 12), (2, 11))
-
-
-def minesweeper(r, p, d):  # a mine
-    r(1, 1, 14, 14, SILVER)
-    r(1, 1, 14, 1, WHITE)
-    r(1, 1, 1, 14, WHITE)
-    d.ellipse([5, 5, 10, 10], fill=BLACK)
-    r(7, 3, 8, 12, BLACK)
-    r(3, 7, 12, 8, BLACK)
-    p(BLACK, (5, 5), (10, 5), (5, 10), (10, 10))
-    p(WHITE, (6, 6), (7, 6), (6, 7))
-
-
-def linkedin(r, p, d):
-    r(2, 2, 13, 13, (10, 102, 194))
-    p(WHITE, (5, 5), (8, 7), (9, 7))
-    r(5, 7, 5, 11, WHITE)
-    r(7, 7, 7, 11, WHITE)
-    r(10, 8, 10, 11, WHITE)
-
-
-def email(r, p, d):  # an envelope
-    r(2, 4, 13, 11, WHITE)
-    p(GREY, (3, 5), (4, 6), (5, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 7), (11, 6), (12, 5))
-
-
-for paint_fn in (overview, writing, digest, library, projects, vim, bonsai, games, paint, minesweeper, linkedin, email):
-    icon(paint_fn.__name__, paint_fn)
-icon("guestbook", guestbook, outline=False)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                img.putpixel((x, y), {"w": (255, 255, 255), **colours}[ch] + (255,))
+    img.save(ICONS / f"{icon_name}.png")
+    print("icon", icon_name)
