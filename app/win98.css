@@ -718,7 +718,8 @@ input[type="checkbox"],
   height: 28px;
   margin: -14px 0 0 -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.9) 0, rgb(48 186 243 / 0.75) 25%, rgb(48 186 243 / 0.25) 50%, transparent 70%);
+  /* no white core: on the white page it reads as a hole, and the blob as a ring */
+  background: radial-gradient(circle, rgb(48 186 243 / 0.85) 0, rgb(48 186 243 / 0.45) 30%, rgb(48 186 243 / 0.12) 55%, transparent 70%);
   pointer-events: none;
   animation: trail-fade 0.5s ease-out forwards;
 }

@@ -47,8 +47,13 @@
   width: calc-size(auto, round(up, size, 1px));
 }
 
-html[data-theme="ds"] .nav-row .tui-label {
+html[data-theme="ds"] .nav-row .tui-label,
+.px-even {
   width: calc-size(auto, round(up, size, 2px));
+}
+
+.px-even {
+  display: inline-block;
 }
 
 /* 3. letter-spacing that is not a whole pixel. the pages' tracking utilities
@@ -868,7 +873,11 @@ html[data-theme="ds"] .hit-digits {
   background: #fff;
   border: 1px solid var(--ds-edge);
   border-bottom: none;
-  font-size: 20px;
+  /* the same size as the day numbers, spaced out. it was 20px, twice the
+     numbers; ds.css's own calendar sets its heading at 1.2 times them
+     (17.4px over 14.5px, tracking 4px), and the font is only sharp at whole
+     multiples of 10px (russell, 15 dec 2026: "the 12/2026 might be too big") */
+  font-size: 10px;
   line-height: 22px;
   letter-spacing: 2px;
   color: #000;

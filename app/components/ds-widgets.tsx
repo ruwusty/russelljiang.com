@@ -94,7 +94,8 @@ export function DsWidgets() {
 
       <table className="ds-cal">
         <caption>
-          {String(t.mo).padStart(2, "0")}/{t.y}
+          {/* an even width, so that centring it lands on a whole pixel (ds.css) */}
+          <span className="px-even">{String(t.mo).padStart(2, "0")}/{t.y}</span>
         </caption>
         <thead>
           <tr>
