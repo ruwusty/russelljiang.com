@@ -4,9 +4,8 @@ import { readdirSync } from "node:fs";
 
 // every gif dropped into public/gifs/found/ joins the gifs window's rotation.
 // listed here, at build, because a deployed function cannot read public/.
-// welcome.gif is the home page's banner and stays out of the rotation.
 const foundGifs = readdirSync("public/gifs/found")
-  .filter((name) => name.endsWith(".gif") && name !== "welcome.gif")
+  .filter((name) => name.endsWith(".gif"))
   .sort();
 
 const nextConfig: NextConfig = {

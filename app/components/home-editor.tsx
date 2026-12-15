@@ -233,10 +233,6 @@ export function HomeEditor({
         )}
       </div>
 
-      <p className="mt-6 mb-0">
-        <Gif name="found/welcome" width={280} height={150} alt="welcome" animated />
-      </p>
-
       {/* the welcome every 1998 homepage had. fixed copy, not part of the blob */}
       <p className="mt-6 text-[16px] leading-[1.85] lowercase" style={{ color: "var(--ink)" }}>
         welcome to my homepage. have a look around: the menus open, the address bar takes commands

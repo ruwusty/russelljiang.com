@@ -188,8 +188,9 @@ read this before changing anything visual or touching content.
   `public/gifs/found/`, taken from the internet archive's geocities
   collection (gifcities.org) or supplied by russell. any gif dropped in that
   folder joins the side column's gifs window automatically (the list is
-  built in `next.config.ts`; `welcome.gif`, the home page's banner, is kept
-  out). four found ones were rotated out on 14 dec 2026 for the two drawn
+  built in `next.config.ts`). the folder is empty for now: the home page's
+  `welcome.gif` banner went on 15 dec 2026 (russell: "now the welcome gif
+  looks out of place", "remove welcome gif"), and four found ones were rotated out on 14 dec 2026 for the two drawn
   ones (russell: "rotated out for some more nds style ones"). russell rejected the first five picks (two
   computers, a smiley, an envelope, a cat): let him choose these, do not
   pick for him. their ownership is unknown; he
