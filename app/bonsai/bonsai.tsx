@@ -1,20 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FRAME_A, Sprite } from "../components/lost-cat";
-
-// the cat sleeps here sometimes, eyes closed: each eye is three rows of the
-// sprite (10 to 12, columns 30-31 and 37-38), and asleep only the middle row
-// is drawn. it used to swap a letter the sprite no longer uses for eyes,
-// which painted the whole cat black.
-const NAP_FRAME = FRAME_A.map((row, y) =>
-  y === 10 || y === 12 ? row.slice(0, 30) + "oo" + row.slice(32, 37) + "oo" + row.slice(39) : row
-);
+import { Sprite } from "../components/lost-cat";
 
 const STORAGE_KEY = "bonsai";
 const W = 44;
 const H = 38;
-const PX = 5; // same pixel size as the cat that naps beside it
+const PX = 5;
 
 // hours of growth to reach each stage
 const STAGES: [number, string][] = [
@@ -468,14 +460,14 @@ export function Bonsai() {
       >
         <TreeSvg state={state} season={season} />
         {catNapping && (
-          <div className="absolute bottom-0" style={{ left: `min(calc(50% + ${(W * PX) / 2 + 10}px), calc(100% - 90px))` }} aria-hidden="true">
+          <div className="absolute bottom-0" style={{ left: `min(calc(50% + ${(W * PX) / 2 + 10}px), calc(100% - 44px))` }} aria-hidden="true">
             <span
               className="absolute -top-4 left-2 text-[12px]"
               style={{ color: "var(--faint)" }}
             >
               z z
             </span>
-            <Sprite frame={NAP_FRAME} flip={true} />
+            <Sprite flip />
           </div>
         )}
       </div>

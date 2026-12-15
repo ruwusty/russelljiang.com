@@ -2,106 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// 45x28 pixel cat, facing right, drawn like the badge cat on the home page:
-// black outline, orange fur. k = outline, o = fur, d = stripes, w = pale
-// belly, muzzle and feet, p = nose and ears, e = the glint in each eye.
-// third size tried: 18 wide was too blocky, 30 still was (russell: "smaller
-// individual pixels", but "i dont want it to be too high quality").
-export const FRAME_A = [
-  ".............................................",
-  ".............................k..........k....",
-  "............................kok........kok...",
-  "......kkkkk.................kook......kook...",
-  ".....koodddk................koook....koook...",
-  "....kooodddk................kopookkkkoopok...",
-  "....kooodddk...............kooodooddoodpook..",
-  "...koookkkk................kooodooddoodoook..",
-  "...kook....................kooooooddooooook..",
-  "..koook...................koooooooooooooook..",
-  "..koook...................koooekoooooekoook..",
-  "..kddddk..................koookkoooookkoook..",
-  "...kook....kkkkkkkkkkkkkkkkoookkoooookkoook..",
-  "...koook..koooddooddooddooooooooowwwwoooook..",
-  "...kddddkkooooddooddooddoooooooowwppwwooook..",
-  "...kooookoooooddooddooddooooooowwwwwwwwoook..",
-  "....koooooooooddooddooddoooooooowwkkwwoook...",
-  ".....kkkooooooooooooooooooooooooowwwwooook...",
-  ".......koooooooooooooooooooooooooooooookk....",
-  ".......kooooooooooooooooooooooooookkkkk......",
-  "........kooooowwwwwwwwwwwwoooooook...........",
-  ".........kooowwwwwwwwwwwwwwooooook...........",
-  "..........kooowwwwwwwwwwwwoooooook...........",
-  "..........koookoookkkkkkkkoookoook...........",
-  "..........koookoook......koookoook...........",
-  "..........koookoook......koookoook...........",
-  "..........kwwwkwwwk......kwwwkwwwk...........",
-  "...........kkk.kkk........kkk.kkk............",
-];
+// a found cat, like the found gifs: both frames of a 22x21 walk cycle from a
+// geocities page, side by side in one png, pixel for pixel. russell picked it
+// off a sheet (15 dec 2026) after four drawn ones he did not like, so do not
+// redraw it. it faces left. its eyes are always shut, which suits the naps.
+const W = 22;
+const H = 21;
+const PX = 2; // screen pixels per sprite pixel
 
-export const FRAME_B = [
-  ".............................................",
-  ".............................k..........k....",
-  "............................kok........kok...",
-  "......kkkkk.................kook......kook...",
-  ".....koodddk................koook....koook...",
-  "....kooodddk................kopookkkkoopok...",
-  "....kooodddk...............kooodooddoodpook..",
-  "...koookkkk................kooodooddoodoook..",
-  "...kook....................kooooooddooooook..",
-  "..koook...................koooooooooooooook..",
-  "..koook...................koooekoooooekoook..",
-  "..kddddk..................koookkoooookkoook..",
-  "...kook....kkkkkkkkkkkkkkkkoookkoooookkoook..",
-  "...koook..koooddooddooddooooooooowwwwoooook..",
-  "...kddddkkooooddooddooddoooooooowwppwwooook..",
-  "...kooookoooooddooddooddooooooowwwwwwwwoook..",
-  "....koooooooooddooddooddoooooooowwkkwwoook...",
-  ".....kkkooooooooooooooooooooooooowwwwooook...",
-  ".......koooooooooooooooooooooooooooooookk....",
-  ".......kooooooooooooooooooooooooookkkkk......",
-  "........kooooowwwwwwwwwwwwoooooook...........",
-  ".........kooowwwwwwwwwwwwwwoooooook..........",
-  ".........koooowwwwwwwwwwwwooooooook..........",
-  ".........koookkkoookkkkkkoookkkoook..........",
-  ".........koook.koook....koook.koook..........",
-  ".........koook.koook....koook.koook..........",
-  ".........kwwwk.kwwwk....kwwwk.kwwwk..........",
-  "..........kkk...kkk......kkk...kkk...........",
-];
-
-const PIXEL_FILL: Record<string, string> = {
-  k: "#000000",
-  o: "#f0a03c",
-  d: "#c87828",
-  w: "#ffe1b4",
-  p: "#e0789a",
-  e: "#ffffff",
-};
-
-// screen pixels per sprite pixel: 45 wide comes out at 90, the width the
-// walking code assumes
-const PX = 2;
-
-export function Sprite({ frame, flip }: { frame: string[]; flip: boolean }) {
+export function Sprite({ step = false, flip }: { step?: boolean; flip: boolean }) {
   return (
-    <svg
-      viewBox={`0 0 ${frame[0].length} ${frame.length}`}
-      width={frame[0].length * PX}
-      height={frame.length * PX}
+    <div
       style={{
-        shapeRendering: "crispEdges",
-        transform: flip ? "scaleX(-1)" : undefined,
+        width: W * PX,
+        height: H * PX,
+        backgroundImage: "url(/gifs/found/cat.png)",
+        backgroundSize: `${W * PX * 2}px ${H * PX}px`,
+        backgroundPosition: step ? `-${W * PX}px 0` : "0 0",
+        imageRendering: "pixelated",
+        // `flip` is "facing left", and that is how the cat was drawn
+        transform: flip ? undefined : "scaleX(-1)",
       }}
       aria-hidden="true"
-    >
-      {frame.flatMap((row, y) =>
-        row.split("").map((ch, x) =>
-          ch === "." ? null : (
-            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={PIXEL_FILL[ch]} />
-          )
-        )
-      )}
-    </svg>
+    />
   );
 }
 
@@ -152,7 +75,7 @@ export function LostCat() {
     const now = performance.now();
     if (now - lastFleeRef.current < 900) return;
     const rect = area.getBoundingClientRect();
-    const catPx = (xRef.current / 100) * rect.width + 45; // sprite centre
+    const catPx = (xRef.current / 100) * rect.width + (W * PX) / 2; // sprite centre
     const mousePx = e.clientX - rect.left;
     if (Math.abs(mousePx - catPx) > 80) return;
     lastFleeRef.current = now;
@@ -184,7 +107,7 @@ export function LostCat() {
               : `left ${WALK_MS}ms linear`,
         }}
       >
-        <Sprite frame={stepFrame ? FRAME_B : FRAME_A} flip={dir < 0} />
+        <Sprite step={stepFrame} flip={dir < 0} />
       </div>
     </div>
   );

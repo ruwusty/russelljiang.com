@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FRAME_A, FRAME_B, Sprite } from "./lost-cat";
+import { Sprite } from "./lost-cat";
 
 const CAMEO_CHANCE = 0.05;
 const STEP_MS = 260;
@@ -110,7 +110,7 @@ export function CatCameo() {
             ...(reduced ? {} : { left: "-15%" }),
           }}
         >
-          <Sprite frame={stepFrame ? FRAME_B : FRAME_A} flip={false} />
+          <Sprite step={stepFrame} flip={false} />
         </div>
       ))}
     </div>

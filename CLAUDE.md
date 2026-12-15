@@ -239,9 +239,12 @@ read this before changing anything visual or touching content.
   it is drawn by `scripts/draw-gifs.py` in one style: flat colour, black
   outline, banded gradients, a small pixel font that exists only inside the
   images. the badges, blinkies, page icons, the under-construction banner, the
-  home page's computer (`hero-pc.gif`, a blinking cursor: one more animation)
-  and the cat (`lost-cat.tsx`, orange, 45 pixels wide at 2px each; the cat's
-  colours are a curated exception to the palette). he likes SMALL pixels:
+  home page's computer (`hero-pc.gif`, a blinking cursor: one more animation).
+  the cat is NOT drawn by us (15 dec 2026): it is a found geocities gif, both
+  frames in `public/gifs/found/cat.png`, shown at 2px each by `Sprite` in
+  `lost-cat.tsx` on the 404, `/404`, the bonsai and the cameo. russell picked
+  it off a sheet after four drawn ones ("i still dont like the cat design"):
+  do not redraw it. he likes SMALL pixels:
   draw at 1x or 2x, never 3x or more. the home hero was ascii art until he
   went off it; the ascii logos remain in `fastfetch` only.
 

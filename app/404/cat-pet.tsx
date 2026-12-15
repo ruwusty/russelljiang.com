@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FRAME_A, FRAME_B, Sprite } from "../components/lost-cat";
+import { Sprite } from "../components/lost-cat";
 
 const STORAGE_KEY = "cat404";
 const WALK_MS = 3200;
@@ -234,11 +234,11 @@ export function CatPet() {
           }}
         >
           {heart && (
-            <div className="absolute -top-5 left-[36px]">
+            <div className="absolute -top-5 left-1/2 -translate-x-1/2">
               <PixelHeart />
             </div>
           )}
-          <Sprite frame={stepFrame ? FRAME_B : FRAME_A} flip={dir < 0} />
+          <Sprite step={stepFrame} flip={dir < 0} />
         </div>
       </div>
 
