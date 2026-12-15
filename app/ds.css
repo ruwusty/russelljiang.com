@@ -357,6 +357,36 @@ html[data-theme="ds"] .picto-msg > header {
   border-image: url("/ds/images/pictochat_message_header_border.png") 4 / auto / 0 space round;
 }
 
+/* a drawing in a message, and the pad one is drawn on (guestbook/doodle.tsx):
+   240 by 80 ink pixels at twice the size, on the ruled lines the handheld's
+   chat wrote on. on a narrow screen it shrinks to fit and the pixels are no
+   longer whole */
+html[data-theme="ds"] .picto-doodle {
+  display: block;
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+  margin: 4px 0;
+  image-rendering: pixelated;
+  background: repeating-linear-gradient(transparent, transparent 30px, #c3d9ef 30px, #c3d9ef 32px);
+}
+
+html[data-theme="ds"] .picto-pad .picto-doodle {
+  box-sizing: border-box;
+  width: 484px;
+  border: 2px solid #000;
+  background-color: #fff;
+  /* a finger on the pad draws; it does not scroll the page */
+  touch-action: none;
+  cursor: crosshair;
+}
+
+html[data-theme="ds"] .picto-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 html[data-theme="ds"] .picto-meta {
   display: block;
   text-align: right;
@@ -574,6 +604,7 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
   text-shadow: none;
 }
 
+html[data-theme="ds"] .picto-tools button[aria-pressed="true"],
 html[data-theme="ds"] .paint button[aria-pressed="true"] {
   background-image: url("/ds/images/button_active.png");
   box-shadow: inset 0 0 0 2px var(--ds-focus);

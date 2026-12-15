@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSiteAuth } from "../components/site-auth";
+import { DoodlePad, DoodleView } from "./doodle";
 
 const NAME_MAX = 24;
 const MESSAGE_MAX = 140;
@@ -10,6 +11,7 @@ interface Entry {
   id: string;
   name: string;
   message: string;
+  drawing?: string;
   ts: string;
 }
 
@@ -50,6 +52,9 @@ export function Guestbook() {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  const [drawing, setDrawing] = useState("");
+  // a new number gives the pad a new key, which empties it
+  const [pad, setPad] = useState(0);
   const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -76,14 +81,14 @@ export function Guestbook() {
 
   const sign = async () => {
     const trimmed = message.trim();
-    if (!trimmed || submitting) return;
+    if ((!trimmed && !drawing) || submitting) return;
     setSubmitting(true);
     setError(null);
     try {
       const res = await fetch("/api/guestbook", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), message: trimmed, website }),
+        body: JSON.stringify({ name: name.trim(), message: trimmed, drawing, website }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -93,6 +98,8 @@ export function Guestbook() {
       if (json.entry) {
         setEntries((current) => [json.entry, ...(current ?? [])]);
         setMessage("");
+        setDrawing("");
+        setPad((n) => n + 1);
       }
     } catch {
       setError("something broke — try again");
@@ -140,7 +147,13 @@ export function Guestbook() {
             />
           </div>
           <div className="field-row-stacked">
-            <label htmlFor="gb-message">your message:</label>
+            {/* a label for a canvas names nothing a screen reader can use: the
+                pad carries its own aria-label, and this is only the caption */}
+            <span>draw something:</span>
+            <DoodlePad key={pad} onChange={setDrawing} />
+          </div>
+          <div className="field-row-stacked">
+            <label htmlFor="gb-message">and/or write something:</label>
             <textarea
               id="gb-message"
               rows={3}
@@ -161,7 +174,7 @@ export function Guestbook() {
             style={{ display: "none" }}
           />
           <div className="field-row" style={{ marginTop: 10 }}>
-            <button type="submit" disabled={submitting || !message.trim()}>
+            <button type="submit" disabled={submitting || (!message.trim() && !drawing)}>
               {submitting ? "signing…" : "sign guestbook"}
             </button>
             <button
@@ -169,6 +182,8 @@ export function Guestbook() {
               onClick={() => {
                 setName("");
                 setMessage("");
+                setDrawing("");
+                setPad((n) => n + 1);
               }}
             >
               clear
@@ -178,7 +193,7 @@ export function Guestbook() {
             </span>
           </div>
           <p aria-live="polite" style={{ margin: "8px 0 0" }}>
-            {error ? <span style={{ color: "#b00000" }}>{error}</span> : "be nice. 140 characters."}
+            {error ? <span style={{ color: "#b00000" }}>{error}</span> : "be nice. a drawing, 140 characters, or both."}
           </p>
         </fieldset>
       </form>
@@ -208,7 +223,8 @@ export function Guestbook() {
               <li key={entry.id} className="picto-msg">
                 {/* the name tab wears the signer's colour from the name palette */}
                 <header style={{ "--tab": nameColor(entry.name) } as React.CSSProperties}>{entry.name}</header>
-                <span>{entry.message}</span>
+                {entry.drawing && <DoodleView data={entry.drawing} by={entry.name} />}
+                {entry.message && <span>{entry.message}</span>}
                 <small className="picto-meta">
                   #{entries.length - i} ·{" "}
                   {/* the date a person would read; the unix time it used to show

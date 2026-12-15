@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readJson, writeJson } from "../../lib/blob-json";
+import { isDoodle } from "../../lib/doodle";
 import { ipHash, passwordOk } from "../_lib/auth";
 
 export const runtime = "nodejs";
@@ -15,6 +16,8 @@ interface StoredEntry {
   id: string;
   name: string;
   message: string;
+  /** an optional drawing: exactly what lib/doodle.ts's isDoodle accepts */
+  drawing?: string;
   ts: string;
   iphash: string;
 }
@@ -22,7 +25,14 @@ interface StoredEntry {
 type PublicEntry = Omit<StoredEntry, "iphash">;
 
 function toPublic(entry: StoredEntry): PublicEntry {
-  return { id: entry.id, name: entry.name, message: entry.message, ts: entry.ts };
+  return {
+    id: entry.id,
+    name: entry.name,
+    message: entry.message,
+    ts: entry.ts,
+    // checked again on the way out: a stored value that is not a drawing never leaves
+    ...(isDoodle(entry.drawing) ? { drawing: entry.drawing } : {}),
+  };
 }
 
 function clean(value: string, max: number): string {
@@ -87,8 +97,15 @@ export async function POST(req: Request) {
   const message = typeof o.message === "string" ? clean(o.message, MESSAGE_MAX) : "";
   const name = typeof o.name === "string" ? clean(o.name, NAME_MAX) || "anon" : "anon";
 
-  if (!message) {
-    return NextResponse.json({ error: "message required" }, { status: 400 });
+  // a drawing is all or nothing: anything that is not exactly one is refused,
+  // not quietly dropped, so a broken client hears about it
+  if (o.drawing !== undefined && o.drawing !== "" && !isDoodle(o.drawing)) {
+    return NextResponse.json({ error: "that drawing is not one" }, { status: 400 });
+  }
+  const drawing = isDoodle(o.drawing) ? o.drawing : undefined;
+
+  if (!message && !drawing) {
+    return NextResponse.json({ error: "write or draw something first" }, { status: 400 });
   }
 
   const hash = ipHash(req, "guestbook");
@@ -103,6 +120,7 @@ export async function POST(req: Request) {
     id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`,
     name,
     message,
+    ...(drawing ? { drawing } : {}),
     ts: new Date().toISOString(),
     iphash: hash,
   };

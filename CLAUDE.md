@@ -120,7 +120,13 @@ read this before changing anything visual or touching content.
 - the guestbook is a chat room (`.picto-room` in `ds.css`; russell: "the
   guestbook will be like picochat"): each entry is a message box with the
   signer's name on a tab in their colour from the name palette, newest
-  first. the home page has a
+  first. a message can be a drawing, text, or both (15 dec 2026; russell:
+  "let it have picto chat capabilities like draw"): 240x80 one-bit pixels,
+  stored as base64 of the raw bits. `isDoodle` in `app/lib/doodle.ts` is the
+  only gate and both the endpoint and the page go through it; nothing but ink
+  can be in one. `node --experimental-strip-types scripts/check-doodle.mjs`
+  checks it. drawings go live at once, like text; `[remove]` deletes either.
+  the home page has a
   `now.txt` notepad window: the `now` field of the home blob, edited on the
   site while logged in, hidden from visitors while it is empty. never write
   its text for him.
