@@ -91,6 +91,7 @@ html[data-theme="ds"] [class*="tracking-["] {
   }
 }
 
+@supports (width: calc-size(auto, size)) {
 @media (resolution: 1dppx), (resolution: 1.5dppx) {
   /* blocks of running text, then anything that holds only text */
   html[data-theme="ds"] :is(p, li, h1, h2, h3, h4, dt, dd, label, summary, small, .title-bar-text, .truncate, .min-w-0),
@@ -114,6 +115,7 @@ html[data-theme="ds"] [class*="tracking-["] {
   html[data-theme="ds"] .w98-doc main h2:not(.list-head *):not(.essay-h2) {
     filter: url("#px-bar");
   }
+}
 }
 
 /* kaomoji and shaded bars come from smooth fonts and need their greys. on a
