@@ -197,7 +197,7 @@ read this before changing anything visual or touching content.
   `public/gifs/found/`, taken from the internet archive's geocities
   collection (gifcities.org) or supplied by russell. any gif dropped in that
   folder joins the side column's gifs window automatically (the list is
-  built in `next.config.ts`). the folder is empty for now: the home page's
+  built in `next.config.ts`). seven are in it since 15 dec 2026: four he picked off a shortlist (a joystick, sparkles, a note, a computer) and three mario 64 ones he asked for; sources in the folder's README. the home page's
   `welcome.gif` banner went on 15 dec 2026 (russell: "now the welcome gif
   looks out of place", "remove welcome gif"), and four found ones were rotated out on 14 dec 2026 for the two drawn
   ones (russell: "rotated out for some more nds style ones"). russell rejected the first five picks (two
