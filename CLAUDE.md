@@ -238,6 +238,15 @@ read this before changing anything visual or touching content.
   is not ours and the design is the console maker's; he chose it. do not
   redraw or "improve" it. the same image serves over links: the console's
   pointer did not change either. png, not svg: safari ignores svg cursors.
+- two canvas minigames (15 dec 2026; russell, offered four: "both i like both
+  of them"; "it doesnt have to be a daily game"). `hurry`: five-second tasks,
+  one a factory in `app/games/hurry/tasks.ts`; to add one, write it and put it
+  in `TASKS`. `catwalk`: the rules and the levels are in `app/lib/catwalk.ts`
+  and `node --experimental-strip-types scripts/check-catwalk.mjs` plays every
+  level, so a new one needs a solution there. both draw a 256x192 screen at 2x
+  with `app/games/screen.ts`; words go in the page, never on the canvas. they
+  hang off `/games`, not the nav, which is long enough. both move only once
+  the visitor starts them.
 - `/music` is four of russell's spotify playlists (15 dec 2026; he sent the
   links). the list is `PLAYLISTS` in `app/music/playlists.tsx`; names and
   notes are his, from spotify. spotify's embed loads only when somebody picks
@@ -328,7 +337,7 @@ public: `/` `/writing` `/writing/vibe-coding-wont-save-you`
 `/writing/the-ladder-builds-the-belief`
 `/writing/the-wrong-side-of-the-black-box`
 `/digest` `/library` `/music` `/guestbook` `/vim`
-`/bonsai` `/projects` `/games` `/paint` `/minesweeper`. unlisted + noindex: `/plan` `/presets`, `/stats`
+`/bonsai` `/projects` `/games` `/games/hurry` `/games/catwalk` `/paint` `/minesweeper`. unlisted + noindex: `/plan` `/presets`, `/stats`
 (`:stats`), `/404` (the tamagotchi cat), and gated drafts under `/writing/*`.
 nav lives in
 `app/components/sidebar.tsx` (j/k + enter navigation). the command line is

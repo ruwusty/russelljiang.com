@@ -7,6 +7,8 @@ export const metadata: Metadata = {
 };
 
 const toc = [
+  { label: "hurry", href: "#hurry" },
+  { label: "walk the cat home", href: "#catwalk" },
   { label: "scoop", href: "#scoop" },
 ];
 
@@ -21,8 +23,24 @@ interface Game {
 
 const games: Game[] = [
   {
-    id: "scoop",
+    id: "hurry",
     index: "01",
+    name: "hurry",
+    claim: "one word tells you what to do and you have five seconds to do it. then another one. they get quicker. three misses and you're out.",
+    play: "a minute, give or take",
+    links: [{ label: "play hurry", href: "/games/hurry" }],
+  },
+  {
+    id: "catwalk",
+    index: "02",
+    name: "walk the cat home",
+    claim: "the cat walks by itself and does not look where it's going. you draw the ground in front of it, with only so much ink. ten levels, one bowl each.",
+    play: "ten levels",
+    links: [{ label: "play walk the cat home", href: "/games/catwalk" }],
+  },
+  {
+    id: "scoop",
+    index: "03",
     name: "scoop",
     claim:
       "a daily beach game: fifteen spots along the water, a crowd you can count, and two rival ice cream carts. mr flake never moves. shadow sam sets up next to whoever's selling the most, which could be you. everyone buys from the nearest cart, so it's hotelling's model of competition on one line. the busiest spot is the right answer about a third of the time.",
@@ -81,14 +99,15 @@ export default function GamesPage() {
                   key={link.href}
                   href={link.href}
                   className="site-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                 >
                   {link.label}
-                  <span className="px-snap whitespace-pre text-[13px]" style={{ color: "var(--faint)" }}>
-                    {" "}
-                    ↗
-                  </span>
+                  {link.href.startsWith("http") && (
+                    <span className="px-snap whitespace-pre text-[13px]" style={{ color: "var(--faint)" }}>
+                      {" "}
+                      ↗
+                    </span>
+                  )}
                 </a>
               ))}
             </dd>

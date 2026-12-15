@@ -688,6 +688,78 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
   text-shadow: none;
 }
 
+/* ── the canvas games: one screen of the handheld, two css pixels each ── */
+
+html[data-theme="ds"] .game {
+  width: 516px;
+  max-width: 100%;
+}
+html[data-theme="ds"] .game-top {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 8px;
+}
+html[data-theme="ds"] .game-frame {
+  position: relative;
+  scroll-margin: 32px 0 64px; /* the taskbar, and the time bar under the screen */
+  border: 2px solid #000;
+}
+html[data-theme="ds"] .game-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #fff;
+  touch-action: none; /* a finger plays; it does not scroll the page */
+  user-select: none;
+}
+html[data-theme="ds"] .w98-page .game-word {
+  position: absolute;
+  inset: 50% 0 auto;
+  margin: -20px 0 0;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+html[data-theme="ds"] .w98-page .game-word span {
+  font: 400 var(--ds-big)/40px var(--font-ui);
+}
+html[data-theme="ds"] .game-menu {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px;
+  background: #fff;
+  border-top: 2px solid #000;
+}
+html[data-theme="ds"] .game-menu p {
+  margin: 0;
+}
+html[data-theme="ds"] .game-bar {
+  height: 8px;
+  margin-top: 4px;
+  border: 2px solid #000;
+  background: #fff;
+}
+html[data-theme="ds"] .game-bar > div {
+  height: 100%;
+  background: var(--ds-focus);
+}
+html[data-theme="ds"] .game-tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+html[data-theme="ds"] .game-tools select {
+  margin-left: 8px;
+}
+
 /* the music page: one button a playlist, and the player under them */
 html[data-theme="ds"] .playlists {
   display: flex;

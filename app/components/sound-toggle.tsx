@@ -52,6 +52,11 @@ function blip(notes: number[], each = 0.05, type: OscillatorType = "square", vol
   }
 }
 
+/** for the games: the same blips, silent when the taskbar's speaker is off */
+export function play(notes: number[], each?: number, type?: OscillatorType, volume?: number) {
+  if (soundOn()) blip(notes, each, type, volume);
+}
+
 const SOUNDS = {
   hover: () => blip([1568], 0.02, "square", 0.018),
   select: () => blip([988, 1319]),
