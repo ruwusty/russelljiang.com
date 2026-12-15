@@ -46,7 +46,7 @@ export default function WritingIndex() {
           };
           const inner = (
             <>
-              <div className="list-head grid grid-cols-[11ch_minmax(0,1fr)] gap-x-4 px-[1ch]">
+              <div className="list-head grid grid-cols-[round(11ch,1px)_minmax(0,1fr)] gap-x-4 px-[round(1ch,1px)]">
                 <span style={{ color: "var(--soft)" }}>{post.date}</span>
                 <span className="relative flex items-baseline justify-between gap-4 min-w-0">
                   {/* the highlight star hangs in the gutter, outside the

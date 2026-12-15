@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CatCameo } from "./cat-cameo";
 import { CommandProvider, MenuBar, Prompt, StatusBar } from "./command-bar";
 import { Kaomoji } from "./kaomoji";
-import { CursorTrail, DragWindows, RandomGif } from "./old-web";
+import { CursorTrail, DragWindows, RandomGif, SnapLabels } from "./old-web";
 import { DsWidgets } from "./ds-widgets";
 import { RmTheater } from "./rm-theater";
 import { Sidebar } from "./sidebar";
@@ -161,6 +161,7 @@ export function DocsShell({ crumb, toc, children }: DocsShellProps) {
         <StatusBar crumb={crumb} commit={COMMIT} />
         <CursorTrail />
         <DragWindows />
+        <SnapLabels />
       </div>
     </CommandProvider>
   );

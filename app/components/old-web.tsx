@@ -30,11 +30,13 @@ export function HitCounter() {
   );
 }
 
+const HANDS = 10;
+const LAG = 8; // ms between one hand and the next
 
 /** the glow behind the pointer: blurred blue copies of the hand's own outline
- *  (.cursor-glow in win98.css), each easing after the one ahead of it. at
+ *  (.cursor-glow in win98.css), each a few ms behind the one ahead. at
  *  rest they pile up into one soft shadow down and to the right of the hand;
- *  in motion they string out behind it. mouse only, never under reduced
+ *  in motion they smear out along the way it came. mouse only, never under reduced
  *  motion. russell, 15 dec 2026: "i wanted it to be like a silouette like in
  *  wii sports". it was round blobs at the fingertip for a day. */
 export function CursorTrail() {
@@ -46,39 +48,39 @@ export function CursorTrail() {
     box.className = "cursor-glow";
     box.hidden = true;
     box.setAttribute("aria-hidden", "true");
-    const hands = Array.from({ length: 5 }, () => ({ el: box.appendChild(document.createElement("span")), x: 0, y: 0 }));
+    const hands = Array.from({ length: HANDS }, () => box.appendChild(document.createElement("span")));
     document.body.appendChild(box);
 
-    let to = { x: 0, y: 0 };
+    // where the pointer has been, oldest first. hand i stands where the pointer
+    // was i * LAG ms ago, so the glow retraces the hand's own path. (it was a
+    // chain of easings, each hand chasing the last: they strung out and floated
+    // in late. russell: "why does it move like that")
+    let path: { x: number; y: number; t: number }[] = [];
     let frame = 0;
-    let before = 0;
 
     const tick = (now: number) => {
-      // by the clock, not by the frame, so it trails the same at 60 and 144hz
-      const pull = 1 - Math.exp(-Math.min(now - before, 50) / 28);
-      before = now;
-      let ahead = to;
-      let moving = false;
-      for (const h of hands) {
-        h.x += (ahead.x - h.x) * pull;
-        h.y += (ahead.y - h.y) * pull;
-        h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
-        moving ||= Math.abs(to.x - h.x) + Math.abs(to.y - h.y) > 0.2;
-        ahead = h;
-      }
-      frame = moving ? requestAnimationFrame(tick) : 0;
+      let k = path.length - 1;
+      hands.forEach((hand, i) => {
+        const t = now - i * LAG;
+        while (k > 0 && path[k].t > t) k--;
+        const from = path[k];
+        const to = path[k + 1] ?? from;
+        const part = to === from ? 0 : Math.min(1, Math.max(0, (t - from.t) / (to.t - from.t)));
+        hand.style.transform = `translate(${from.x + (to.x - from.x) * part}px, ${from.y + (to.y - from.y) * part}px)`;
+      });
+      path = path.slice(k);
+      frame = path.length > 1 ? requestAnimationFrame(tick) : 0;
     };
 
     const onMove = (e: MouseEvent) => {
-      to = { x: e.clientX, y: e.clientY };
-      if (box.hidden) {
-        for (const h of hands) Object.assign(h, to);
-        box.hidden = false;
-      }
-      if (!frame) {
-        before = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
+      const t = performance.now();
+      // after a rest the hand was here until just now, not gliding since
+      const last = path[path.length - 1];
+      if (box.hidden) path = [];
+      else if (last && t - last.t > 32) path.push({ ...last, t: t - 8 });
+      path.push({ x: e.clientX, y: e.clientY, t });
+      box.hidden = false;
+      if (!frame) frame = requestAnimationFrame(tick);
     };
     // no hand, no glow: text fields and the drawing pads have other cursors
     const onOver = (e: MouseEvent) => {
@@ -96,6 +98,45 @@ export function CursorTrail() {
       window.removeEventListener("mouseover", onOver);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       box.remove();
+    };
+  }, []);
+
+  return null;
+}
+
+/** firefox has no calc-size(), which is how ds.css keeps centred labels on whole
+ *  pixels, so there it is done by hand: measure, and nudge by the fraction.
+ *  (russell uses zen, which is firefox.) */
+export function SnapLabels() {
+  useEffect(() => {
+    if (CSS.supports("width", "calc-size(auto, size)")) return;
+    let frame = 0;
+    const snap = () => {
+      frame = 0;
+      const d = devicePixelRatio;
+      // stray glyphs first: their width moves whatever follows them
+      const glyphs = [...document.querySelectorAll<HTMLElement>(".px-snap")];
+      for (const el of glyphs) el.style.minWidth = "";
+      const widths = glyphs.map((el) => el.getBoundingClientRect().width);
+      glyphs.forEach((el, i) => (el.style.minWidth = `${Math.ceil(widths[i] * d - 0.05) / d}px`));
+      const labels = [...document.querySelectorAll<HTMLElement>(".nav-row .tui-label, .px-even")];
+      for (const el of labels) el.style.left = "";
+      const xs = labels.map((el) => el.getBoundingClientRect().x * d);
+      labels.forEach((el, i) => {
+        el.style.position = "relative";
+        el.style.left = `${(Math.round(xs[i]) - xs[i]) / d}px`;
+      });
+    };
+    const later = () => (frame ||= requestAnimationFrame(snap));
+    // childList only: the typewriter's letters are not new elements
+    const watch = new MutationObserver(later);
+    watch.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("resize", later);
+    void document.fonts.ready.then(later);
+    return () => {
+      cancelAnimationFrame(frame);
+      watch.disconnect();
+      window.removeEventListener("resize", later);
     };
   }, []);
 

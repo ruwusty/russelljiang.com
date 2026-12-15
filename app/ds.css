@@ -35,7 +35,9 @@
       rounds its own width up to a whole pixel.
    2. centring a label whose width is odd. the nav labels are rounded up to
       an even width; the calendar's day names are set from the left.
-   calc-size() is chrome and edge only (129+); elsewhere nothing changes.
+   calc-size() is chrome and edge only (129+). firefox gets the same nudge
+   from SnapLabels in old-web.tsx, and needs nothing from rule 4: on the grid
+   its letters are sharp already. russell's own browser is zen, a firefox.
    to check a page: every text node's Range rect must start on a whole x. */
 @font-face {
   font-family: "ds-system";
@@ -91,6 +93,8 @@ html[data-theme="ds"] [class*="tracking-["] {
   }
 }
 
+/* the @supports is what keeps it out of firefox, where a label off the grid
+   lost half its letters to it (15 dec 2026, for an hour) */
 @supports (width: calc-size(auto, size)) {
 @media (resolution: 1dppx), (resolution: 1.5dppx) {
   /* blocks of running text, then anything that holds only text */

@@ -40,6 +40,10 @@ read this before changing anything visual or touching content.
   misses looks soft beside the rest: give it an element without a background
   and add that to the rule. block characters and kaomoji opt out with
   `.px-keep`; centred labels take `.px-even`. no italics: `em` is letter-spaced.
+- russell's browser is ZEN, which is firefox. look at every visual change in
+  firefox as well as chrome: on 15 dec 2026 a text fix checked only in chrome
+  ate half of his nav labels. headless firefox takes `--remote-debugging-port`
+  and speaks webdriver bidi.
 - the side column carries a clock and this month's calendar
   (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
   its top screen. our own markup, not ds.css's 140kb web components. the
@@ -201,7 +205,7 @@ read this before changing anything visual or touching content.
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the glow behind the cursor (blurred blue copies of the hand's own outline that lag behind it and settle into a shadow, `.cursor-glow`; russell: "like a silouette like in wii sports". mouse only), off under reduced motion. the home page's marquee
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the glow behind the cursor (blurred blue copies of the hand's own outline that retrace its path a few ms apart and settle into a shadow, `.cursor-glow`; russell: "like a silouette like in wii sports". mouse only), off under reduced motion. the home page's marquee
   was removed on 10 dec 2026 at russell's request. every page has a 16x16
   pixel icon in `public/icons/`, drawn by the same script and named after
   its nav label. they follow famfamfam's silk set (2005, cc by 2.5: style

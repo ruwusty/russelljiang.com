@@ -724,7 +724,7 @@ input[type="checkbox"],
   height: 32px;
   margin: 1px 0 0 -5px;
   filter: blur(1.5px);
-  opacity: 0.28;
+  opacity: 0.15; /* ten of them, so about 80% where they all meet */
 }
 
 .cursor-glow span::before {
