@@ -23,7 +23,7 @@ interface DocsShellProps {
 // locally it is simply absent.
 const COMMIT = (process.env.VERCEL_GIT_COMMIT_SHA ?? "").slice(0, 7) || "dev";
 
-const PAGE_ICONS = ["overview", "writing", "digest", "library", "projects", "guestbook", "vim", "bonsai", "games", "paint", "minesweeper"];
+const PAGE_ICONS = ["overview", "writing", "digest", "library", "music", "projects", "guestbook", "vim", "bonsai", "games", "paint", "minesweeper"];
 
 // a windows 98 window (98.css). the three title-bar buttons are set dressing:
 // hidden from assistive tech and out of the tab order, so nobody is

@@ -18,6 +18,7 @@ const items: NavItem[] = [
   { label: "writing", href: "/writing" },
   { label: "digest", href: "/digest" },
   { label: "library", href: "/library" },
+  { label: "music", href: "/music" },
   { label: "projects", href: "/projects" },
   { label: "guestbook", href: "/guestbook", group: true },
   { label: "vim", href: "/vim" },

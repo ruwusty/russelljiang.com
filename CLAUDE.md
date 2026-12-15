@@ -234,6 +234,12 @@ read this before changing anything visual or touching content.
   is not ours and the design is the console maker's; he chose it. do not
   redraw or "improve" it. the same image serves over links: the console's
   pointer did not change either. png, not svg: safari ignores svg cursors.
+- `/music` is four of russell's spotify playlists (15 dec 2026; he sent the
+  links). the list is `PLAYLISTS` in `app/music/playlists.tsx`; names and
+  notes are his, from spotify. spotify's embed loads only when somebody picks
+  one, so the site itself still sets no cookies. he does not want a "what i
+  listen to" line on the home page: "i listen to a lot of diff genres", "and
+  it always changes".
 - the badges on the home page are drawn as the site's tinted buttons, and
   say things a handheld would ("made with a stylus", "best viewed at
   256x192"). they were bevelled windows 98 badges until 14 dec 2026.
@@ -317,7 +323,7 @@ public: `/` `/writing` `/writing/vibe-coding-wont-save-you`
 `/writing/the-tutor-that-refuses-to-answer`
 `/writing/the-ladder-builds-the-belief`
 `/writing/the-wrong-side-of-the-black-box`
-`/digest` `/library` `/guestbook` `/vim`
+`/digest` `/library` `/music` `/guestbook` `/vim`
 `/bonsai` `/projects` `/games` `/paint` `/minesweeper`. unlisted + noindex: `/plan` `/presets`, `/stats`
 (`:stats`), `/404` (the tamagotchi cat), and gated drafts under `/writing/*`.
 nav lives in

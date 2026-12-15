@@ -19,7 +19,6 @@ export const DEFAULT_HOME: HomeContent = {
     { label: "degree", value: "B. Data Science & Decisions @ UNSW · year 1 of 3" },
     { label: "editor", value: "VS Code, with recurring nvim ambitions" },
     { label: "instruments", value: "clarinet · tenor sax · telecaster" },
-    { label: "on repeat", value: "jpop/jrock · hyperflip" },
   ],
   interests: [
     "causal inference, and models that can explain themselves",

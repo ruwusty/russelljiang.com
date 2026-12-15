@@ -45,6 +45,7 @@ const ROUTES: Record<string, string> = {
   writing: "/writing",
   digest: "/digest",
   library: "/library",
+  music: "/music",
   guestbook: "/guestbook",
   plan: "/plan",
   presets: "/presets",

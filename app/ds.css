@@ -452,7 +452,7 @@ html[data-theme="ds"] .picto-pad .picto-doodle {
   background-color: #fff;
   /* a finger on the pad draws; it does not scroll the page */
   touch-action: none;
-  cursor: crosshair;
+  cursor: var(--cur-arrow);
 }
 
 html[data-theme="ds"] .picto-tools {
@@ -682,6 +682,29 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
   text-shadow: none;
 }
 
+/* the music page: one button a playlist, and the player under them */
+html[data-theme="ds"] .playlists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+html[data-theme="ds"] .playlists button {
+  width: 128px; /* fixed and even, so the centred names land on whole pixels */
+}
+html[data-theme="ds"] .w98-page :is(.playlists, .title-bar) .px-keep {
+  background: none; /* an emoji, not letters: no white box behind it */
+}
+html[data-theme="ds"] .playlist-frame {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 352px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 12px; /* the player's own corners: less and white shows */
+}
+
+html[data-theme="ds"] .playlists button[aria-pressed="true"],
 html[data-theme="ds"] .picto-tools button[aria-pressed="true"],
 html[data-theme="ds"] .paint button[aria-pressed="true"] {
   background-image: url("/ds/images/button_active.png");
