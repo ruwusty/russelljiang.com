@@ -21,6 +21,42 @@
   font-display: swap;
 }
 
+/* ── keeping the pixel font on the pixel grid ──────────────────────────────
+   chrome on windows places text at fractions of a pixel, and a pixel font
+   drawn half a pixel off is a smear (russell, 15 dec 2026: "some stuff is
+   blurry again", of the nav labels and of the home page's lines with a
+   middle dot in them). two things put text there:
+   1. a glyph the font lacks. a fallback font draws it at a fractional width
+      and everything after it on the line is off. the middle dot, bullet and
+      en dash are therefore taken from courier new, whose every glyph is 0.6em
+      wide: 6px at 10px. (the em dash falls to segoe ui at a whole 10px.)
+      other stray glyphs (arrows, kaomoji) sit in a .px-snap box, which
+      rounds its own width up to a whole pixel.
+   2. centring a label whose width is odd. the nav labels are rounded up to
+      an even width; the calendar's day names are set from the left.
+   calc-size() is chrome and edge only (129+); elsewhere nothing changes.
+   to check a page: every text node's Range rect must start on a whole x. */
+@font-face {
+  font-family: "ds-system";
+  src: local("Courier New");
+  unicode-range: U+00B7, U+2022, U+2013;
+}
+
+.px-snap {
+  display: inline-block;
+  width: calc-size(auto, round(up, size, 1px));
+}
+
+html[data-theme="ds"] .nav-row .tui-label {
+  width: calc-size(auto, round(up, size, 2px));
+}
+
+/* 3. letter-spacing that is not a whole pixel. the pages' tracking utilities
+      are in ems (0.08em is 0.8px); a tenth of an em is one font pixel */
+html[data-theme="ds"] [class*="tracking-["] {
+  letter-spacing: 0.1em;
+}
+
 /* the windows jokes that do not translate: the welcome line (only a word in
    wingdings), the start button, the address label, the file/edit menu */
 html[data-theme="ds"] .w98-welcome,
@@ -848,6 +884,9 @@ html[data-theme="ds"] .hit-digits {
 }
 
 .ds-cal th {
+  /* not centred: a day name 11px wide would land on a half pixel */
+  text-align: left;
+  text-indent: 5px;
   background: #595959;
   border-color: #fff;
   color: #fff;
@@ -962,6 +1001,14 @@ html[data-booted] .ds-boot {
   padding: 16px;
 }
 
+/* nothing on the top screen moves until the first tap (data-on, from
+   boot-screen.tsx): its sound has to come with it, and a browser plays none
+   before a tap. held in their delay, the letters, the strip and the stars
+   show their first frame, which is nothing */
+.ds-boot:not([data-on]) .ds-boot-top * {
+  animation-play-state: paused;
+}
+
 /* the hinge */
 .ds-boot-top {
   position: relative;
@@ -1001,7 +1048,7 @@ html[data-booted] .ds-boot {
 .ds-boot-strip {
   width: min(320px, 80%);
   height: 8px;
-  animation: ds-boot-strip 0.4s steps(8) 1.5s both;
+  animation: ds-boot-strip 0.4s steps(8) 1.6s both;
 }
 
 @keyframes ds-boot-strip {
@@ -1036,7 +1083,9 @@ html[data-booted] .ds-boot {
   animation:
     ds-boot-letter 0.6s steps(4) both,
     ds-boot-wave 3.6s steps(1) infinite;
-  animation-delay: calc(var(--i) * 70ms + 400ms), calc(var(--i) * 80ms + 2.6s);
+  /* startupChime in sound-toggle.tsx ticks as each letter lands, half way
+     through its drop: change these delays and its times together */
+  animation-delay: calc(var(--i) * 70ms + 400ms), calc(var(--i) * 80ms + 2.1s);
 }
 
 @keyframes ds-boot-letter {

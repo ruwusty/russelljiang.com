@@ -173,7 +173,7 @@ export function Currently() {
         style={{ color: "var(--soft)" }}
         aria-label={`currently: ${queue[index]}`}
       >
-        <span style={{ color: "var(--rose)" }} aria-hidden="true">
+        <span className="px-snap" style={{ color: "var(--rose)" }} aria-hidden="true">
           ❯
         </span>
         <span className="shrink-0">currently</span>

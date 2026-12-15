@@ -708,24 +708,24 @@ input[type="checkbox"],
   text-align: center;
 }
 
-/* a plus of nine 2px squares, the start screen's star at half the size */
-.trail-star {
+/* the cursor's trail: soft blobs of its own blue left at the fingertip, each
+   fading and shrinking, so a moving pointer drags a glow behind it. a
+   gradient, not filter: blur(), which costs far more per blob */
+.trail-glow {
   position: fixed;
   z-index: 200;
-  width: 2px;
-  height: 2px;
-  background: currentColor;
-  box-shadow: 2px 0, -2px 0, 0 2px, 0 -2px, 4px 0, -4px 0, 0 4px, 0 -4px;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.9) 0, rgb(48 186 243 / 0.75) 25%, rgb(48 186 243 / 0.25) 50%, transparent 70%);
   pointer-events: none;
-  animation: trail-fall 0.7s steps(7) forwards;
+  animation: trail-fade 0.5s ease-out forwards;
 }
 
-@keyframes trail-fall {
-  60% {
-    opacity: 1;
-  }
+@keyframes trail-fade {
   to {
-    transform: translateY(20px);
+    transform: scale(0.3);
     opacity: 0;
   }
 }

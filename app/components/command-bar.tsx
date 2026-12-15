@@ -921,7 +921,7 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
         </span>
       </span>
       <span className="shrink-0 flex items-center">
-        <Kaomoji slot="statusbar" className="text-[11px] mr-3" />
+        <Kaomoji slot="statusbar" className="px-snap text-[11px] mr-3" />
         <SoundToggle />
         {clock && (
           <span
@@ -935,7 +935,8 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
           className="seg-r hidden sm:inline-flex"
           title="deployed commit"
         >
-          ⎇ {commit}
+          <span className="px-snap mr-[6px]">⎇</span>
+          {commit}
         </span>
         <span
           className="seg-r inline-flex"

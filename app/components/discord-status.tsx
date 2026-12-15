@@ -117,7 +117,7 @@ export function DiscordStatus() {
 
   return (
     <span className="flex items-baseline gap-2 lg:flex-wrap" style={{ color: "var(--soft)" }}>
-      <span style={{ color: "var(--rose)" }}>❯</span>
+      <span className="px-snap" style={{ color: "var(--rose)" }}>❯</span>
       <span className="shrink-0">discord</span>
       <span
         className="truncate lg:w-full lg:whitespace-normal lg:line-clamp-3"

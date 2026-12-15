@@ -58,30 +58,40 @@ const SOUNDS = {
   chime: () => blip([659, 880, 1319, 1760], 0.11, "triangle", 0.06),
 };
 
-// the start screen's chime (boot-screen.tsx): four soft bells going up, each
-// ringing on under the next. ours, in the spirit of a handheld waking up and
-// not a copy of any console's. it rings once: the screen asks for it when it
-// appears and again on the tap, and whichever the browser allows first wins.
+// the start screen's sound (boot-screen.tsx), ours and not a copy of any
+// console's: a tick as each letter of the name lands, climbing a five-note
+// scale, then four soft bells going up, each ringing on under the next, as
+// the strip grows. all of it goes on the audio clock at once, on the tap that
+// starts the animation, so it keeps time with ds.css: ds-boot-letter lands
+// letter i at 0.7s + i * 70ms, ds-boot-strip starts at 1.6s. change those
+// together. without a name (reduced motion: nothing drops) it is the bells
+// alone. it rings once.
+const SCALE = [0, 2, 4, 7, 9];
 let rung = false;
-export function startupChime() {
+export function startupChime(name = "") {
   if (rung || !soundOn()) return;
   try {
     const ctx = audio();
     if (!ctx) return;
     rung = true;
-    [523.25, 783.99, 1046.5, 1567.98].forEach((hz, i) => {
-      const t = ctx.currentTime + i * 0.13;
+    const now = ctx.currentTime;
+    const note = (hz: number, t: number, peak: number, ring: number) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.value = hz;
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      gain.gain.exponentialRampToValueAtTime(peak, t + Math.min(0.02, ring / 4));
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + ring);
       osc.connect(gain).connect(ctx.destination);
       osc.start(t);
-      osc.stop(t + 1.15);
+      osc.stop(t + ring + 0.05);
+    };
+    [...name].forEach((ch, i) => {
+      if (ch !== " ") note(392 * 2 ** (Math.floor(i / 5) + SCALE[i % 5] / 12), now + 0.7 + i * 0.07, 0.05, 0.09);
     });
+    const bells = now + (name ? 1.6 : 0);
+    [523.25, 783.99, 1046.5, 1567.98].forEach((hz, i) => note(hz, bells + i * 0.13, 0.09, 1.1));
   } catch {
     // no audio here: silence is fine
   }

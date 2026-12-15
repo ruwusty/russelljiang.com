@@ -4,16 +4,20 @@ import { useEffect, useRef, useState } from "react";
 import { startupChime } from "./sound-toggle";
 import { DS_COLOURS, DS_INKS } from "../lib/ds-colours";
 
-// the handheld's start screen, once per tab: the name arrives on the top
-// screen, a notice sits on the bottom one, and a tap goes on to the site.
+// the handheld's start screen, once per tab: a notice sits on the bottom
+// screen, a tap switches the top one on, the name arrives there with its
+// sound, and then the site follows by itself (a second tap skips ahead).
 // russell asked for it ("the ds startup sound + animation", 14 dec 2026);
 // an earlier boot intro was removed in october, so this is his call to keep.
 // the same day he asked for it "a bit more flashy": the screens come up out
 // of black, the letters drop in colour and a wave keeps running along them,
 // pixel stars twinkle, and on the tap the two screens part (all in ds.css).
 //
-// it waits for the tap on purpose. browsers play no sound until the visitor
-// has clicked or pressed a key, so the tap is what lets the chime be heard.
+// the animation waits for the tap on purpose. browsers play no sound until
+// the visitor has clicked or pressed a key, and the sound belongs WITH the
+// animation: until 15 dec 2026 the name dropped in silence on load and the
+// chime came after the tap (russell: "shouldnt the startup animation have
+// sound?", "the sound isnt after u click").
 //
 // ours, not the console's: no logo, and the chime is made in sound-toggle.tsx.
 const KEY = "rj:booted";
@@ -33,10 +37,15 @@ const STARS = [
 ];
 // how long the screens take to part: ds-boot-part in ds.css
 const PART_MS = 450;
+// from the tap to the screens parting: the letters, the strip, the bells and
+// one pass of the wave (ds.css)
+const SHOW_MS = 3200;
 
 export function BootScreen() {
   const [gone, setGone] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [on, setOn] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -45,15 +54,12 @@ export function BootScreen() {
       return;
     }
     button.current?.focus();
-    // heard now where the browser already allows sound; otherwise on the tap
-    startupChime();
   }, []);
 
   if (gone) return null;
 
-  const go = () => {
-    if (leaving) return;
-    startupChime();
+  const leave = () => {
+    clearTimeout(timer.current);
     try {
       sessionStorage.setItem(KEY, "1");
     } catch {
@@ -68,11 +74,26 @@ export function BootScreen() {
     setTimeout(done, PART_MS);
   };
 
+  // the first tap switches the screen on, the second skips the rest of it
+  const go = () => {
+    if (leaving) return;
+    if (on) return leave();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      startupChime();
+      return leave();
+    }
+    startupChime(NAME);
+    setOn(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(leave, SHOW_MS);
+  };
+
   return (
     <button
       ref={button}
       type="button"
       className="ds-boot"
+      data-on={on ? "" : undefined}
       data-leaving={leaving ? "" : undefined}
       aria-label="start screen. this site has sound; the speaker in the bottom bar turns it off. press any key or tap to continue"
       onClick={go}

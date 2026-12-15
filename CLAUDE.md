@@ -28,6 +28,13 @@ read this before changing anything visual or touching content.
   by attribute selectors on the tailwind size utilities; tune the
   variables, not the pages. "the ds colours" are the handheld's sixteen, in
   `app/lib/ds-colours.ts`: use that list, do not pick new ones. courier stays for what must line up.
+- the pixel font smears when its text starts on a fraction of a pixel, and
+  chrome on windows will put it there (russell, 15 dec 2026: "some stuff is
+  blurry again"). the two causes and their fixes are written at the top of
+  `ds.css`: a glyph the font lacks (wrap it in `.px-snap`, or add it to the
+  courier `unicode-range`), and centring a label of odd width. after adding
+  centred text or a new symbol, check that the text still starts on a whole
+  pixel. sizes other than 10px and 20px cannot be sharp at all.
 - the side column carries a clock and this month's calendar
   (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
   its top screen. our own markup, not ds.css's 140kb web components. the
@@ -68,10 +75,14 @@ read this before changing anything visual or touching content.
   the visitor has clicked or pressed a key, and the code asks for no audio
   before then.
 - the start screen (`boot-screen.tsx`, mounted in `layout.tsx`): once per
-  tab, two screens one over the other. the name lands on the top one a letter
-  at a time, a notice on the bottom one says the site has sound, and a tap or
-  any key goes on to the site and rings the startup chime. it waits for the
-  tap because that is what lets the chime be heard. an inline script in
+  tab, two screens one over the other. a notice on the bottom one says the
+  site has sound; a tap or any key switches the top one on, and the name
+  lands there a letter at a time WITH its sound (a tick per letter, then the
+  chime: `startupChime` in `sound-toggle.tsx`, timed to the css), and the
+  site follows by itself; a second tap skips ahead. the animation waits for
+  the tap because a browser plays no sound before one. until 15 dec 2026 it
+  ran silently on load and the chime came after the tap (russell: "shouldnt
+  the startup animation have sound?", "the sound isnt after u click"). an inline script in
   `<head>` sets `html[data-booted]` so it never flashes on a second page
   load, and skips it for crawlers and headless browsers. russell asked for it
   ("the ds startup sound + animation"); the october boot intro he found wack
@@ -178,8 +189,7 @@ read this before changing anything visual or touching content.
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (pixel stars in the sixteen ds colours of `app/lib/ds-colours.ts`, falling from under the
-  pointer; mouse only), off under reduced motion. the home page's marquee
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (a soft blue glow dragged behind the pointer's fingertip, `.trail-glow`; russell: "a glow blur trail". mouse only), off under reduced motion. the home page's marquee
   was removed on 10 dec 2026 at russell's request. every page has a 16x16
   pixel icon in `public/icons/`, drawn by the same script and named after
   its nav label; it shows in the nav row and in the main window's title bar.
