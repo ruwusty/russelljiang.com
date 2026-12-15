@@ -63,9 +63,9 @@ function Equation({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="my-8 text-center text-[20px]"
-      style={{ color: "var(--ink)", letterSpacing: "0.06em" }}
+      style={{ color: "var(--ink)", letterSpacing: "0.1em" }}
     >
-      {children}
+      <span className="px-even">{children}</span>
     </div>
   );
 }

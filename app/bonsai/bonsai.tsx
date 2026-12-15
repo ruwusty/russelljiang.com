@@ -335,9 +335,9 @@ function Bar({ label, value }: { label: string; value: number }) {
   return (
     <span className="flex items-baseline gap-2">
       <span style={{ color: "var(--soft)" }}>{label}</span>
-      <span style={{ color: "var(--soft)" }}>
+      <span className="px-keep" style={{ color: "var(--soft)" }}>
         {"█".repeat(filled)}
-        <span style={{ color: "var(--line)" }}>{"░".repeat(5 - filled)}</span>
+        <span className="px-keep" style={{ color: "var(--line)" }}>{"░".repeat(5 - filled)}</span>
       </span>
     </span>
   );

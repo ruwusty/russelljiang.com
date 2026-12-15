@@ -354,15 +354,17 @@ export function ProgramPlanner() {
         style={{ color: syncState === "error" ? "var(--accent)" : "var(--soft)" }}
         aria-live="polite"
       >
-        {!authReady
-          ? "loading…"
-          : syncState === "saving"
-            ? "saving…"
-            : syncState === "error"
-              ? "save failed — retrying on next change"
-              : password
-                ? "synced"
-                : "edits stay local until you log in"}
+        <span className="px-even">
+          {!authReady
+            ? "loading…"
+            : syncState === "saving"
+              ? "saving…"
+              : syncState === "error"
+                ? "save failed — retrying on next change"
+                : password
+                  ? "synced"
+                  : "edits stay local until you log in"}
+        </span>
       </p>
 
       {/* modal */}

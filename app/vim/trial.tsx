@@ -437,7 +437,7 @@ export function VimTrial() {
   return (
     <div id="trial">
       <div className="flex items-baseline gap-2 text-[14px]" style={{ color: "var(--soft)" }}>
-        <span style={{ color: "var(--rose)" }}>❯</span>
+        <span className="px-snap" style={{ color: "var(--rose)" }}>❯</span>
         <span>
           reach <span style={{ color: "var(--ink)" }}>{config.targets}</span> targets — fast, in few keystrokes
         </span>
@@ -536,7 +536,7 @@ export function VimTrial() {
       {/* submit finished run */}
       {done && submitState !== "done" && (
         <div className="mt-4 flex items-baseline gap-2 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
-          <span style={{ color: "var(--rose)" }}>❯</span>
+          <span className="px-snap" style={{ color: "var(--rose)" }}>❯</span>
           <span className="shrink-0">post to global as</span>
           <input
             value={playerName}
@@ -574,7 +574,7 @@ export function VimTrial() {
       {/* leaderboards */}
       <div className="mt-10">
         <div className="trail flex items-baseline gap-3 flex-wrap text-[14px]" style={{ color: "var(--soft)" }}>
-          <span style={{ color: "var(--rose)" }}>❯</span>
+          <span className="px-snap" style={{ color: "var(--rose)" }}>❯</span>
           <span>leaderboard · {difficulty}</span>
           <button
             onClick={() => setBoardView("global")}

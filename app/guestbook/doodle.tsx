@@ -91,13 +91,13 @@ export function DoodlePad({ onChange }: { onChange: (data: string) => void }) {
       />
       <div className="picto-tools">
         <button type="button" aria-pressed={!eraser} onClick={() => setEraser(false)}>
-          pen
+          <span className="px-even">pen</span>
         </button>
         <button type="button" aria-pressed={eraser} onClick={() => setEraser(true)}>
-          eraser
+          <span className="px-even">eraser</span>
         </button>
         <button type="button" aria-pressed={thick} onClick={() => setThick(!thick)}>
-          thick
+          <span className="px-even">thick</span>
         </button>
         <button
           type="button"
@@ -107,7 +107,7 @@ export function DoodlePad({ onChange }: { onChange: (data: string) => void }) {
             onChange("");
           }}
         >
-          wipe
+          <span className="px-even">wipe</span>
         </button>
       </div>
     </div>

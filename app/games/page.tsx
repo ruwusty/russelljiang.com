@@ -85,7 +85,7 @@ export default function GamesPage() {
                   rel="noopener noreferrer"
                 >
                   {link.label}
-                  <span className="text-[13px]" style={{ color: "var(--faint)" }}>
+                  <span className="px-snap whitespace-pre text-[13px]" style={{ color: "var(--faint)" }}>
                     {" "}
                     ↗
                   </span>

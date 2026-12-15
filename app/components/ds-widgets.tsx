@@ -101,7 +101,7 @@ export function DsWidgets() {
           <tr>
             {DAYS.map((d) => (
               <th key={d} scope="col">
-                {d}
+                <span>{d}</span>
               </th>
             ))}
           </tr>
@@ -111,7 +111,7 @@ export function DsWidgets() {
             <tr key={w}>
               {week.map((day, i) => (
                 <td key={i} aria-current={day === t.d ? "date" : undefined}>
-                  {day}
+                  {day && <span>{day}</span>}
                 </td>
               ))}
             </tr>

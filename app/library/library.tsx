@@ -38,8 +38,8 @@ function shelfCells(books: Book[]): Status[] {
 
 // thin, like the digest's meters: ━ for books opened, ─ for the queue
 const CELL: Record<Status, { ch: string; color: string }> = {
-  reading: { ch: "━", color: "var(--accent)" },
-  read: { ch: "━", color: "var(--soft)" },
+  reading: { ch: "▬", color: "var(--accent)" },
+  read: { ch: "▬", color: "var(--soft)" },
   "to-read": { ch: "─", color: "var(--faint)" },
 };
 
@@ -57,7 +57,7 @@ function Readout({ books, next }: { books: Book[]; next: Book | null }) {
     [
       "shelf",
       <span key="shelf" className="whitespace-nowrap">
-        <span aria-hidden="true">
+        <span aria-hidden="true" className="px-snap">
           {shelfCells(books).map((st, i) => (
             <span key={i} style={{ color: CELL[st].color }}>
               {CELL[st].ch}
@@ -434,7 +434,7 @@ export function Library() {
       {/* reading now: its own pane, the one thing on the shelf that's open */}
       <fieldset id="reading" className="pane mt-10 mx-0 mb-0 px-0 pt-1 pb-2 min-w-0 text-[15px]">
         <legend>
-          <span className="key">◉ </span>reading now
+          <span className="key px-snap whitespace-pre">◉ </span>reading now
           <span className="key"> · {reading.length}</span>
         </legend>
         {reading.length === 0 ? (

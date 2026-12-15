@@ -34,7 +34,12 @@ read this before changing anything visual or touching content.
   `ds.css`: a glyph the font lacks (wrap it in `.px-snap`, or add it to the
   courier `unicode-range`), and centring a label of odd width. after adding
   centred text or a new symbol, check that the text still starts on a whole
-  pixel. sizes other than 10px and 20px cannot be sharp at all.
+  pixel. sizes other than 10px and 20px cannot be sharp at all. on top of that
+  windows' cleartype smears every stem sideways, so at 100% and 150% text goes
+  through the one-bit filter `#px` (rule 4 in `ds.css`). text the filter
+  misses looks soft beside the rest: give it an element without a background
+  and add that to the rule. block characters and kaomoji opt out with
+  `.px-keep`; centred labels take `.px-even`. no italics: `em` is letter-spaced.
 - the side column carries a clock and this month's calendar
   (`ds-widgets.tsx`, desktop only, sydney time): what the handheld showed on
   its top screen. our own markup, not ds.css's 140kb web components. the
@@ -196,7 +201,7 @@ read this before changing anything visual or touching content.
   pick for him. their ownership is unknown; he
   accepted that. watch every frame of a found gif before adding one: an
   innocent-looking banner turned out to advertise a hoax site. each animated gif has a `-still.png` that `<Gif animated>`
-  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the sitewide cursor trail (a soft blue glow dragged behind the pointer's fingertip, `.trail-glow`; russell: "a glow blur trail". mouse only), off under reduced motion. the home page's marquee
+  serves under reduced motion. also the old-web furniture in `app/components/old-web.tsx`: the glow behind the cursor (blurred blue copies of the hand's own outline that lag behind it and settle into a shadow, `.cursor-glow`; russell: "like a silouette like in wii sports". mouse only), off under reduced motion. the home page's marquee
   was removed on 10 dec 2026 at russell's request. every page has a 16x16
   pixel icon in `public/icons/`, drawn by the same script and named after
   its nav label. they follow famfamfam's silk set (2005, cc by 2.5: style
@@ -242,7 +247,8 @@ read this before changing anything visual or touching content.
   home page's computer (`hero-pc.gif`, a blinking cursor: one more animation).
   the cat is NOT drawn by us (15 dec 2026): it is a found geocities gif, both
   frames in `public/gifs/found/cat.png`, shown at 2px each by `Sprite` in
-  `lost-cat.tsx` on the 404, `/404`, the bonsai and the cameo. russell picked
+  `lost-cat.tsx` on the 404, `/404`, the bonsai and the cameo, with two edits
+  he asked for, a plain tail and a pink ribbon (`scripts/cat-ribbon.py`). russell picked
   it off a sheet after four drawn ones ("i still dont like the cat design"):
   do not redraw it. he likes SMALL pixels:
   draw at 1x or 2x, never 3x or more. the home hero was ascii art until he

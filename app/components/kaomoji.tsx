@@ -118,7 +118,7 @@ export function Kaomoji({ slot, fallback = "", className, style }: KaomojiProps)
   if (!password) {
     if (!display) return null;
     return (
-      <span className={className} style={baseStyle} aria-hidden="true">
+      <span className={`px-keep ${className ?? ""}`} style={baseStyle} aria-hidden="true">
         {display}
       </span>
     );

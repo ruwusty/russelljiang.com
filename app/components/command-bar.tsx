@@ -903,7 +903,7 @@ export function StatusBar({ crumb, commit }: { crumb: string; commit: string }) 
           Start
         </span>
         <span className="seg seg-mode inline-flex shrink-0">
-          {c.mode === "pw" ? "login" : inCommand ? "command" : "normal"}
+          <span>{c.mode === "pw" ? "login" : inCommand ? "command" : "normal"}</span>
         </span>
         <span
           className="seg hidden sm:inline-flex shrink-0"

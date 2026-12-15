@@ -110,7 +110,7 @@ export default function ProjectsPage() {
                 >
                   {link.label}
                   {link.href.startsWith("http") && (
-                    <span className="text-[13px]" style={{ color: "var(--faint)" }}>
+                    <span className="px-snap whitespace-pre text-[13px]" style={{ color: "var(--faint)" }}>
                       {" "}
                       ↗
                     </span>

@@ -175,7 +175,7 @@ export function Guestbook() {
           />
           <div className="field-row" style={{ marginTop: 10 }}>
             <button type="submit" disabled={submitting || (!message.trim() && !drawing)}>
-              {submitting ? "signing…" : "sign guestbook"}
+              <span className="px-even">{submitting ? "signing…" : "sign guestbook"}</span>
             </button>
             <button
               type="button"
@@ -186,7 +186,7 @@ export function Guestbook() {
                 setPad((n) => n + 1);
               }}
             >
-              clear
+              <span className="px-even">clear</span>
             </button>
             <span style={{ marginLeft: "auto" }}>
               {message.length}/{MESSAGE_MAX}

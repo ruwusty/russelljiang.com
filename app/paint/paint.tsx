@@ -198,13 +198,13 @@ export function Paint() {
               clear();
             }}
           >
-            new
+            <span className="px-even">new</span>
           </button>
           <button type="button" onClick={undo}>
-            undo
+            <span className="px-even">undo</span>
           </button>
           <button type="button" onClick={save}>
-            save as png
+            <span className="px-even">save as png</span>
           </button>
         </div>
 
@@ -212,7 +212,7 @@ export function Paint() {
           <div className="paint-tools" role="toolbar" aria-label="tools">
             {TOOLS.map((t) => (
               <button key={t} type="button" aria-pressed={tool === t} onClick={() => setTool(t)}>
-                {t}
+                <span className="px-even">{t}</span>
               </button>
             ))}
             {/* the options box under the tools: what the brush looks like */}

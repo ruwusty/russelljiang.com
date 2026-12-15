@@ -31,31 +31,72 @@ export function HitCounter() {
 }
 
 
-/** a glow that trails the pointer: soft blue blobs left at its fingertip,
- *  fading out (the shape is .trail-glow in win98.css). mouse only, and never
- *  under reduced motion. russell, 15 dec 2026: "can u make the cursor have
- *  like a glow blur trail". before that it was falling pixel stars, and
- *  before those, glyph stars. the blue is the ds cyan of lib/ds-colours.ts. */
+/** the glow behind the pointer: blurred blue copies of the hand's own outline
+ *  (.cursor-glow in win98.css), each easing after the one ahead of it. at
+ *  rest they pile up into one soft shadow down and to the right of the hand;
+ *  in motion they string out behind it. mouse only, never under reduced
+ *  motion. russell, 15 dec 2026: "i wanted it to be like a silouette like in
+ *  wii sports". it was round blobs at the fingertip for a day. */
 export function CursorTrail() {
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let last = 0;
+    const box = document.createElement("div");
+    box.className = "cursor-glow";
+    box.hidden = true;
+    box.setAttribute("aria-hidden", "true");
+    const hands = Array.from({ length: 5 }, () => ({ el: box.appendChild(document.createElement("span")), x: 0, y: 0 }));
+    document.body.appendChild(box);
+
+    let to = { x: 0, y: 0 };
+    let frame = 0;
+    let before = 0;
+
+    const tick = (now: number) => {
+      // by the clock, not by the frame, so it trails the same at 60 and 144hz
+      const pull = 1 - Math.exp(-Math.min(now - before, 50) / 28);
+      before = now;
+      let ahead = to;
+      let moving = false;
+      for (const h of hands) {
+        h.x += (ahead.x - h.x) * pull;
+        h.y += (ahead.y - h.y) * pull;
+        h.el.style.transform = `translate(${h.x}px, ${h.y}px)`;
+        moving ||= Math.abs(to.x - h.x) + Math.abs(to.y - h.y) > 0.2;
+        ahead = h;
+      }
+      frame = moving ? requestAnimationFrame(tick) : 0;
+    };
+
     const onMove = (e: MouseEvent) => {
-      const now = performance.now();
-      if (now - last < 16) return; // one a frame, at most
-      last = now;
-      const glow = document.createElement("span");
-      glow.className = "trail-glow";
-      glow.setAttribute("aria-hidden", "true");
-      glow.style.left = `${e.clientX}px`;
-      glow.style.top = `${e.clientY}px`;
-      document.body.appendChild(glow);
-      setTimeout(() => glow.remove(), 500);
+      to = { x: e.clientX, y: e.clientY };
+      if (box.hidden) {
+        for (const h of hands) Object.assign(h, to);
+        box.hidden = false;
+      }
+      if (!frame) {
+        before = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    // no hand, no glow: text fields and the drawing pads have other cursors
+    const onOver = (e: MouseEvent) => {
+      box.style.opacity = e.target instanceof Element && getComputedStyle(e.target).cursor.includes("pointer.png") ? "" : "0";
+    };
+    const onLeave = () => {
+      box.hidden = true;
     };
     window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("mouseover", onOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseover", onOver);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      box.remove();
+    };
   }, []);
 
   return null;

@@ -28,7 +28,8 @@
    middle dot in them). two things put text there:
    1. a glyph the font lacks. a fallback font draws it at a fractional width
       and everything after it on the line is off. the middle dot, bullet and
-      en dash are therefore taken from courier new, whose every glyph is 0.6em
+      en dash, and the maths and box signs the pages use, are therefore taken
+      from courier new, whose every glyph is 0.6em
       wide: 6px at 10px. (the em dash falls to segoe ui at a whole 10px.)
       other stray glyphs (arrows, kaomoji) sit in a .px-snap box, which
       rounds its own width up to a whole pixel.
@@ -39,26 +40,92 @@
 @font-face {
   font-family: "ds-system";
   src: local("Courier New");
-  unicode-range: U+00B7, U+2022, U+2013;
+  unicode-range: U+00B7, U+2022, U+2013, U+0394, U+2212, U+2248, U+2264-2265, U+2500, U+2588, U+2591, U+25AC;
+}
+
+/* one screen pixel */
+:root {
+  --px: 1px;
+}
+@media (resolution: 1.5dppx) {
+  :root {
+    --px: calc(2px / 3);
+  }
 }
 
 .px-snap {
   display: inline-block;
-  width: calc-size(auto, round(up, size, 1px));
+  width: calc-size(auto, round(up, size, var(--px)));
 }
 
 html[data-theme="ds"] .nav-row .tui-label,
 .px-even {
-  width: calc-size(auto, round(up, size, 2px));
+  width: calc-size(auto, round(up, size, 2 * var(--px)));
 }
 
 .px-even {
   display: inline-block;
+  text-align: left; /* centred in its own rounded box it would be off again */
 }
 
 /* 3. letter-spacing that is not a whole pixel. the pages' tracking utilities
       are in ems (0.08em is 0.8px); a tenth of an em is one font pixel */
 html[data-theme="ds"] [class*="tracking-["] {
+  letter-spacing: 0.1em;
+}
+
+/* 4. windows' own letter smoothing. cleartype bleeds every stem into the
+      pixels on either side, tinted cream and blue, even when it sits exactly
+      on the grid (russell, 15 dec 2026: "text still kinda blurry"). the bleed
+      is always fainter than the stem, so a filter (#px, in layout.tsx) that
+      keeps only what is over 60% solid gives true one-bit letters (measured:
+      the bleed is at most 50%, for white text, and a stem at least 67%). it can
+      only see text painted on nothing: an element with its own background
+      needs the rule on something inside it. only where a font pixel is a whole
+      number of screen pixels (1 at 100%, 2 at 150%); at other zooms it would
+      make stems uneven, and phones do not need it. */
+@media (resolution: 1.5dppx) {
+  /* here the row comes to an odd number of screen pixels, so one more */
+  html[data-theme="ds"] .nav-row .tui-label {
+    width: calc-size(auto, round(up, size, 2 * var(--px)) + var(--px));
+  }
+}
+
+@media (resolution: 1dppx), (resolution: 1.5dppx) {
+  /* blocks of running text, then anything that holds only text */
+  html[data-theme="ds"] :is(p, li, h1, h2, h3, h4, dt, dd, label, summary, small, .title-bar-text, .truncate, .min-w-0),
+  html[data-theme="ds"] :is(span, a, button, div, small, time, header, legend, td, th, strong, aside):not(:has(*), :empty) {
+    filter: url("#px");
+  }
+  html[data-theme="ds"] .w98-nav li,
+  html[data-theme="ds"] .w98-kaomoji,
+  html[data-theme="ds"] .px-keep {
+    filter: none;
+  }
+  /* slanted text covers its pixels less, so it gets a lower bar */
+  html[data-theme="ds"] :is(h1.display + p, .comment) {
+    filter: url("#px-slant");
+  }
+  html[data-theme="ds"] :is(h1.display + p, .comment) * {
+    filter: none;
+  }
+  /* the black heading bars are only black and white, so the same cut can be
+     made on their colours */
+  html[data-theme="ds"] .w98-doc main h2:not(.list-head *):not(.essay-h2) {
+    filter: url("#px-bar");
+  }
+}
+
+/* kaomoji and shaded bars come from smooth fonts and need their greys. on a
+   solid white ground they are all one opacity, and the filter passes them */
+.w98-doc .px-keep {
+  background: #fff;
+}
+
+/* a pixel font has no italic: the browser slants the upright one, off the
+   grid. emphasis is set wider instead, by one font pixel */
+html[data-theme="ds"] em {
+  font-style: normal;
   letter-spacing: 0.1em;
 }
 
@@ -300,6 +367,13 @@ html[data-theme="ds"] .status-bar-field {
   border-top: 2px solid #e3e3e3;
 }
 
+/* two fields sharing a bar: the second starts on a whole pixel */
+html[data-theme="ds"] .status-bar-field:first-child:nth-last-child(2) {
+  flex: none;
+  box-sizing: border-box;
+  width: round(50%, var(--px));
+}
+
 html[data-theme="ds"] .hrule {
   height: 2px;
   border-top: 2px solid #c3c3c3;
@@ -385,6 +459,10 @@ html[data-theme="ds"] .picto-tools {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
+}
+/* the form spaces its children out; a row of tools is not a column of them */
+html[data-theme="ds"] .picto-tools > * {
+  margin: 0;
 }
 
 html[data-theme="ds"] .picto-meta {
@@ -574,7 +652,7 @@ html[data-theme="ds"] .w98-nav .nav-row:active {
 :where(html[data-theme="ds"]) button:where(:not(.spine)) {
   height: 28px;
   min-height: 0;
-  min-width: 75px;
+  min-width: 76px; /* not 75: an odd width centres its label on half a pixel */
   padding: 0 12px;
   background: #808080 url("/ds/images/button.png") center / 100% 100% no-repeat;
   background-blend-mode: hard-light;
@@ -766,9 +844,9 @@ html[data-theme="ds"] .statusbar [style*="--rose"] {
    150% laptop panel is about the physical size of 10px on a desktop monitor */
 @media (resolution: 1.5dppx) {
   html[data-theme="ds"] {
-    --ds-fs: 13.33px;
-    --ds-lh: 21.33px;
-    --ds-big: 26.67px;
+    --ds-fs: 13.3333px; /* to four places: 13.33 drifts a pixel along a line */
+    --ds-lh: 21.3333px;
+    --ds-big: 26.6667px;
   }
 }
 

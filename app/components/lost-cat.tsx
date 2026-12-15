@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// a found cat, like the found gifs: both frames of a 22x21 walk cycle from a
-// geocities page, side by side in one png, pixel for pixel. russell picked it
-// off a sheet (15 dec 2026) after four drawn ones he did not like, so do not
-// redraw it. it faces left. its eyes are always shut, which suits the naps.
+// a found cat, like the found gifs: both frames of a walk cycle from a
+// geocities page, side by side in one png. russell picked it off a sheet (15
+// dec 2026) after four drawn ones he did not like, so do not redraw it. the
+// ribbon and the plain tail are his edits (scripts/cat-ribbon.py). it faces
+// left. its eyes are always shut, which suits the naps.
 const W = 22;
-const H = 21;
+const H = 22;
 const PX = 2; // screen pixels per sprite pixel
 
 export function Sprite({ step = false, flip }: { step?: boolean; flip: boolean }) {

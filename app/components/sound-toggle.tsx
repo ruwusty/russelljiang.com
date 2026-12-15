@@ -143,7 +143,7 @@ export function SoundToggle() {
         if (next) SOUNDS.chime();
       }}
     >
-      sound: {sound ? "on" : "off"}
+      <span>{`sound: ${sound ? "on" : "off"}`}</span>
     </button>
   );
 }

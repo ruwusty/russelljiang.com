@@ -370,7 +370,7 @@ h1.display {
 
 /* a group box's legend sits on the white document here, not on silver */
 .w98-doc legend {
-  background: #fff;
+  background: none;
 }
 
 /* ── visited links go purple, like they used to ─────────────────────── */
@@ -708,27 +708,32 @@ input[type="checkbox"],
   text-align: center;
 }
 
-/* the cursor's trail: soft blobs of its own blue left at the fingertip, each
-   fading and shrinking, so a moving pointer drags a glow behind it. a
-   gradient, not filter: blur(), which costs far more per blob */
-.trail-glow {
+/* the glow behind the cursor (CursorTrail in old-web.tsx): the pointer's own
+   png as a mask over blue, so the shape is exactly the hand's. the margins put
+   its fingertip on the pointer (the hot spot, 8 2), then 3px down and right */
+.cursor-glow {
   position: fixed;
   z-index: 200;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-  border-radius: 50%;
-  /* no white core: on the white page it reads as a hole, and the blob as a ring */
-  background: radial-gradient(circle, rgb(48 186 243 / 0.85) 0, rgb(48 186 243 / 0.45) 30%, rgb(48 186 243 / 0.12) 55%, transparent 70%);
+  inset: 0 auto auto 0;
   pointer-events: none;
-  animation: trail-fade 0.5s ease-out forwards;
 }
 
-@keyframes trail-fade {
-  to {
-    transform: scale(0.3);
-    opacity: 0;
-  }
+.cursor-glow span {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  margin: 1px 0 0 -5px;
+  filter: blur(1.5px);
+  opacity: 0.28;
+}
+
+.cursor-glow span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0059f3;
+  -webkit-mask: url("/cursors/pointer.png");
+  mask: url("/cursors/pointer.png");
 }
 
 /* ── now.txt: a notepad window on the home page ─────────────────────── */

@@ -88,6 +88,27 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        {/* ds.css's #px: keeps a letter's solid pixels, drops the faint ones
+            beside them (see "keeping the pixel font on the pixel grid") */}
+        <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+          <filter id="px" x="-10%" y="-50%" width="120%" height="200%" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncA type="discrete" tableValues="0 0 0 1 1" />
+            </feComponentTransfer>
+          </filter>
+          <filter id="px-slant" x="-10%" y="-50%" width="120%" height="200%" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncA type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+          </filter>
+          <filter id="px-bar" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feComponentTransfer>
+              <feFuncR type="discrete" tableValues="0 0 0 1 1" />
+              <feFuncG type="discrete" tableValues="0 0 0 1 1" />
+              <feFuncB type="discrete" tableValues="0 0 0 1 1" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
         <BootScreen />
         <>
           {children}
